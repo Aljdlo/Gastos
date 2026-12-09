@@ -40,8 +40,17 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;width:100%}.btn.d{background:none;color:var(--r)}
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
 .sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}
-</style></head><body><div id="app"></div>
-<nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
+html{height:100%;overflow:hidden;background:var(--bg)}:root{padding-bottom:0}
+body{height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
+body::before{display:none}
+#wrap{flex:1;min-height:0;position:relative}
+#main{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+header{top:0}
+nav{position:static;flex-shrink:0}
+.fab{position:absolute;right:max(16px,calc(50% - 224px));bottom:16px}
+.ov{position:absolute}
+</style></head><body><div id="wrap"><div id="main"><div id="app"></div></div><button class="fab" id="fab" aria-label="Añadir">+</button></div>
+<nav><div id="tabs"></div></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script>
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -79,10 +88,11 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
+h+=`<div class="card"><div class="sh"><h2>Copia de seguridad</h2></div><div class="mu" style="margin-bottom:10px">Tus datos se guardan solo en este dispositivo. Descarga una copia de vez en cuando.</div><div class="chips"><button onclick="expo()">Exportar datos</button><button onclick="document.getElementById('imp').click()">Importar datos</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}</span><span class="mu">${pc(x.a,c.I)}</span><b>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 }else if(tab==2){
-h+=`<div class="chips" style="margin-bottom:10px">${[["all","Todo"],["x","Extra"],["f","Fijos"],["c","Comunes"],["v","Inversión"]].map(([k,t])=>`<button class="${k==sf?"on":""}" onclick="sf='${k}';sel=null;render()">${t}</button>`).join("")}</div><input id="q" placeholder="Buscar: cena, ropa, electricidad…" value="${esc(q)}" oninput="q=this.value;sel=null;drawStats()" style="margin-bottom:12px"><div id="sl"></div>`;
+h+=`<div class="chips" style="margin-bottom:10px">${[["all","Todo"],["x","Extra"],["f","Fijos"],["c","Comunes"],["v","Inversión"]].map(([k,t])=>`<button class="${k==sf?"on":""}" onclick="sf='${k}';sel=null;render()">${t}</button>`).join("")}</div><input id="q" placeholder="Buscar" value="${esc(q)}" oninput="q=this.value;sel=null;drawStats()" style="margin-bottom:12px"><div id="sl"></div>`;
 }else if(tab==3){
 const ks=Object.keys(S.m).filter(k=>k.slice(0,4)==cur.slice(0,4)).sort().reverse(),ys=ks.map(k=>calc(k)),TS=ys.reduce((t,q)=>t+q.sv,0),TV=ys.reduce((t,q)=>t+q.V,0),mx=Math.max(1,...ys.map(q=>Math.abs(q.sv)));
 h+=`<div class="card hero"><div class="l">Ahorro real ${cur.slice(0,4)}</div><div class="big ${TS>=0?"pos":"neg"}">${eur(TS)}</div><div class="mu">Invertido además: ${eur(TV)} · Total ${eur(TS+TV)}</div></div>`;
@@ -103,6 +113,12 @@ let h=`<div class="card"><div class="mu">${nq?"«"+esc(q)+"»":"Todos los concep
 <div class="card" style="${sm=="Y"?"":"display:none"}">${ks.map((k,i)=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span><i style="width:${mt[i]/mm*55}%;background:var(--b)"></i><span class="mu">${eur(mt[i])}</span></div>`).join("")}</div>
 <div class="card">${L.length?L.map((o,i)=>`<div class="row" style="flex-wrap:wrap" onclick="sel=sel===${i}?null:${i};drawStats()"><span class="n">${esc(o.n)} <span class="mu">×${o.c}</span></span><b>${eur(o.t)}</b><div style="flex-basis:100%"><div class="sb" style="width:${o.t/mx*100}%"></div></div>${sel===i?`<div style="flex-basis:100%" class="mu">Media por gasto ${eur(o.t/o.c)} · máximo ${eur(o.mx)}<br>${ks.filter(k=>o.mo[k]).map(k=>MN[+k.slice(5)-1].slice(0,3)+" "+eur(o.mo[k])).join(" · ")}</div>`:""}</div>`).join(""):'<div class="mu">Sin resultados</div>'}</div>`;
 document.getElementById("sl").innerHTML=h}
+async function expo(){const t=JSON.stringify(S),n="gastos-copia-"+new Date().toISOString().slice(0,10)+".json";
+try{const f=new File([t],n,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Copia de Gastos"});return}}catch(e){if(e&&e.name=="AbortError")return}
+const u=URL.createObjectURL(new Blob([t],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function impo(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o={},cl=a=>(Array.isArray(a)?a:[]).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,9)),n:String(x.n||""),a:Number(x.a)||0}));
+Object.keys(j.m||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)){const m=j.m[k];o[k]={i:cl(m.i),f:cl(m.f),x:cl(m.x),c:cl(m.c),v:cl(m.v),g:Number(m.g)||0}}});
+if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;S={m:o};save();render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
 let ed=null;
 function openSheet(k,id){const L=(M(cur)[k]||[]);const it=id?L.find(x=>x.id==id):null;ed={k,id:it?it.id:null};
 const names=[...new Set(Object.values(S.m).flatMap(m=>m[k].map(x=>x.n)))];
