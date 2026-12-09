@@ -40,17 +40,10 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;width:100%}.btn.d{background:none;color:var(--r)}
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
 .sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}
-html{height:100%;overflow:hidden;background:var(--bg)}:root{padding-bottom:0}
-body{height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
-body::before{display:none}
-#wrap{flex:1;min-height:0;position:relative}
-#main{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
-header{top:0}
-nav{position:static;flex-shrink:0}
-.fab{position:absolute;right:max(16px,calc(50% - 224px));bottom:16px}
-.ov{position:absolute}
-</style></head><body><div id="wrap"><div id="main"><div id="app"></div></div><button class="fab" id="fab" aria-label="Añadir">+</button></div>
-<nav><div id="tabs"></div></nav>
+html{background:var(--bg)}:root{padding-bottom:0}
+body{min-height:calc(100vh + 4px)}
+</style></head><body><div id="app"></div>
+<nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script>
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
