@@ -137,15 +137,15 @@ function skipLogin(){document.getElementById("lg").classList.remove("on")}
 const mail=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s]/g,"")+"@example.com";
 async function doLogin(){const e=document.getElementById("lerr");e.textContent="";try{await fauth.signInWithEmailAndPassword(mail(document.getElementById("le").value),document.getElementById("lp").value)}catch(x){e.textContent="Usuario o contrase\u00f1a incorrectos"}}
 function logout(){closeSheet();if(fauth)fauth.signOut()}
-function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null;if(!fdb||!fuser)return;cloud="Conectando\u2026";paint();
+function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null;if(!fdb||!fuser)return;cloud="Conectando\u2026";paint();setTimeout(()=>{if(p==U&&!dbc){cloud="Sin conexi\u00f3n con la nube";paint()}},8000);
 const col=fdb.collection("perfiles").doc(p).collection("meses");let first=true;
-unsub=col.onSnapshot(s=>{if(p!=U||s.metadata.fromCache)return;
+unsub=col.onSnapshot({includeMetadataChanges:true},s=>{if(p!=U||s.metadata.fromCache)return;
 const rem={};s.forEach(d=>{if(/^\d{4}-\d{2}$/.test(d.id))rem[d.id]=JSON.parse(JSON.stringify(d.data()))});
 if(first){first=false;const dr=getDirty().filter(k=>S.m[k]);
 if(!Object.keys(rem).length){Object.keys(S.m).forEach(k=>col.doc(k).set(JSON.parse(JSON.stringify(S.m[k]))))}
 else{const m=Object.assign({},rem);dr.forEach(k=>{m[k]=S.m[k];col.doc(k).set(JSON.parse(JSON.stringify(S.m[k])))});S.m=m}
 setDirty([]);dbc=col}
-else if(!s.metadata.hasPendingWrites)S.m=rem;else return;
+else if(!s.metadata.hasPendingWrites){if(JSON.stringify(rem)==JSON.stringify(S.m)){cloud="Guardado en la nube";paint();return}S.m=rem}else return;
 try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}
 cloud="Guardado en la nube";if(!document.getElementById("ov").classList.contains("on"))render();else paint()},
 ()=>{cloud="Sin conexi\u00f3n con la nube";paint()})}
