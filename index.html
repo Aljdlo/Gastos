@@ -39,12 +39,17 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:16px;padding:7px 12px;font-size:14px}.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;width:100%}.btn.d{background:none;color:var(--r)}
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
-.sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}
+.sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}header{flex-wrap:wrap}.wr{flex-basis:100%;text-align:center;margin-bottom:8px}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
 html{background:var(--bg)}:root{padding-bottom:0}
 body{min-height:calc(100vh + 4px)}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
+<div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button><button class="add" onclick="skipLogin()">Usar solo en este dispositivo</button></div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const SEC={i:["Ingresos","--g"],f:["Gastos fijos","--b"],c:["Gastos comunes","--p"],v:["Inversiones","--o"],x:["Gastos extra","--r"]};
@@ -52,10 +57,18 @@ const KEY="gastos_alex_v1";
 const mk=(i,f,x,c,v,g)=>({i,f,x,c,v,g});
 const A=a=>a.map(([n,a])=>({id:Math.random().toString(36).slice(2,9),n,a}));
 function seed(){return{}}
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.m)S={m:seed()};
+const UN={alex:"Alex",ana:"Ana"};let U="alex";try{const u=localStorage.getItem("gastos_user");if(UN[u])U=u}catch(e){}
+const lk=()=>U=="alex"?KEY:"gastos_"+U+"_v1";
+let S;function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(lk()))}catch(e){}S=s&&s.m?s:{m:{}}}loadLocal();
 const d=new Date();let cur=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),tab=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=null,fuser=null;
+const dk=()=>"gastos_d_"+U;
+function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
+function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud}
+function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
+const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
+const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
 const blank=()=>mk([],[],[],[],[],0);
 const M=k=>S.m[k]||blank();
 const sum=a=>a.reduce((t,x)=>t+x.a,0);
@@ -68,7 +81,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><button class="nv" onclick="shift(-1)">‹</button><h1><small>${tab==3?"Ahorros":tab==2?"Estadísticas":"Mes"}</small>${tab>1?cur.slice(0,4):lab(cur)}</h1><button class="nv" onclick="shift(1)">›</button></header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="who" onclick="pickUser()">👤 ${UN[U]} · Cambiar usuario ⇄</button></div><button class="nv" onclick="shift(-1)">‹</button><h1><small>${tab==3?"Ahorros":tab==2?"Estadísticas":"Mes"}</small>${tab>1?cur.slice(0,4):lab(cur)}</h1><button class="nv" onclick="shift(1)">›</button></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["x",c.X]];
@@ -81,7 +94,8 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
-h+=`<div class="card"><div class="sh"><h2>Copia de seguridad</h2></div><div class="mu" style="margin-bottom:10px">Tus datos se guardan solo en este dispositivo. Descarga una copia de vez en cuando.</div><div class="chips"><button onclick="expo()">Exportar datos</button><button onclick="document.getElementById('imp').click()">Importar datos</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>`;
+h+=`<div class="sec" id="cl" style="text-align:center">☁ ${cloud}</div>`;
+h+=`<div class="card"><div class="sh"><h2>Copia de seguridad</h2></div><div class="mu" style="margin-bottom:10px">${dbc?"Tus datos se sincronizan en la nube.":"Tus datos se guardan solo en este dispositivo."} Descarga una copia de vez en cuando.</div><div class="chips"><button onclick="expo()">Exportar datos</button><button onclick="document.getElementById('imp').click()">Importar datos</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}</span><span class="mu">${pc(x.a,c.I)}</span><b>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 }else if(tab==2){
@@ -111,7 +125,30 @@ try{const f=new File([t],n,{type:"application/json"});if(navigator.canShare&&nav
 const u=URL.createObjectURL(new Blob([t],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function impo(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o={},cl=a=>(Array.isArray(a)?a:[]).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,9)),n:String(x.n||""),a:Number(x.a)||0}));
 Object.keys(j.m||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)){const m=j.m[k];o[k]={i:cl(m.i),f:cl(m.f),x:cl(m.x),c:cl(m.c),v:cl(m.v),g:Number(m.g)||0}}});
-if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;S={m:o};save();render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
+if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;S={m:o};save();Object.keys(S.m).forEach(sync);render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
+function pickUser(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">\u00bfQui\u00e9n eres?</h2>${Object.keys(UN).map(u=>`<button class="btn" style="${u==U?"":"background:var(--bg);color:var(--tx);border:1px solid var(--ln)"}" onclick="setUser('${u}')">${UN[u]}${u==U?" \u2713":""}</button>`).join("")}<div class="mu">Cada usuario tiene sus propios datos.</div>${fuser?`<div class="mu">Sesi\u00f3n: ${esc((fuser.email||"").split("@")[0])}</div><button class="btn d" onclick="logout()">Cerrar sesi\u00f3n</button>`:""}`;document.getElementById("ov").classList.add("on")}
+function setUser(u){closeSheet();if(u==U)return;U=u;try{localStorage.setItem("gastos_user",u)}catch(e){}loadLocal();tab=0;render();connect()}
+function fbInit(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||!window.firebase)return;
+try{firebase.initializeApp(C);fauth=firebase.auth();fdb=firebase.firestore();fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){fdb=null;return}
+cloud="Sin sesi\u00f3n";
+fauth.onAuthStateChanged(u=>{fuser=u;if(u){document.getElementById("lg").classList.remove("on");const n=(u.email||"").split("@")[0];if(UN[n]&&n!=U){U=n;try{localStorage.setItem("gastos_user",n)}catch(e){}loadLocal();render()}connect()}else{dbc=null;if(unsub){unsub();unsub=null}cloud="Sin sesi\u00f3n";showLogin();paint()}})}
+function showLogin(){document.getElementById("lg").classList.add("on")}
+function skipLogin(){document.getElementById("lg").classList.remove("on")}
+const mail=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s]/g,"")+"@example.com";
+async function doLogin(){const e=document.getElementById("lerr");e.textContent="";try{await fauth.signInWithEmailAndPassword(mail(document.getElementById("le").value),document.getElementById("lp").value)}catch(x){e.textContent="Usuario o contrase\u00f1a incorrectos"}}
+function logout(){closeSheet();if(fauth)fauth.signOut()}
+function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null;if(!fdb||!fuser)return;cloud="Conectando\u2026";paint();
+const col=fdb.collection("perfiles").doc(p).collection("meses");let first=true;
+unsub=col.onSnapshot(s=>{if(p!=U||s.metadata.fromCache)return;
+const rem={};s.forEach(d=>{if(/^\d{4}-\d{2}$/.test(d.id))rem[d.id]=JSON.parse(JSON.stringify(d.data()))});
+if(first){first=false;const dr=getDirty().filter(k=>S.m[k]);
+if(!Object.keys(rem).length){Object.keys(S.m).forEach(k=>col.doc(k).set(JSON.parse(JSON.stringify(S.m[k]))))}
+else{const m=Object.assign({},rem);dr.forEach(k=>{m[k]=S.m[k];col.doc(k).set(JSON.parse(JSON.stringify(S.m[k])))});S.m=m}
+setDirty([]);dbc=col}
+else if(!s.metadata.hasPendingWrites)S.m=rem;else return;
+try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}
+cloud="Guardado en la nube";if(!document.getElementById("ov").classList.contains("on"))render();else paint()},
+()=>{cloud="Sin conexi\u00f3n con la nube";paint()})}
 let ed=null;
 function openSheet(k,id){const L=(M(cur)[k]||[]);const it=id?L.find(x=>x.id==id):null;ed={k,id:it?it.id:null};
 const names=[...new Set(Object.values(S.m).flatMap(m=>m[k].map(x=>x.n)))];
@@ -128,6 +165,6 @@ m[ed.k].push({id:ed.id||Math.random().toString(36).slice(2,9),n,a});save();close
 function del(){const m=S.m[cur];Object.keys(SEC).forEach(k=>{m[k]=m[k].filter(x=>x.id!=ed.id)});save();closeSheet();render()}
 document.getElementById("fab").onclick=()=>openSheet(tab==1?"x":"x");
 document.getElementById("ov").onclick=e=>{if(e.target.id=="ov")closeSheet()};
-render();
+render();fbInit();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
