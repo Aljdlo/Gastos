@@ -65,7 +65,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v4"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -94,7 +94,7 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
-h+=`<div class="sec" id="cl" style="text-align:center">☁ ${cloud}</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v4 (toca para reintentar)</div>`;
 h+=`<div class="card"><div class="sh"><h2>Copia de seguridad</h2></div><div class="mu" style="margin-bottom:10px">${dbc?"Tus datos se sincronizan en la nube.":"Tus datos se guardan solo en este dispositivo."} Descarga una copia de vez en cuando.</div><div class="chips"><button onclick="expo()">Exportar datos</button><button onclick="document.getElementById('imp').click()">Importar datos</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}</span><span class="mu">${pc(x.a,c.I)}</span><b>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
@@ -129,7 +129,7 @@ if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actual
 function pickUser(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">\u00bfQui\u00e9n eres?</h2>${Object.keys(UN).map(u=>`<button class="btn" style="${u==U?"":"background:var(--bg);color:var(--tx);border:1px solid var(--ln)"}" onclick="setUser('${u}')">${UN[u]}${u==U?" \u2713":""}</button>`).join("")}<div class="mu">Cada usuario tiene sus propios datos.</div>${fuser?`<div class="mu">Sesi\u00f3n: ${esc((fuser.email||"").split("@")[0])}</div><button class="btn d" onclick="logout()">Cerrar sesi\u00f3n</button>`:""}`;document.getElementById("ov").classList.add("on")}
 function setUser(u){closeSheet();if(u==U)return;U=u;try{localStorage.setItem("gastos_user",u)}catch(e){}loadLocal();tab=0;render();connect()}
 function fbInit(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||!window.firebase)return;
-try{firebase.initializeApp(C);fauth=firebase.auth();fdb=firebase.firestore();fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){fdb=null;return}
+try{firebase.initializeApp(C);fauth=firebase.auth();fdb=firebase.firestore();fdb.settings({experimentalAutoDetectLongPolling:true,merge:true});fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){fdb=null;return}
 cloud="Sin sesi\u00f3n";
 fauth.onAuthStateChanged(u=>{fuser=u;if(u){document.getElementById("lg").classList.remove("on");const n=(u.email||"").split("@")[0];if(UN[n]&&n!=U){U=n;try{localStorage.setItem("gastos_user",n)}catch(e){}loadLocal();render()}connect()}else{dbc=null;if(unsub){unsub();unsub=null}cloud="Sin sesi\u00f3n";showLogin();paint()}})}
 function showLogin(){document.getElementById("lg").classList.add("on")}
@@ -137,9 +137,10 @@ function skipLogin(){document.getElementById("lg").classList.remove("on")}
 const mail=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s]/g,"")+"@example.com";
 async function doLogin(){const e=document.getElementById("lerr");e.textContent="";try{await fauth.signInWithEmailAndPassword(mail(document.getElementById("le").value),document.getElementById("lp").value)}catch(x){e.textContent="Usuario o contrase\u00f1a incorrectos"}}
 function logout(){closeSheet();if(fauth)fauth.signOut()}
-function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null;if(!fdb||!fuser)return;cloud="Conectando\u2026";paint();setTimeout(()=>{if(p==U&&!dbc){cloud="Sin conexi\u00f3n con la nube";paint()}},8000);
+function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null;if(!fdb||!fuser)return;cloud="Conectando\u2026";paint();
 const col=fdb.collection("perfiles").doc(p).collection("meses");let first=true;
-unsub=col.onSnapshot({includeMetadataChanges:true},s=>{if(p!=U||s.metadata.fromCache)return;
+setTimeout(()=>{if(p==U&&!dbc){cloud="Sin conexi\u00f3n con la nube";paint()}},10000);
+const handle=s=>{try{if(p!=U||s.metadata.fromCache)return;
 const rem={};s.forEach(d=>{if(/^\d{4}-\d{2}$/.test(d.id))rem[d.id]=JSON.parse(JSON.stringify(d.data()))});
 if(first){first=false;const dr=getDirty().filter(k=>S.m[k]);
 if(!Object.keys(rem).length){Object.keys(S.m).forEach(k=>col.doc(k).set(JSON.parse(JSON.stringify(S.m[k]))))}
@@ -147,8 +148,10 @@ else{const m=Object.assign({},rem);dr.forEach(k=>{m[k]=S.m[k];col.doc(k).set(JSO
 setDirty([]);dbc=col}
 else if(!s.metadata.hasPendingWrites){if(JSON.stringify(rem)==JSON.stringify(S.m)){cloud="Guardado en la nube";paint();return}S.m=rem}else return;
 try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}
-cloud="Guardado en la nube";if(!document.getElementById("ov").classList.contains("on"))render();else paint()},
-()=>{cloud="Sin conexi\u00f3n con la nube";paint()})}
+cloud="Guardado en la nube";if(!document.getElementById("ov").classList.contains("on"))render();else paint()}catch(x){cloud="Error: "+(x&&x.message||x);paint()}};
+const fail=e=>{if(!dbc){cloud="Error: "+(e&&e.code||"conexi\u00f3n");paint()}};
+unsub=col.onSnapshot({includeMetadataChanges:true},handle,fail);
+col.get({source:"server"}).then(handle).catch(fail)}
 let ed=null;
 function openSheet(k,id){const L=(M(cur)[k]||[]);const it=id?L.find(x=>x.id==id):null;ed={k,id:it?it.id:null};
 const names=[...new Set(Object.values(S.m).flatMap(m=>m[k].map(x=>x.n)))];
@@ -166,5 +169,5 @@ function del(){const m=S.m[cur];Object.keys(SEC).forEach(k=>{m[k]=m[k].filter(x=
 document.getElementById("fab").onclick=()=>openSheet(tab==1?"x":"x");
 document.getElementById("ov").onclick=e=>{if(e.target.id=="ov")closeSheet()};
 render();fbInit();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script></body></html>
