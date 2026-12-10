@@ -39,12 +39,12 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:16px;padding:7px 12px;font-size:14px}.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;width:100%}.btn.d{background:none;color:var(--r)}
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
-.sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}header{flex-wrap:wrap}.wr{flex-basis:100%;text-align:center;margin-bottom:8px}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
+.sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}header{flex-wrap:wrap}.wr{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.who0{font-weight:700}#lg{background:var(--bg)}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
 html{background:var(--bg)}:root{padding-bottom:0}
 body{min-height:calc(100vh + 4px)}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
-<div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button><button class="add" onclick="skipLogin()">Usar solo en este dispositivo</button></div></div>
+<div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -57,7 +57,8 @@ const KEY="gastos_alex_v1";
 const mk=(i,f,x,c,v,g)=>({i,f,x,c,v,g});
 const A=a=>a.map(([n,a])=>({id:Math.random().toString(36).slice(2,9),n,a}));
 function seed(){return{}}
-const UN={alex:"Alex",ana:"Ana"};let U="alex";try{const u=localStorage.getItem("gastos_user");if(UN[u])U=u}catch(e){}
+const UN={alex:"Alex",ana:"Ana"};let U="alex";try{const u=localStorage.getItem("gastos_user");if(u&&/^[a-z0-9._-]+$/.test(u))U=u}catch(e){}
+const nm=()=>U.charAt(0).toUpperCase()+U.slice(1);
 const lk=()=>U=="alex"?KEY:"gastos_"+U+"_v1";
 let S;function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(lk()))}catch(e){}S=s&&s.m?s:{m:{}}}loadLocal();
 const d=new Date();let cur=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),tab=0;
@@ -65,7 +66,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v4"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v5"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -81,7 +82,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="who" onclick="pickUser()">👤 ${UN[U]} · Cambiar usuario ⇄</button></div><button class="nv" onclick="shift(-1)">‹</button><h1><small>${tab==3?"Ahorros":tab==2?"Estadísticas":"Mes"}</small>${tab>1?cur.slice(0,4):lab(cur)}</h1><button class="nv" onclick="shift(1)">›</button></header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><span class="who0">👤 ${nm()}</span>${fuser?`<button class="who" onclick="logout()">Cerrar sesión</button>`:fdb?`<button class="who" onclick="showLogin()">Iniciar sesión</button>`:""}</div><button class="nv" onclick="shift(-1)">‹</button><h1><small>${tab==3?"Ahorros":tab==2?"Estadísticas":"Mes"}</small>${tab>1?cur.slice(0,4):lab(cur)}</h1><button class="nv" onclick="shift(1)">›</button></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["x",c.X]];
@@ -94,7 +95,7 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v4 (toca para reintentar)</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v5 (toca para reintentar)</div>`;
 h+=`<div class="card"><div class="sh"><h2>Copia de seguridad</h2></div><div class="mu" style="margin-bottom:10px">${dbc?"Tus datos se sincronizan en la nube.":"Tus datos se guardan solo en este dispositivo."} Descarga una copia de vez en cuando.</div><div class="chips"><button onclick="expo()">Exportar datos</button><button onclick="document.getElementById('imp').click()">Importar datos</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}</span><span class="mu">${pc(x.a,c.I)}</span><b>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
@@ -131,7 +132,7 @@ function setUser(u){closeSheet();if(u==U)return;U=u;try{localStorage.setItem("ga
 function fbInit(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||!window.firebase)return;
 try{firebase.initializeApp(C);fauth=firebase.auth();fdb=firebase.firestore();fdb.settings({experimentalAutoDetectLongPolling:true,merge:true});fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){fdb=null;return}
 cloud="Sin sesi\u00f3n";
-fauth.onAuthStateChanged(u=>{fuser=u;if(u){document.getElementById("lg").classList.remove("on");const n=(u.email||"").split("@")[0];if(UN[n]&&n!=U){U=n;try{localStorage.setItem("gastos_user",n)}catch(e){}loadLocal();render()}connect()}else{dbc=null;if(unsub){unsub();unsub=null}cloud="Sin sesi\u00f3n";showLogin();paint()}})}
+fauth.onAuthStateChanged(u=>{fuser=u;if(u){document.getElementById("lg").classList.remove("on");const n=(u.email||"").split("@")[0];if(n!=U){U=n;try{localStorage.setItem("gastos_user",n)}catch(e){}loadLocal();render()}connect()}else{dbc=null;if(unsub){unsub();unsub=null}cloud="Sin sesi\u00f3n";S={m:{}};render();showLogin();paint()}})}
 function showLogin(){document.getElementById("lg").classList.add("on")}
 function skipLogin(){document.getElementById("lg").classList.remove("on")}
 const mail=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s]/g,"")+"@example.com";
