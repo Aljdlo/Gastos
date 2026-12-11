@@ -41,7 +41,7 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
 .sec{color:var(--mu);font-size:13px;margin:6px 4px}.sb{height:6px;border-radius:3px;background:var(--r);margin-top:2px}header{flex-wrap:wrap}.wr{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;position:relative}.hb{border:0;background:var(--card);width:42px;height:42px;border-radius:21px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0}.hb i{display:block;width:18px;height:2px;background:var(--tx);border-radius:1px}
 .bk{position:fixed;inset:0;z-index:11}.pop{position:absolute;left:0;top:50px;z-index:12;background:var(--card);border:1px solid var(--ln);border-radius:16px;min-width:230px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.4)}.pop button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);font:inherit;padding:12px;border-radius:10px}.pop .rd{color:var(--r);border-top:1px solid var(--ln);border-radius:0;margin-top:4px;font-weight:600}.pl{font-size:11px;color:var(--mu);padding:8px 12px 2px;letter-spacing:.06em}
-.hd{flex-basis:100%;text-align:left}.hd small{display:block;font-size:12px;color:var(--mu);font-weight:500}.ms{width:auto;max-width:100%;font-size:22px;font-weight:700;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238e8e99' stroke-width='2'/%3E%3C/svg%3E") no-repeat right center;padding:2px 22px 2px 0;-webkit-appearance:none;appearance:none}.hola{font-size:30px;font-weight:800;letter-spacing:.02em;color:var(--ac);margin-bottom:8px}.who0{font-weight:700}#lg{background:var(--bg)}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
+.hd{flex-basis:100%;text-align:left}.hd small{display:block;font-size:12px;color:var(--mu);font-weight:500}.ms{width:auto;max-width:100%;font-size:22px;font-weight:700;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238e8e99' stroke-width='2'/%3E%3C/svg%3E") no-repeat right center;padding:2px 22px 2px 0;-webkit-appearance:none;appearance:none}.hola{font-size:48px;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--ac);margin-bottom:8px}.who0{font-weight:700}#lg{background:var(--bg)}.dd{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;color:var(--tx);font:inherit;padding:14px 16px;text-align:left}.dl{padding:0 16px 12px;display:grid;gap:2px}.dl label{display:flex;align-items:center;gap:10px;padding:8px 0}.dl input{width:20px;height:20px;padding:0}.chips .gi{color:var(--g);border-color:var(--g)}.chips .gi.on{background:var(--g);color:#0b0b0e}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
 html{background:var(--bg)}:root{padding-bottom:0}
 body{min-height:calc(100vh + 4px)}
 </style></head><body><div id="app"></div>
@@ -72,7 +72,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v6"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v7"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -101,11 +101,11 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v6 (toca para reintentar)</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v7 (toca para reintentar)</div>`;
 }else if(tab==1){
-h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}</span><span class="mu">${pc(x.a,c.I)}</span><b>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
+h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 }else if(tab==2){
-h+=`<div class="chips" style="margin-bottom:10px">${[["all","Todo"],["x","Extra"],["f","Fijos"],["c","Comunes"],["v","Inversión"]].map(([k,t])=>`<button class="${k==sf?"on":""}" onclick="sf='${k}';sel=null;render()">${t}</button>`).join("")}</div><input id="q" placeholder="Buscar" value="${esc(q)}" oninput="q=this.value;sel=null;drawStats()" style="margin-bottom:12px"><div id="sl"></div>`;
+h+=`<div class="chips" style="margin-bottom:10px">${[["all","Todo"],["x","Extra"],["f","Fijos"],["c","Comunes"],["v","Inversión"]].map(([k,t])=>`<button class="${k==sf?"on":""}" onclick="sf='${k}';sel=null;render()">${t}</button>`).join("")}</div><div id="sl"></div>`;
 }else if(tab==3){
 const ks=Object.keys(S.m).filter(k=>k.slice(0,4)==cur.slice(0,4)).sort().reverse(),ys=ks.map(k=>calc(k)),TS=ys.reduce((t,q)=>t+q.sv,0),TV=ys.reduce((t,q)=>t+q.V,0),mx=Math.max(1,...ys.map(q=>Math.abs(q.sv)));
 h+=`<div class="card hero"><div class="l">Ahorro real ${cur.slice(0,4)}</div><div class="big ${TS>=0?"pos":"neg"}">${eur(TS)}</div><div class="mu">Invertido además: ${eur(TV)} · Total ${eur(TS+TV)}</div></div>`;
@@ -115,21 +115,29 @@ app.innerHTML=h;if(tab==2)drawStats();
 document.getElementById("tabs").innerHTML=[["◎","Resumen"],["☰","Movimientos"],["◔","Estadísticas"],["◈","Ahorros"]].map((t,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()"><b>${t[0]}</b>${t[1]}</button>`).join("")}
 function setGoal(v){if(!S.m[cur])S.m[cur]=blank();S.m[cur].g=num(v);save();render()}
 function copyPrev(){const p=M(prevKey(cur)),b=blank();b.i=p.i.map(x=>({...x,id:Math.random().toString(36).slice(2,9)}));b.f=p.f.map(x=>({...x,id:Math.random().toString(36).slice(2,9)}));b.g=p.g;S.m[cur]=b;save();render()}
-let q="",sf="all",sel=null,sS=false,sE=false,sm="Y",mo=false;
+let q="",sf="all",sel=null,sS=false,sE=false,sm="Y",mo=false,cs=[],co=false;
+const CATS=["Hogar","Seguros","Teléfono","Agua","Electricidad","Gastos comunes","Inversiones","Ocio","Salud","Impuestos","Regalos","Caprichos"],CK=CATS.concat([""]);
+const KW={"Hogar":["hipoteca","comunidad","ikea","cocina","balda","ventilador","luces","aerotermia"],"Seguros":["seguro","verisure"],"Teléfono":["telecom","movil","telefono","vodafone","movistar","orange"],"Agua":["aqualia","agua"],"Electricidad":["electricidad","plenitude","luz"],"Gastos comunes":["gastos comunes"],"Inversiones":["inversion","s&p","btc","bitcoin"],"Ocio":["cena","cine","desayuno","cafe","copas","mojitos","concierto","burgers","comida","barco","padel","psplus","eaplay","fifa","dazn","apple one","bet365","loteria","helado","scape"],"Salud":["dentista","medico","farmacia","gimnasio"],"Impuestos":["hacienda","irpf","impuesto"],"Regalos":["regalo","reyes","ramo"],"Caprichos":["ropa","camiseta","botas","amazon","ecoalf","xiaomi","kamera","walls","magsafe","pelu"]};
 function pickP(v){sel=null;if(v=="Y")sm="Y";else{sm="M";cur=v}render()}
 const nk=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-function drawStats(){const mp={},nq=nk(q),ss=sf=="all"?["f","c","v","x"]:[sf],ks=sm=="Y"?Object.keys(S.m).filter(k=>k.slice(0,4)==cur.slice(0,4)).sort():[cur];
-ks.forEach(k=>ss.forEach(s=>M(k)[s].forEach(x=>{const key=nk(x.n);if(nq&&!key.includes(nq))return;const o=mp[key]||(mp[key]={n:x.n,t:0,c:0,mx:0,mo:{}});o.t+=x.a;o.c++;o.mx=Math.max(o.mx,x.a);o.mo[k]=(o.mo[k]||0)+x.a})));
+function guess(v){const n=nk(v);if(n=="gc")return"Gastos comunes";for(const c in KW)for(const w of KW[c])if(n.includes(w))return c;return""}
+function toggleCat(i){const k=CK[i],j=cs.indexOf(k);if(j<0)cs.push(k);else cs.splice(j,1);sel=null;drawStats()}
+function autoCat(){const f=document.getElementById("fc");if(!f||f.value)return;const v=document.getElementById("fn").value,n=nk(v);if(!n)return;let c="";outer:for(const m of Object.values(S.m))for(const s of ["f","c","v","x"])for(const x of m[s])if(x.k&&nk(x.n)==n){c=x.k;break outer}if(!c)c=guess(v);if(c)f.value=c}
+function autoAsignar(){if(!confirm("Se asignará categoría a los movimientos sin categoría según su nombre. Podrás cambiarla después en cada movimiento. ¿Continuar?"))return;Object.keys(S.m).forEach(k=>["f","c","v","x"].forEach(s=>S.m[k][s].forEach(x=>{if(!x.k){const c=s=="c"?"Gastos comunes":s=="v"?"Inversiones":guess(x.n);if(c)x.k=c}})));try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}Object.keys(S.m).forEach(k=>sync(k));drawStats()}
+function drawStats(){const mp={},ss=sf=="all"?["f","c","v","x"]:[sf],ks=Object.keys(S.m).filter(k=>k.slice(0,4)==cur.slice(0,4)).sort();let unc=0;
+ks.forEach(k=>ss.forEach(s=>M(k)[s].forEach(x=>{const c=x.k||"";if(!c)unc++;if(cs.length&&cs.indexOf(c)<0)return;const o=mp[c]||(mp[c]={c,t:0,n:0,cn:{},mo:{}});o.t+=x.a;o.n++;o.mo[k]=(o.mo[k]||0)+x.a;o.cn[x.n]=(o.cn[x.n]||0)+x.a})));
 const L=Object.values(mp).sort((a,b)=>b.t-a.t),T=L.reduce((t,o)=>t+o.t,0),nm=ks.length||1,mx=L.length?L[0].t:1,I=ks.reduce((t,k)=>t+calc(k).I,0);
 const mt=ks.map(k=>L.reduce((t,o)=>t+(o.mo[k]||0),0)),mm=Math.max(1,...mt);
-let h=`<div class="card"><div class="mu">${nq?"«"+esc(q)+"»":"Todos los conceptos"} · ${sm=="Y"?"Año "+cur.slice(0,4):lab(cur)}</div><div class="big" style="font-size:32px">${eur(T)}</div><div class="mu">${sm=="Y"?eur(T/nm)+" de media al mes · ":""}${pc(T,I)} de tus ingresos</div></div>
-<div class="card" style="${sm=="Y"?"":"display:none"}">${ks.map((k,i)=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span><i style="width:${mt[i]/mm*55}%;background:var(--b)"></i><span class="mu">${eur(mt[i])}</span></div>`).join("")}</div>
-<div class="card">${L.length?L.map((o,i)=>`<div class="row" style="flex-wrap:wrap" onclick="sel=sel===${i}?null:${i};drawStats()"><span class="n">${esc(o.n)} <span class="mu">×${o.c}</span></span><b>${eur(o.t)}</b><div style="flex-basis:100%"><div class="sb" style="width:${o.t/mx*100}%"></div></div>${sel===i?`<div style="flex-basis:100%" class="mu">Media por gasto ${eur(o.t/o.c)} · máximo ${eur(o.mx)}<br>${ks.filter(k=>o.mo[k]).map(k=>MN[+k.slice(5)-1].slice(0,3)+" "+eur(o.mo[k])).join(" · ")}</div>`:""}</div>`).join(""):'<div class="mu">Sin resultados</div>'}</div>`;
+let h=`<div class="card" style="padding:0"><button class="dd" onclick="co=!co;drawStats()"><span>Categorías: ${cs.length?cs.map(k=>k||"Sin categoría").join(", "):"Todas"}</span><span>${co?"▴":"▾"}</span></button>${co?`<div class="dl">${CK.map((k,i)=>`<label><input type="checkbox" ${cs.indexOf(k)>=0?"checked":""} onchange="toggleCat(${i})"><span>${k||"Sin categoría"}</span></label>`).join("")}<button class="add" onclick="cs=[];drawStats()">Quitar selección</button></div>`:""}</div>
+<div class="card"><div class="mu">${cs.length?cs.length+(cs.length==1?" categoría":" categorías"):"Todas las categorías"} · Año ${cur.slice(0,4)}</div><div class="big" style="font-size:32px">${eur(T)}</div><div class="mu">${eur(T/nm)} de media al mes · ${pc(T,I)} de tus ingresos</div></div>
+<div class="card">${ks.map((k,i)=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span><i style="width:${mt[i]/mm*55}%;background:var(--b)"></i><span class="mu">${eur(mt[i])}</span></div>`).join("")}</div>
+<div class="card">${L.length?L.map((o,i)=>`<div class="row" style="flex-wrap:wrap" onclick="sel=sel===${i}?null:${i};drawStats()"><span class="n">${o.c||"Sin categoría"} <span class="mu">×${o.n}</span></span><span class="mu">${pc(o.t,T)}</span><b>${eur(o.t)}</b><div style="flex-basis:100%"><div class="sb" style="width:${o.t/mx*100}%"></div></div>${sel===i?`<div style="flex-basis:100%" class="mu">${Object.entries(o.cn).sort((a,b)=>b[1]-a[1]).map(([n,v])=>esc(n)+" "+eur(v)).join(" · ")}<br>${ks.filter(k=>o.mo[k]).map(k=>MN[+k.slice(5)-1].slice(0,3)+" "+eur(o.mo[k])).join(" · ")}</div>`:""}</div>`).join(""):'<div class="mu">Sin resultados</div>'}</div>`;
+if(unc)h+=`<div class="card"><div class="mu" style="margin-bottom:8px">Tienes ${unc} ${unc==1?"movimiento":"movimientos"} sin categoría.</div><button class="btn" onclick="autoAsignar()">Asignar categorías automáticamente</button></div>`;
 document.getElementById("sl").innerHTML=h}
 async function expo(){const t=JSON.stringify(S),n="gastos-copia-"+new Date().toISOString().slice(0,10)+".json";
 try{const f=new File([t],n,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Copia de Gastos"});return}}catch(e){if(e&&e.name=="AbortError")return}
 const u=URL.createObjectURL(new Blob([t],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function impo(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o={},cl=a=>(Array.isArray(a)?a:[]).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,9)),n:String(x.n||""),a:Number(x.a)||0}));
+function impo(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o={},cl=a=>(Array.isArray(a)?a:[]).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,9)),n:String(x.n||""),a:Number(x.a)||0,k:String(x.k||"")}));
 Object.keys(j.m||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)){const m=j.m[k];o[k]={i:cl(m.i),f:cl(m.f),x:cl(m.x),c:cl(m.c),v:cl(m.v),g:Number(m.g)||0}}});
 if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;S={m:o};save();Object.keys(S.m).forEach(sync);render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
 function pickUser(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">\u00bfQui\u00e9n eres?</h2>${Object.keys(UN).map(u=>`<button class="btn" style="${u==U?"":"background:var(--bg);color:var(--tx);border:1px solid var(--ln)"}" onclick="setUser('${u}')">${UN[u]}${u==U?" \u2713":""}</button>`).join("")}<div class="mu">Cada usuario tiene sus propios datos.</div>${fuser?`<div class="mu">Sesi\u00f3n: ${esc((fuser.email||"").split("@")[0])}</div><button class="btn d" onclick="logout()">Cerrar sesi\u00f3n</button>`:""}`;document.getElementById("ov").classList.add("on")}
@@ -159,18 +167,21 @@ const fail=e=>{if(!dbc){cloud="Error: "+(e&&e.code||"conexi\u00f3n");paint()}};
 unsub=col.onSnapshot({includeMetadataChanges:true},handle,fail);
 col.get({source:"server"}).then(handle).catch(fail)}
 let ed=null;
-function openSheet(k,id){const L=(M(cur)[k]||[]);const it=id?L.find(x=>x.id==id):null;ed={k,id:it?it.id:null};
+function openSheet(k,id,keep){const g=i=>document.getElementById(i);const it=id?Object.keys(SEC).map(s=>(M(cur)[s]||[]).find(x=>x.id==id)).find(Boolean):null;ed={k,id:it?it.id:null};
+const pv=keep&&g("fn")?{n:g("fn").value,a:g("fa").value,c:g("fc")?g("fc").value:""}:null;
 const names=[...new Set(Object.values(S.m).flatMap(m=>m[k].map(x=>x.n)))];
-document.getElementById("sheet").innerHTML=`<div class="chips">${Object.keys(SEC).map(t=>`<button class="${t==k?"on":""}" onclick="openSheet('${t}',${it&&t==k?`'${it.id}'`:"null"})">${SEC[t][0]}</button>`).join("")}</div>
-<input id="fn" list="dl" placeholder="Concepto" value="${it?esc(it.n):""}" autocomplete="off"><datalist id="dl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
-<input id="fa" inputmode="decimal" placeholder="Importe (€)" value="${it?it.a:""}">
-<button class="btn" onclick="commit()">Guardar</button>${it?'<button class="btn d" onclick="del()">Eliminar</button>':""}`;
-document.getElementById("ov").classList.add("on");setTimeout(()=>document.getElementById(it?"fa":"fn").focus(),50)}
+const vn=pv?pv.n:it?it.n:"",va=pv?pv.a:it?it.a:"",dc=k=="c"?"Gastos comunes":k=="v"?"Inversiones":"",vc=pv&&pv.c?pv.c:it&&it.k?it.k:dc;
+g("sheet").innerHTML=`<div class="chips">${Object.keys(SEC).map(t=>`<button class="${t==k?"on":""}${t=="i"?" gi":""}" onclick="openSheet('${t}',${it?`'${it.id}'`:"null"},1)">${SEC[t][0]}</button>`).join("")}</div>
+${k!="i"?`<select id="fc"><option value="">Categoría</option>${CATS.map(c=>`<option value="${c}"${c==vc?" selected":""}>${c}</option>`).join("")}</select>`:""}
+<input id="fn" list="dl" placeholder="Concepto" value="${esc(String(vn))}" autocomplete="off" oninput="autoCat()"><datalist id="dl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+<input id="fa" inputmode="decimal" placeholder="Importe (€)" value="${esc(String(va))}">
+<button class="btn" onclick="commit()">Guardar</button>${it?`<button class="btn d" onclick="del()">Eliminar</button>`:""}`;
+g("ov").classList.add("on");if(!keep)setTimeout(()=>g(it?"fa":"fn").focus(),50)}
 function closeSheet(){document.getElementById("ov").classList.remove("on")}
 function commit(){const n=document.getElementById("fn").value.trim(),a=num(document.getElementById("fa").value);if(!n||!a)return;
 if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur];
 if(ed.id){Object.keys(SEC).forEach(k=>{m[k]=m[k].filter(x=>x.id!=ed.id)})}
-m[ed.k].push({id:ed.id||Math.random().toString(36).slice(2,9),n,a});save();closeSheet();if(tab>2)tab=0;render()}
+const fc=document.getElementById("fc");m[ed.k].push({id:ed.id||Math.random().toString(36).slice(2,9),n,a,k:fc?fc.value:""});save();closeSheet();if(tab>2)tab=0;render()}
 function del(){const m=S.m[cur];Object.keys(SEC).forEach(k=>{m[k]=m[k].filter(x=>x.id!=ed.id)});save();closeSheet();render()}
 document.getElementById("fab").onclick=()=>openSheet(tab==1?"x":"x");
 document.getElementById("ov").onclick=e=>{if(e.target.id=="ov")closeSheet()};
