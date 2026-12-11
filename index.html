@@ -64,6 +64,7 @@ nav button{border-radius:26px;padding:8px 2px}nav button.on{background:rgba(59,1
 .btn{box-shadow:var(--hi)}.ov{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#lg{background:var(--bg)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--ln)}}
 .hd select{display:block}.ys{font-size:15px;font-weight:600;color:var(--mu)}.pop{min-width:250px;max-width:310px}
+.pop{background:var(--pop);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}:root{--pop:rgba(255,255,255,.96)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pop:rgba(30,30,37,.97)}}:root[data-theme="dark"]{--pop:rgba(30,30,37,.97)}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
@@ -85,9 +86,18 @@ const nm=()=>U.charAt(0).toUpperCase()+U.slice(1);
 const nowKey=(()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")})();
 function saludo(){const h=new Date().getHours();return h>=6&&h<14?"Buenos días":h>=14&&h<21?"Buenas tardes":"Buenas noches"}
 function fechaHoy(){const s=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)}
-function saveDef(){const m=M(cur);if(!m.i.length&&!m.f.length){alert("Este mes no tiene ingresos ni gastos fijos para guardar.");return}
-if(!confirm("Se guardarán los ingresos y gastos fijos de "+lab(cur)+" como valores por defecto"+(S.def?", sustituyendo los que hubiera guardados":"")+". ¿Continuar?"))return;
-const cp=a=>a.map(x=>({n:x.n,a:x.a,k:x.k||""}));S.def={i:cp(m.i),f:cp(m.f)};try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncDef();render()}
+let DD={i:[],f:[]};
+const dg=i=>document.getElementById(i);
+function openDef(){const d=S.def||{},cp=a=>(a||[]).map(x=>({n:x.n,a:x.a,k:x.k||""}));DD={i:cp(d.i),f:cp(d.f)};if(!DD.i.length)DD.i.push({n:"",a:"",k:""});if(!DD.f.length)DD.f.push({n:"",a:"",k:""});drawDef();dg("ov").classList.add("on")}
+function readDef(){["i","f"].forEach(s=>{DD[s]=DD[s].map((x,j)=>{const n=dg("dn_"+s+j),a=dg("da_"+s+j),c=dg("dc_"+s+j);return{n:n?n.value:x.n,a:a?a.value:x.a,k:c?c.value:x.k}})})}
+function defRows(s){return DD[s].map((x,j)=>`<div style="display:grid;grid-template-columns:1fr 104px 36px;gap:8px;align-items:center"><input id="dn_${s}${j}" placeholder="Concepto" value="${esc(String(x.n))}" autocomplete="off"${s=="f"?` oninput="defCat(${j})"`:""}><input id="da_${s}${j}" inputmode="decimal" placeholder="€" value="${esc(String(x.a))}"><button class="nv" style="width:36px;height:36px;color:var(--r)" onclick="defDel('${s}',${j})" aria-label="Quitar">\u00d7</button>${s=="f"?`<select id="dc_f${j}" style="grid-column:1/-1"><option value="">Categor\u00eda</option>${CATS.map(c=>`<option value="${c}"${c==x.k?" selected":""}>${c}</option>`).join("")}</select>`:""}</div>`).join("")}
+function drawDef(){dg("sheet").innerHTML=`<h2 style="margin:0">Valores por defecto</h2><div class="mu">Escribe aqu\u00ed tus ingresos y gastos fijos habituales. Luego podr\u00e1s a\u00f1adirlos a cualquier mes con un toque desde el resumen.</div>
+<div style="max-height:52vh;overflow-y:auto;display:grid;gap:10px;align-content:start;padding-right:2px"><div class="sh"><h2 style="color:var(--g)">Ingresos</h2><button class="add" onclick="defAdd('i')">+ A\u00f1adir</button></div>${defRows("i")}<div class="sh" style="margin-top:8px"><h2>Gastos fijos</h2><button class="add" onclick="defAdd('f')">+ A\u00f1adir</button></div>${defRows("f")}</div>
+<button class="btn" onclick="defSave()">Guardar</button><button class="btn d" onclick="closeSheet()" style="color:var(--mu)">Cancelar</button>`}
+function defAdd(s){readDef();DD[s].push({n:"",a:"",k:""});drawDef();setTimeout(()=>{const e=dg("dn_"+s+(DD[s].length-1));if(e){e.focus();e.scrollIntoView({block:"nearest"})}},50)}
+function defDel(s,j){readDef();DD[s].splice(j,1);drawDef()}
+function defCat(j){const c=dg("dc_f"+j);if(!c||c.value)return;const v=guess(dg("dn_f"+j).value);if(v)c.value=v}
+function defSave(){readDef();const cl=a=>a.map(x=>({n:String(x.n).trim(),a:num(x.a),k:x.k||""})).filter(x=>x.n&&x.a);S.def={i:cl(DD.i),f:cl(DD.f)};try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncDef();closeSheet();render()}
 function addDef(){if(!S.def)return;if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur];let n=0;
 ["i","f"].forEach(s=>(S.def[s]||[]).forEach(x=>{if(!m[s].some(y=>y.n==x.n&&y.a==x.a)){m[s].push({id:Math.random().toString(36).slice(2,9),n:x.n,a:x.a,k:x.k||""});n++}}));
 if(!n){alert("Ya están añadidos todos los ingresos y gastos fijos por defecto en este mes.");return}
@@ -103,7 +113,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v10"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v11"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -119,7 +129,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;render()" aria-label="Men\u00fa"><i></i><i></i><i></i></button><span class="who0">👤 ${nm()}</span>${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();saveDef()">Guardar ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div><div class="hd"><small>${tab==3?"Ahorros":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div></header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;render()" aria-label="Men\u00fa"><i></i><i></i><i></i></button><span class="who0">👤 ${nm()}</span>${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();openDef()">Ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div><div class="hd"><small>${tab==3?"Ahorros":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["x",c.X]];
@@ -131,8 +141,8 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 <div class="bar">${segs.map(([k,v])=>`<i style="width:${w(v)}%;background:var(${SEC[k][1]})"></i>`).join("")}<i style="width:${w(c.g)}%;background:var(--g);opacity:.45"></i><i style="width:${w(c.D)}%;background:var(--g)"></i></div>
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
-h+=S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<button class="btn" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="text-align:center;margin:6px 12px">Guarda tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v10 (toca para reintentar)</div>`;
+h+=S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<button class="btn" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="text-align:center;margin:6px 12px">Define tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v11 (toca para reintentar)</div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 }else if(tab==2){
