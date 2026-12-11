@@ -65,6 +65,9 @@ nav button{border-radius:26px;padding:8px 2px}nav button.on{background:rgba(59,1
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--ln)}}
 .hd select{display:block}.ys{font-size:15px;font-weight:600;color:var(--mu)}.pop{min-width:250px;max-width:310px}
 .pop{background:var(--pop);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}:root{--pop:rgba(255,255,255,.96)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pop:rgba(30,30,37,.97)}}:root[data-theme="dark"]{--pop:rgba(30,30,37,.97)}
+nav button,nav button.on{color:var(--tx)}nav button b{display:flex;align-items:center;justify-content:center;height:24px;line-height:1}nav button b svg{width:22px;height:22px;display:block}nav button.on{font-weight:700}
+header{padding-bottom:26px}
+.opt{display:grid;gap:3px;justify-items:center;text-align:center;padding:12px 8px;border-radius:16px;border:2px solid var(--glass-b);background:var(--glass-in);color:var(--tx);font:inherit;font-size:13px}.opt b{font-size:17px}.opt.on{border-color:var(--ac);background:rgba(59,130,246,.18)}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
@@ -75,6 +78,7 @@ nav button{border-radius:26px;padding:8px 2px}nav button.on{background:rgba(59,1
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const SEC={i:["Ingresos","--g"],f:["Gastos fijos","--b"],c:["Gastos comunes","--p"],v:["Inversiones","--o"],x:["Gastos extra","--r"]};
 const KEY="gastos_alex_v1";
@@ -91,17 +95,28 @@ const dg=i=>document.getElementById(i);
 function openDef(){const d=S.def||{},cp=a=>(a||[]).map(x=>({n:x.n,a:x.a,k:x.k||""}));DD={i:cp(d.i),f:cp(d.f)};if(!DD.i.length)DD.i.push({n:"",a:"",k:""});if(!DD.f.length)DD.f.push({n:"",a:"",k:""});drawDef();dg("ov").classList.add("on")}
 function readDef(){["i","f"].forEach(s=>{DD[s]=DD[s].map((x,j)=>{const n=dg("dn_"+s+j),a=dg("da_"+s+j),c=dg("dc_"+s+j);return{n:n?n.value:x.n,a:a?a.value:x.a,k:c?c.value:x.k}})})}
 function defRows(s){return DD[s].map((x,j)=>`<div style="display:grid;grid-template-columns:1fr 104px 36px;gap:8px;align-items:center"><input id="dn_${s}${j}" placeholder="Concepto" value="${esc(String(x.n))}" autocomplete="off"${s=="f"?` oninput="defCat(${j})"`:""}><input id="da_${s}${j}" inputmode="decimal" placeholder="€" value="${esc(String(x.a))}"><button class="nv" style="width:36px;height:36px;color:var(--r)" onclick="defDel('${s}',${j})" aria-label="Quitar">\u00d7</button>${s=="f"?`<select id="dc_f${j}" style="grid-column:1/-1"><option value="">Categor\u00eda</option>${CATS.map(c=>`<option value="${c}"${c==x.k?" selected":""}>${c}</option>`).join("")}</select>`:""}</div>`).join("")}
-function drawDef(){dg("sheet").innerHTML=`<h2 style="margin:0">Valores por defecto</h2><div class="mu">Escribe aqu\u00ed tus ingresos y gastos fijos habituales. Luego podr\u00e1s a\u00f1adirlos a cualquier mes con un toque desde el resumen.</div>
+function drawDef(){dg("sheet").innerHTML=`<h2 style="margin:0">Valores por defecto</h2><div class="mu">Escribe aqu\u00ed tus ingresos y gastos fijos habituales. Luego podr\u00e1s a\u00f1adirlos a cualquier mes con un toque desde Movimientos.</div>
 <div style="max-height:52vh;overflow-y:auto;display:grid;gap:10px;align-content:start;padding-right:2px"><div class="sh"><h2 style="color:var(--g)">Ingresos</h2><button class="add" onclick="defAdd('i')">+ A\u00f1adir</button></div>${defRows("i")}<div class="sh" style="margin-top:8px"><h2>Gastos fijos</h2><button class="add" onclick="defAdd('f')">+ A\u00f1adir</button></div>${defRows("f")}</div>
 <button class="btn" onclick="defSave()">Guardar</button><button class="btn d" onclick="closeSheet()" style="color:var(--mu)">Cancelar</button>`}
 function defAdd(s){readDef();DD[s].push({n:"",a:"",k:""});drawDef();setTimeout(()=>{const e=dg("dn_"+s+(DD[s].length-1));if(e){e.focus();e.scrollIntoView({block:"nearest"})}},50)}
 function defDel(s,j){readDef();DD[s].splice(j,1);drawDef()}
 function defCat(j){const c=dg("dc_f"+j);if(!c||c.value)return;const v=guess(dg("dn_f"+j).value);if(v)c.value=v}
 function defSave(){readDef();const cl=a=>a.map(x=>({n:String(x.n).trim(),a:num(x.a),k:x.k||""})).filter(x=>x.n&&x.a);S.def={i:cl(DD.i),f:cl(DD.f)};try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncDef();closeSheet();render()}
-function addDef(){if(!S.def)return;if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur];let n=0;
-["i","f"].forEach(s=>(S.def[s]||[]).forEach(x=>{if(!m[s].some(y=>y.n==x.n&&y.a==x.a)){m[s].push({id:Math.random().toString(36).slice(2,9),n:x.n,a:x.a,k:x.k||""});n++}}));
-if(!n){alert("Ya están añadidos todos los ingresos y gastos fijos por defecto en este mes.");return}
-save();render()}
+let CF=[],CA=[];
+function addDef(){if(!S.def)return;const m=M(cur);CA=[];CF=[];
+["i","f"].forEach(t=>(S.def[t]||[]).forEach(x=>{const same=m[t].filter(y=>nk(String(y.n))==nk(String(x.n)));
+if(!same.length)CA.push({s:t,x});else if(!same.some(y=>y.a==x.a))CF.push({s:t,x,ex:same,pick:"m"})}));
+if(!CF.length){if(!CA.length){alert("Ya están añadidos todos los ingresos y gastos fijos por defecto en este mes.");return}applyDef();return}
+drawCF();dg("ov").classList.add("on")}
+function drawCF(){const nw=CA.length;
+dg("sheet").innerHTML=`<h2 style="margin:0">Conceptos repetidos</h2><div class="mu">Estos conceptos ya existen en ${lab(cur)} con otro importe. Elige cu\u00e1l mantener en cada caso.${nw?` Adem\u00e1s se a\u00f1adir\u00e1n ${nw} concepto${nw>1?"s":""} nuevo${nw>1?"s":""}.`:""}</div>
+<div id="cfl" style="max-height:50vh;overflow-y:auto;display:grid;gap:14px;align-content:start">${CF.map((c,j)=>`<div style="display:grid;gap:8px"><div><b>${esc(c.x.n)}</b> <span class="mu">\u00b7 ${SEC[c.s][0]}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="opt${c.pick=="m"?" on":""}" onclick="cfPick(${j},'m')"><span class="mu">En el mes</span><b>${c.ex.map(y=>eur(y.a)).join(" + ")}</b><span>${c.pick=="m"?"\u2713 Mantener":"Descartar"}</span></button><button class="opt${c.pick=="d"?" on":""}" onclick="cfPick(${j},'d')"><span class="mu">Por defecto</span><b>${eur(c.x.a)}</b><span>${c.pick=="d"?"\u2713 Mantener":"Descartar"}</span></button></div></div>`).join("")}</div>
+<button class="btn" onclick="applyDef()">Aplicar</button><button class="btn d" style="color:var(--mu)" onclick="closeSheet()">Cancelar</button>`}
+function cfPick(j,p){const e=dg("cfl"),st=e?e.scrollTop:0;CF[j].pick=p;drawCF();const n=dg("cfl");if(n)n.scrollTop=st}
+function applyDef(){if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur],id=()=>Math.random().toString(36).slice(2,9);
+CA.forEach(({s:t,x})=>m[t].push({id:id(),n:x.n,a:x.a,k:x.k||""}));
+CF.forEach(c=>{if(c.pick=="d"){const k=c.x.k||(c.ex[0]&&c.ex[0].k)||"";m[c.s]=m[c.s].filter(y=>nk(String(y.n))!=nk(String(c.x.n)));m[c.s].push({id:id(),n:c.x.n,a:c.x.a,k})}});
+CA=[];CF=[];save();closeSheet();render()}
 function syncDef(){if(!fdb||!fuser||!S.def)return;if(!dbc){const d=getDirty();if(d.indexOf("defecto")<0){d.push("defecto");setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.def));clearTimeout(TM.def);TM.def=setTimeout(()=>col.doc("defecto").set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 function mopts(){const y=+cur.slice(0,4);let o="";for(let m=1;m<=12;m++){const k=y+"-"+String(m).padStart(2,"0");o+=`<option value="${k}"${k==cur?" selected":""}>${MN[m-1]}</option>`}return o}
@@ -143,8 +158,8 @@ ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${S
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v11 (toca para reintentar)</div>`;
 }else if(tab==1){
-h+=S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<button class="btn" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="text-align:center;margin:6px 12px">Define tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`;
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
+h+=`<div style="margin-top:56px;margin-bottom:44px;padding-top:22px;border-top:1px dashed var(--ln);text-align:center">`+(S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<div class="mu" style="font-size:12px;margin-bottom:8px">Valores por defecto</div><button class="btn" style="width:auto;padding:8px 16px;font-size:13px;font-weight:600;border-radius:12px" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="font-size:12px;margin:0 12px">Define tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`)+`</div>`;
 }else if(tab==2){
 h+=`<div class="chips" style="margin-bottom:10px">${[["all","Todo"],["x","Extra"],["f","Fijos"],["c","Comunes"],["v","Inversión"]].map(([k,t])=>`<button class="${k==sf?"on":""}" onclick="sf='${k}';sel=null;render()">${t}</button>`).join("")}</div><div id="sl"></div>`;
 }else if(tab==3){
@@ -153,7 +168,7 @@ h+=`<div class="card hero"><div class="l">Ahorro real ${cur.slice(0,4)}</div><di
 h+=ks.map((k,i)=>{const q=ys[i];return`<div class="card" onclick="cur='${k}';tab=0;render()"><div class="sh"><h2>${lab(k)}</h2><b class="${q.sv>=0?"pos":"neg"}">${eur(q.sv)}</b></div><div class="bw"><i style="width:${Math.abs(q.sv)/mx*85}%;background:var(${q.sv>=0?"--g":"--r"})"></i></div><div class="mu">${q.g?"Objetivo "+eur(q.g)+" · "+(q.sv>=q.g?"cumplido":(k<nowKey?"te faltaron ":"te faltan ")+eur(q.g-q.sv)):"Sin objetivo"} · Invertido ${eur(q.V)}</div></div>`}).join("")+'<div class="sec">Ahorro real = ingresos menos todos los gastos e inversiones del mes</div>';
 }
 app.innerHTML=h;if(tab==2)drawStats();
-document.getElementById("tabs").innerHTML=[["◎","Resumen"],["☰","Movimientos"],["◔","Estadísticas"],["◈","Ahorros"]].map((t,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()"><b>${t[0]}</b>${t[1]}</button>`).join("")}
+document.getElementById("tabs").innerHTML=[[HOME,"Inicio"],["☰","Movimientos"],["◔","Estadísticas"],["◈","Ahorros"]].map((t,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()"><b>${t[0]}</b>${t[1]}</button>`).join("")}
 function setGoal(v){if(!S.m[cur])S.m[cur]=blank();S.m[cur].g=num(v);save();render()}
 let q="",sf="all",sel=null,sS=false,sE=false,sm="Y",mo=false,cs=[],co=false;
 const CATS=["Hogar","Seguros","Teléfono","Agua","Electricidad","Gastos comunes","Inversiones","Ocio","Salud","Impuestos","Regalos","Caprichos"],CK=CATS.concat([""]);
