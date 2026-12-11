@@ -44,6 +44,25 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .hd{flex-basis:100%;text-align:left}.hd small{display:block;font-size:12px;color:var(--mu);font-weight:500}.ms{width:auto;max-width:100%;font-size:22px;font-weight:700;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238e8e99' stroke-width='2'/%3E%3C/svg%3E") no-repeat right center;padding:2px 22px 2px 0;-webkit-appearance:none;appearance:none}.hola{font-size:48px;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--ac);margin-bottom:8px}.who0{font-weight:700}#lg{background:var(--bg)}.dd{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;color:var(--tx);font:inherit;padding:14px 16px;text-align:left}.dl{padding:0 16px 12px;display:grid;gap:2px}.dl label{display:flex;align-items:center;gap:10px;padding:8px 0}.dl input{width:20px;height:20px;padding:0}.chips .gi{color:var(--g);border-color:var(--g)}.chips .gi.on{background:var(--g);color:#0b0b0e}.who{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:13px;font-weight:600}#lg .sheet input{width:100%}
 html{background:var(--bg)}:root{padding-bottom:0}
 body{min-height:calc(100vh + 4px)}
+
+/* ===== Liquid Glass ===== */
+:root{--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.75);--glass-in:rgba(255,255,255,.5);--glass-top:rgba(242,242,247,.6);--sh:0 8px 30px rgba(31,38,135,.12);--hi:inset 0 1px 0 rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16);--glass-in:rgba(255,255,255,.08);--glass-top:rgba(11,11,14,.55);--sh:0 10px 32px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.22)}}
+html{background:var(--bg)}body{background:transparent}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 34% at 12% 0%,rgba(59,130,246,.34),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(167,139,250,.26),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(61,220,132,.18),transparent 72%)}
+body::before{background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+.card,.pop,.sheet,nav{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
+.card{border-radius:28px}.sheet{border-radius:30px 30px 0 0;border-bottom:0;background:var(--glass-top);-webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%)}
+.hb,.who,.chips button{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--glass-b);box-shadow:var(--hi)}
+.chips .on{background:var(--ac);border-color:rgba(255,255,255,.35)}.chips .gi.on{background:var(--g)}
+input,select{background:var(--glass-in);border:1px solid var(--glass-b)}.ms{background-color:transparent;border:0}
+.bar{background:var(--glass-in)}.row{border-top-color:rgba(127,127,127,.22)}
+header{margin:0 -16px;padding-left:16px;padding-right:16px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
+nav{left:12px;right:12px;bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 10px));max-width:456px;margin:0 auto;border-radius:34px;padding:6px}
+nav button{border-radius:26px;padding:8px 2px}nav button.on{background:rgba(59,130,246,.2);box-shadow:var(--hi)}
+.fab{bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 10px)) + 86px);background:rgba(59,130,246,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 28px rgba(59,130,246,.45)}
+.btn{box-shadow:var(--hi)}.ov{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#lg{background:var(--bg)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--ln)}}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
@@ -72,7 +91,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v7"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v8"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -88,7 +107,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;render()" aria-label="Men\u00fa"><i></i><i></i><i></i></button><span class="who0">\U0001F464 ${nm()}</span>${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div><div class="hd"><small>${tab==3?"Ahorros":tab==2?"Estad\u00edsticas":"Mes"}</small>${tab<2?`<select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div></header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;render()" aria-label="Men\u00fa"><i></i><i></i><i></i></button><span class="who0">👤 ${nm()}</span>${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div><div class="hd"><small>${tab==3?"Ahorros":tab==2?"Estad\u00edsticas":"Mes"}</small>${tab<2?`<select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["x",c.X]];
@@ -101,7 +120,7 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div></div>`;
 if(!S.m[cur]&&S.m[prevKey(cur)])h+=`<button class="btn" onclick="copyPrev()">Copiar ingresos y fijos de ${lab(prevKey(cur))}</button>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v7 (toca para reintentar)</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v8 (toca para reintentar)</div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 }else if(tab==2){
