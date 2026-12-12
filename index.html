@@ -77,6 +77,7 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 .sbar .fr{display:block;min-width:3px;border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1px rgba(60,60,67,.22)}
 .dot0{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(127,127,127,.65);margin:0 1px 0 2px;vertical-align:-1px}
 .who0{border:0;background:none;color:var(--tx);font:inherit;font-weight:700;display:flex;align-items:center;gap:7px;padding:4px 0;flex:none}.av{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--glass-b)}.pop.pr{left:auto;right:0;min-width:220px}
+.vr{display:flex;justify-content:space-between;align-items:center;font-size:17px;cursor:pointer;padding:16px 18px}.vv{display:flex;align-items:center;gap:10px;color:var(--mu)}.vv svg{opacity:.6}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
@@ -89,6 +90,7 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
+const VER={a:"26",m:"12",n:17,f:"12 dic 2026",c:["En Reparto de ingresos se quitan el importe grande y el bloque Gastado con su porcentaje.","Ahora muestra: Utilizando (gastado real, sin el ahorro objetivo) de (ingresos totales)."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const SEC={i:["Ingresos","--g"],f:["Gastos fijos","--b"],c:["Gastos comunes","--p"],v:["Inversiones","--o"],x:["Gastos extra","--r"]};
 const KEY="gastos_alex_v1";
@@ -114,6 +116,7 @@ function defAdd(s){readDef();DD[s].push({n:"",a:"",k:""});drawDef();setTimeout((
 function defDel(s,j){readDef();DD[s].splice(j,1);drawDef()}
 function defCat(j){const c=dg("dc_f"+j);if(!c||c.value)return;const v=guess(dg("dn_f"+j).value);if(v)c.value=v}
 function defSave(){readDef();const cl=a=>a.map(x=>({n:String(x.n).trim(),a:num(x.a),k:x.k||""})).filter(x=>x.n&&x.a);S.def={i:cl(DD.i),f:cl(DD.f)};try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncDef();closeSheet();render()}
+function openVer(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">Versi\u00f3n de CAT</h2><div class="card" style="margin:0"><div style="font-size:24px;font-weight:700">CAT ${verS()}</div><div class="mu" style="margin:2px 0 12px">Fecha de actualizaci\u00f3n: ${VER.f}</div><ul style="margin:0;padding-left:20px;display:grid;gap:8px">${VER.c.map(t=>`<li>${t}</li>`).join("")}</ul></div><button class="btn" onclick="closeSheet()">Cerrar</button>`;document.getElementById("ov").classList.add("on")}
 let CF=[],CA=[];
 function addDef(){if(!S.def)return;const m=M(cur);CA=[];CF=[];
 ["i","f"].forEach(t=>(S.def[t]||[]).forEach(x=>{const same=m[t].filter(y=>nk(String(y.n))==nk(String(x.n)));
@@ -136,7 +139,8 @@ function quitarFoto(){delete S.foto;mu=false;saveFoto()}
 function saveFoto(){mu=false;try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncFoto();render()}
 function syncFoto(){if(!fdb||!fuser)return;if(!dbc){const d=getDirty();if(d.indexOf("perfil")<0){d.push("perfil");setDirty(d)}return}
 const col=dbc,data={foto:S.foto||""};clearTimeout(TM.foto);TM.foto=setTimeout(()=>col.doc("perfil").set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
-function mopts(){const y=+cur.slice(0,4);let o="";for(let m=1;m<=12;m++){const k=y+"-"+String(m).padStart(2,"0");o+=`<option value="${k}"${k==cur?" selected":""}>${MN[m-1]}</option>`}return o}
+function fixK(k){return k.slice(0,4)=="2026"&&+k.slice(5,7)<7?"2026-07":k}
+function mopts(){const y=+cur.slice(0,4);let o="";for(let m=(y==2026?7:1);m<=12;m++){const k=y+"-"+String(m).padStart(2,"0");o+=`<option value="${k}"${k==cur?" selected":""}>${MN[m-1]}</option>`}return o}
 function yopts(){const ys=Object.keys(S.m).map(k=>+k.slice(0,4)).concat([+nowKey.slice(0,4),+cur.slice(0,4)]),a=Math.min(...ys),b=Math.max(...ys);let o="";for(let y=a;y<=b;y++)o+=`<option value="${y}"${y==+cur.slice(0,4)?" selected":""}>${y}</option>`;return o}
 const lk=()=>U=="alex"?KEY:"gastos_"+U+"_v1";
 let S;function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(lk()))}catch(e){}S=s&&s.m?s:{m:{}}}loadLocal();
@@ -145,7 +149,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v15"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -160,7 +164,7 @@ function calc(k){const m=M(k),I=sum(m.i),F=sum(m.f),C=sum(m.c),V=sum(m.v),X=sum(
 function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Math.floor(m/12);m=(m%12+12)%12;cur=y+"-"+String(m+1).padStart(2,"0");render()}
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
-function render(){
+function render(){cur=fixK(cur);
 const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;mu=false;render()" aria-label="Men\u00fa"><i></i><i></i><i></i></button><div class="hd"><small>${tab==3?"Ahorros":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div><button class="who0" onclick="mu=!mu;mo=false;render()">${S.foto?`<img class="av" src="${S.foto}" alt="">`:"👤"}<span>${nm()}</span></button>${mu?`<div class="bk" onclick="mu=false;render()"></div><div class="pop pr"><div class="pl">FOTO DE PERFIL</div><button onclick="mu=false;render();document.getElementById('fto').click()">${S.foto?"Cambiar foto":"Añadir foto"}</button>${S.foto?`<button class="rd" onclick="quitarFoto()">Quitar foto</button>`:""}</div>`:""}${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();openDef()">Ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
@@ -169,12 +173,13 @@ h+=`<div class="card hero">${cur==nowKey?`<div class="fecha">${fechaHoy()}</div>
 <div class="mu">${c.g?(ok?(cur<nowKey?"Cumpliste el objetivo con ":"Cumples el objetivo con ")+eur(c.D)+" de margen":(cur<nowKey?"Te faltaron ":"Te faltan ")+eur(-c.D)+" para el objetivo"):(ok?"Sin objetivo fijado":(cur<nowKey?"Gastaste "+eur(-c.D)+" más de lo que ingresaste":"Gastas "+eur(-c.D)+" más de lo que ingresas"))}</div>
 <div class="goal"><span class="mu">Ahorro objetivo</span><input id="goal" inputmode="decimal" value="${c.g||""}" placeholder="0 €" onchange="setGoal(this.value)"></div>
 ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))}%;background:var(--g)"></i></div><div class="mu">Ahorro real ${eur(c.sv)} de ${eur(c.g)}</div>`:""}</div>
-<div class="card"><div class="row" style="border-top:0;padding-top:0;align-items:flex-end"><div><div class="mu" style="text-transform:uppercase;letter-spacing:.05em">Reparto de ingresos</div><div style="font-size:24px;font-weight:700">${eur(c.I)}</div></div><div style="text-align:right"><div class="mu">Gastado</div><span class="mu">${pc(c.T+c.X,c.I)}</span> <b>${eur(c.T+c.X)}</b></div></div>
+<div class="card"><div class="mu" style="text-transform:uppercase;letter-spacing:.05em">Reparto de ingresos</div><div style="font-size:19px;margin:6px 0 14px">Utilizando <b>${eur(c.T+c.X)}</b> de <b>${eur(c.I)}</b></div>
 ${sbar(c)}
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div>
 <div class="row"><span class="n"><span class="dot0"></span> Disponible</span><span class="mu">${pc(Math.max(0,c.D),c.I)}</span><b${c.D<0?' class="neg"':""}>${eur(c.D)}</b></div></div>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v15 (toca para reintentar)</div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} (toca para reintentar)</div>`;
+h+=`<div class="card vr" onclick="openVer()" role="button"><span>Versi\u00f3n de CAT</span><span class="vv">${verS()}<svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5 1.5 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 h+=`<div style="margin-top:56px;margin-bottom:44px;padding-top:22px;border-top:1px dashed var(--ln);text-align:center">`+(S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<div class="mu" style="font-size:12px;margin-bottom:8px">Valores por defecto</div><button class="btn" style="width:auto;padding:8px 16px;font-size:13px;font-weight:600;border-radius:12px" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="font-size:12px;margin:0 12px">Define tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`)+`</div>`;
