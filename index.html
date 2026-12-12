@@ -73,8 +73,9 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 .hd{flex:1 1 auto;flex-basis:auto;min-width:0;line-height:1.1}.hd small{font-size:11px;line-height:1.2}
 .ms{font-size:18px;padding:0 20px 0 0;line-height:1.2}.ys{font-size:12px}
 .who0{flex:none}
-.sbar{display:flex;gap:2px;height:38px;border-radius:11px;overflow:hidden;margin:14px 0 12px}.sbar i{display:block;min-width:2px;border-radius:3px}
-.sbar .fr{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;border-radius:3px;background:var(--glass-in);box-shadow:inset 0 0 0 1px var(--glass-b);color:var(--tx);font-size:15px;font-weight:600}
+.sbar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 14px}.sbar i{display:block;min-width:2px;border-radius:2px}
+.sbar .fr{display:block;min-width:3px;border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1px rgba(60,60,67,.22)}
+.dot0{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(127,127,127,.65);margin:0 1px 0 2px;vertical-align:-1px}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><h2 style="margin:0">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
@@ -96,7 +97,7 @@ const UN={alex:"Alex",ana:"Ana"};let U="alex";try{const u=localStorage.getItem("
 const nm=()=>U.charAt(0).toUpperCase()+U.slice(1);
 const nowKey=(()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")})();
 function sbar(c){const seg=[["--b",c.F],["--p",c.C],["--o",c.V],["--r",c.X],["--g",c.g]].filter(s=>s[1]>0),fr=Math.max(0,c.D);
-return `<div class="sbar">${seg.map(s=>`<i style="flex:${s[1]} 1 0;background:var(${s[0]})"></i>`).join("")}${fr>0||!seg.length?`<span class="fr" style="flex:${fr>0?fr:1} 1 0">${eur(fr)}</span>`:""}</div>`}
+return `<div class="sbar">${seg.map(s=>`<i style="flex:${s[1]} 1 0;background:var(${s[0]})"></i>`).join("")}${fr>0||!seg.length?`<span class="fr" style="flex:${fr>0?fr:1} 1 0"></span>`:""}</div>`}
 function saludo(){const h=new Date().getHours();return h>=6&&h<14?"Buenos días":h>=14&&h<21?"Buenas tardes":"Buenas noches"}
 function fechaHoy(){const s=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)}
 let DD={i:[],f:[]};
@@ -137,7 +138,7 @@ let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=nu
 const dk=()=>"gastos_d_"+U;
 function getDirty(){try{return JSON.parse(localStorage.getItem(dk()))||[]}catch(e){return[]}}
 function setDirty(a){try{localStorage.setItem(dk(),JSON.stringify(a))}catch(e){}}
-function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v13"}
+function paint(){const e=document.getElementById("cl");if(e)e.textContent="☁ "+cloud+" · v14"}
 function sync(k){if(!fdb||!fuser||!S.m[k])return;if(!dbc){const d=getDirty();if(d.indexOf(k)<0){d.push(k);setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.m[k])),key=U+k;clearTimeout(TM[key]);TM[key]=setTimeout(()=>col.doc(k).set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
 const save=()=>{try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}sync(cur)};
@@ -165,8 +166,8 @@ ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))
 ${sbar(c)}
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div>
-<div class="row"><span class="n"><span style="color:var(--mu)">○</span> Disponible</span><span class="mu">${pc(Math.max(0,c.D),c.I)}</span><b${c.D<0?' class="neg"':""}>${eur(c.D)}</b></div></div>`;
-h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v13 (toca para reintentar)</div>`;
+<div class="row"><span class="n"><span class="dot0"></span> Disponible</span><span class="mu">${pc(Math.max(0,c.D),c.I)}</span><b${c.D<0?' class="neg"':""}>${eur(c.D)}</b></div></div>`;
+h+=`<div class="sec" id="cl" onclick="connect()" style="text-align:center">☁ ${cloud} · v14 (toca para reintentar)</div>`;
 }else if(tab==1){
 h+=Object.keys(SEC).map(k=>{const L=m[k];return`<div class="card"><div class="sh"><h2${k=="i"?' style="color:var(--g)"':""}>${SEC[k][0]} · ${eur(sum(L))}</h2><button class="add" onclick="openSheet('${k}')">+ Añadir</button></div>${L.length?L.map(x=>`<div class="row" onclick="openSheet('${k}','${x.id}')"><span class="n">${esc(x.n)}${x.k?` <span class="mu">· ${x.k}</span>`:""}</span><span class="mu">${pc(x.a,c.I)}</span><b${k=="i"?' class="pos"':""}>${eur(x.a)}</b></div>`).join(""):'<div class="mu">Sin movimientos</div>'}</div>`}).join("");
 h+=`<div style="margin-top:56px;margin-bottom:44px;padding-top:22px;border-top:1px dashed var(--ln);text-align:center">`+(S.def&&((S.def.i||[]).length||(S.def.f||[]).length)?`<div class="mu" style="font-size:12px;margin-bottom:8px">Valores por defecto</div><button class="btn" style="width:auto;padding:8px 16px;font-size:13px;font-weight:600;border-radius:12px" onclick="addDef()">Añadir ingresos y gastos fijos por defecto</button>`:`<div class="mu" style="font-size:12px;margin:0 12px">Define tus ingresos y gastos fijos habituales desde el menú ☰ para añadirlos aquí con un toque.</div>`)+`</div>`;
