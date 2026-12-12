@@ -90,8 +90,11 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:18,f:"12 dic 2026",c:["Reparto de ingresos: el texto \"Utilizando\" es m\u00e1s peque\u00f1o y debajo indica que el ahorro objetivo no est\u00e1 incluido.","Al pulsar esos datos cambian a porcentaje (Has utilizado un …% del total) y al volver a pulsar, a importes.","La versi\u00f3n ahora se muestra siempre como Cata."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
-let upct=false;
+const VER={a:"26",m:"12",n:19,f:"12 dic 2026",c:["La app recuerda la \u00faltima vista de cada usuario: importes o porcentaje en Reparto de ingresos, y gastado o restante en el dato de arriba.","En porcentaje, el texto muestra tambi\u00e9n los ingresos: Has utilizado un …% de …€."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+let upct=false;var viewReady;
+const vk=()=>"gastos_vista_"+U;
+function loadView(){let v={};try{v=JSON.parse(localStorage.getItem(vk()))||{}}catch(e){}sS=!!v.s;upct=!!v.p}
+function saveView(){try{localStorage.setItem(vk(),JSON.stringify({s:sS,p:upct}))}catch(e){}}
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const SEC={i:["Ingresos","--g"],f:["Gastos fijos","--b"],c:["Gastos comunes","--p"],v:["Inversiones","--o"],x:["Gastos extra","--r"]};
 const KEY="gastos_alex_v1";
@@ -144,7 +147,7 @@ function fixK(k){return k.slice(0,4)=="2026"&&+k.slice(5,7)<7?"2026-07":k}
 function mopts(){const y=+cur.slice(0,4);let o="";for(let m=(y==2026?7:1);m<=12;m++){const k=y+"-"+String(m).padStart(2,"0");o+=`<option value="${k}"${k==cur?" selected":""}>${MN[m-1]}</option>`}return o}
 function yopts(){const ys=Object.keys(S.m).map(k=>+k.slice(0,4)).concat([+nowKey.slice(0,4),+cur.slice(0,4)]),a=Math.min(...ys),b=Math.max(...ys);let o="";for(let y=a;y<=b;y++)o+=`<option value="${y}"${y==+cur.slice(0,4)?" selected":""}>${y}</option>`;return o}
 const lk=()=>U=="alex"?KEY:"gastos_"+U+"_v1";
-let S;function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(lk()))}catch(e){}S=s&&s.m?s:{m:{}}}loadLocal();
+let S;function loadLocal(){let s=null;try{s=JSON.parse(localStorage.getItem(lk()))}catch(e){}S=s&&s.m?s:{m:{}};if(viewReady)loadView()}loadLocal();
 const d=new Date();let cur=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),tab=0;
 let dbc=null,cloud="Solo en este dispositivo",TM={},unsub=null,fdb=null,fauth=null,fuser=null;
 const dk=()=>"gastos_d_"+U;
@@ -170,11 +173,11 @@ const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><di
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["x",c.X]];
-h+=`<div class="card hero">${cur==nowKey?`<div class="fecha">${fechaHoy()}</div><div class="hola">${saludo()}, ${nm()}</div>`:""}<div onclick="sS=!sS;render()" style="cursor:pointer"><div class="l">${sS?(cur<nowKey?"Gastaste ese mes":"Gastado este mes"):(cur<nowKey?"Te qued\u00f3 ese mes":"Te queda este mes")}</div><div class="big ${sS?"":ok?"pos":"neg"}">${eur(sS?c.T+c.X:c.D)}</div></div>
+h+=`<div class="card hero">${cur==nowKey?`<div class="fecha">${fechaHoy()}</div><div class="hola">${saludo()}, ${nm()}</div>`:""}<div onclick="sS=!sS;saveView();render()" style="cursor:pointer"><div class="l">${sS?(cur<nowKey?"Gastaste ese mes":"Gastado este mes"):(cur<nowKey?"Te qued\u00f3 ese mes":"Te queda este mes")}</div><div class="big ${sS?"":ok?"pos":"neg"}">${eur(sS?c.T+c.X:c.D)}</div></div>
 <div class="mu">${c.g?(ok?(cur<nowKey?"Cumpliste el objetivo con ":"Cumples el objetivo con ")+eur(c.D)+" de margen":(cur<nowKey?"Te faltaron ":"Te faltan ")+eur(-c.D)+" para el objetivo"):(ok?"Sin objetivo fijado":(cur<nowKey?"Gastaste "+eur(-c.D)+" más de lo que ingresaste":"Gastas "+eur(-c.D)+" más de lo que ingresas"))}</div>
 <div class="goal"><span class="mu">Ahorro objetivo</span><input id="goal" inputmode="decimal" value="${c.g||""}" placeholder="0 €" onchange="setGoal(this.value)"></div>
 ${c.g?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,c.sv/c.g*100))}%;background:var(--g)"></i></div><div class="mu">Ahorro real ${eur(c.sv)} de ${eur(c.g)}</div>`:""}</div>
-<div class="card"><div class="mu" style="text-transform:uppercase;letter-spacing:.05em">Reparto de ingresos</div><div onclick="upct=!upct;render()" style="cursor:pointer;margin:6px 0 14px"><div style="font-size:16px">${upct&&c.I>0?`Has utilizado un <b>${pc(c.T+c.X,c.I)}</b> del total`:`Utilizando <b>${eur(c.T+c.X)}</b> de <b>${eur(c.I)}</b>`}</div><div class="mu" style="font-size:12px;margin-top:2px">El ahorro objetivo no está incluido en estos datos.</div></div>
+<div class="card"><div class="mu" style="text-transform:uppercase;letter-spacing:.05em">Reparto de ingresos</div><div onclick="upct=!upct;saveView();render()" style="cursor:pointer;margin:6px 0 14px"><div style="font-size:16px">${upct&&c.I>0?`Has utilizado un <b>${pc(c.T+c.X,c.I)}</b> de <b>${eur(c.I)}</b>`:`Utilizando <b>${eur(c.T+c.X)}</b> de <b>${eur(c.I)}</b>`}</div><div class="mu" style="font-size:12px;margin-top:2px">El ahorro objetivo no está incluido en estos datos.</div></div>
 ${sbar(c)}
 ${segs.map(([k,v])=>`<div class="row"><span class="n"><span style="color:var(${SEC[k][1]})">●</span> ${SEC[k][0]}</span><span class="mu">${pc(v,c.I)}</span><b>${eur(v)}</b></div>`).join("")}
 <div class="row"><span class="n"><span style="color:var(--g)">●</span> Ahorro objetivo</span><span class="mu">${pc(c.g,c.I)}</span><b>${eur(c.g)}</b></div>
@@ -195,6 +198,7 @@ app.innerHTML=h;if(tab==2)drawStats();
 document.getElementById("tabs").innerHTML=[[HOME,"Inicio"],["☰","Movimientos"],["◔","Estadísticas"],["◈","Ahorros"]].map((t,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()"><b>${t[0]}</b>${t[1]}</button>`).join("")}
 function setGoal(v){if(!S.m[cur])S.m[cur]=blank();S.m[cur].g=num(v);save();render()}
 let q="",sf="all",sel=null,sS=false,sE=false,sm="Y",mo=false,mu=false,cs=[],co=false;
+viewReady=true;loadView();
 const CATS=["Hogar","Seguros","Teléfono","Agua","Electricidad","Gastos comunes","Inversiones","Ocio","Salud","Impuestos","Regalos","Caprichos"],CK=CATS.concat([""]);
 const KW={"Hogar":["hipoteca","comunidad","ikea","cocina","balda","ventilador","luces","aerotermia"],"Seguros":["seguro","verisure"],"Teléfono":["telecom","movil","telefono","vodafone","movistar","orange"],"Agua":["aqualia","agua"],"Electricidad":["electricidad","plenitude","luz"],"Gastos comunes":["gastos comunes"],"Inversiones":["inversion","s&p","btc","bitcoin"],"Ocio":["cena","cine","desayuno","cafe","copas","mojitos","concierto","burgers","comida","barco","padel","psplus","eaplay","fifa","dazn","apple one","bet365","loteria","helado","scape"],"Salud":["dentista","medico","farmacia","gimnasio"],"Impuestos":["hacienda","irpf","impuesto"],"Regalos":["regalo","reyes","ramo"],"Caprichos":["ropa","camiseta","botas","amazon","ecoalf","xiaomi","kamera","walls","magsafe","pelu"]};
 function pickP(v){sel=null;if(v=="Y")sm="Y";else{sm="M";cur=v}render()}
