@@ -1,0 +1,2874 @@
+{
+ "2026-27": {
+  "actualizado": "2026-12-13T23:40:42.724370+00:00",
+  "matches": [
+   {
+    "r": 1,
+    "d": "2026-08-15",
+    "h": "Deportivo Alavés",
+    "a": "Getafe CF",
+    "ft": [
+     3,
+     0
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-15",
+    "h": "Sevilla FC",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": [
+     2,
+     1
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-16",
+    "h": "Real Racing Club de Santander",
+    "a": "Villarreal CF",
+    "ft": [
+     2,
+     2
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-16",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Levante UD",
+    "ft": [
+     3,
+     0
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-17",
+    "h": "RC Deportivo La Coruña",
+    "a": "Elche CF",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-19",
+    "h": "Club Atlético de Madrid",
+    "a": "Málaga CF",
+    "ft": [
+     2,
+     0
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-20",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Deportivo Alavés",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-21",
+    "h": "Real Betis Balompié",
+    "a": "Real Sociedad de Fútbol",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-22",
+    "h": "Athletic Club",
+    "a": "Sevilla FC",
+    "ft": [
+     1,
+     3
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-22",
+    "h": "Valencia CF",
+    "a": "RC Celta de Vigo",
+    "ft": [
+     0,
+     0
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-22",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Real Madrid CF",
+    "ft": [
+     1,
+     2
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-23",
+    "h": "Club Atlético de Madrid",
+    "a": "Villarreal CF",
+    "ft": [
+     2,
+     2
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-23",
+    "h": "Getafe CF",
+    "a": "Real Racing Club de Santander",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-23",
+    "h": "Elche CF",
+    "a": "FC Barcelona",
+    "ft": [
+     0,
+     5
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-24",
+    "h": "CA Osasuna",
+    "a": "Levante UD",
+    "ft": [
+     0,
+     0
+    ]
+   },
+   {
+    "r": 2,
+    "d": "2026-08-24",
+    "h": "Málaga CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-25",
+    "h": "Valencia CF",
+    "a": "Real Betis Balompié",
+    "ft": [
+     0,
+     1
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-26",
+    "h": "Real Madrid CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": [
+     4,
+     1
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-27",
+    "h": "RC Celta de Vigo",
+    "a": "CA Osasuna",
+    "ft": [
+     1,
+     2
+    ]
+   },
+   {
+    "r": 1,
+    "d": "2026-08-27",
+    "h": "FC Barcelona",
+    "a": "Athletic Club",
+    "ft": [
+     2,
+     0
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-28",
+    "h": "Real Racing Club de Santander",
+    "a": "Elche CF",
+    "ft": [
+     3,
+     2
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-28",
+    "h": "Deportivo Alavés",
+    "a": "Villarreal CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-29",
+    "h": "Levante UD",
+    "a": "Real Betis Balompié",
+    "ft": [
+     5,
+     2
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-29",
+    "h": "Real Sociedad de Fútbol",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": [
+     2,
+     1
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-29",
+    "h": "Sevilla FC",
+    "a": "Club Atlético de Madrid",
+    "ft": [
+     1,
+     3
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-30",
+    "h": "Real Madrid CF",
+    "a": "Málaga CF",
+    "ft": [
+     4,
+     0
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-30",
+    "h": "RC Deportivo La Coruña",
+    "a": "Valencia CF",
+    "ft": [
+     3,
+     1
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-30",
+    "h": "RC Celta de Vigo",
+    "a": "Athletic Club",
+    "ft": [
+     0,
+     2
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-31",
+    "h": "CA Osasuna",
+    "a": "Getafe CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 3,
+    "d": "2026-08-31",
+    "h": "FC Barcelona",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": [
+     5,
+     2
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-03",
+    "h": "Real Sociedad de Fútbol",
+    "a": "RC Celta de Vigo",
+    "ft": [
+     0,
+     0
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-04",
+    "h": "Real Betis Balompié",
+    "a": "Real Madrid CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-05",
+    "h": "Athletic Club",
+    "a": "Club Atlético de Madrid",
+    "ft": [
+     3,
+     0
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-05",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Real Racing Club de Santander",
+    "ft": [
+     3,
+     2
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-05",
+    "h": "Villarreal CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": [
+     2,
+     3
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-06",
+    "h": "Valencia CF",
+    "a": "FC Barcelona",
+    "ft": [
+     0,
+     5
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-06",
+    "h": "Deportivo Alavés",
+    "a": "CA Osasuna",
+    "ft": [
+     5,
+     2
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-06",
+    "h": "Málaga CF",
+    "a": "Levante UD",
+    "ft": [
+     0,
+     0
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-06",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Sevilla FC",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-07",
+    "h": "Getafe CF",
+    "a": "RC Celta de Vigo",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 4,
+    "d": "2026-09-07",
+    "h": "Elche CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": [
+     2,
+     3
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-11",
+    "h": "Sevilla FC",
+    "a": "Valencia CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-12",
+    "h": "Real Racing Club de Santander",
+    "a": "Deportivo Alavés",
+    "ft": [
+     2,
+     1
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-12",
+    "h": "CA Osasuna",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": [
+     0,
+     2
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-12",
+    "h": "Athletic Club",
+    "a": "Elche CF",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-12",
+    "h": "Real Madrid CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": [
+     4,
+     1
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-13",
+    "h": "RC Celta de Vigo",
+    "a": "Málaga CF",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-13",
+    "h": "Levante UD",
+    "a": "FC Barcelona",
+    "ft": [
+     2,
+     4
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-13",
+    "h": "Getafe CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-13",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Club Atlético de Madrid",
+    "ft": [
+     0,
+     3
+    ]
+   },
+   {
+    "r": 5,
+    "d": "2026-09-14",
+    "h": "Villarreal CF",
+    "a": "Real Betis Balompié",
+    "ft": [
+     1,
+     2
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-15",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": [
+     2,
+     1
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-15",
+    "h": "Deportivo Alavés",
+    "a": "Valencia CF",
+    "ft": [
+     0,
+     1
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-15",
+    "h": "Elche CF",
+    "a": "Real Madrid CF",
+    "ft": [
+     2,
+     3
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-16",
+    "h": "RC Deportivo La Coruña",
+    "a": "Sevilla FC",
+    "ft": [
+     0,
+     1
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-16",
+    "h": "Club Atlético de Madrid",
+    "a": "CA Osasuna",
+    "ft": [
+     4,
+     0
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-16",
+    "h": "FC Barcelona",
+    "a": "Real Racing Club de Santander",
+    "ft": [
+     7,
+     2
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-17",
+    "h": "Real Betis Balompié",
+    "a": "Getafe CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 6,
+    "d": "2026-09-17",
+    "h": "Málaga CF",
+    "a": "Villarreal CF",
+    "ft": [
+     1,
+     3
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-18",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Elche CF",
+    "ft": [
+     1,
+     3
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-19",
+    "h": "CA Osasuna",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-19",
+    "h": "Athletic Club",
+    "a": "Deportivo Alavés",
+    "ft": [
+     0,
+     0
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-19",
+    "h": "RC Celta de Vigo",
+    "a": "Real Racing Club de Santander",
+    "ft": [
+     5,
+     0
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-19",
+    "h": "Sevilla FC",
+    "a": "FC Barcelona",
+    "ft": [
+     1,
+     3
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-20",
+    "h": "Getafe CF",
+    "a": "Málaga CF",
+    "ft": [
+     1,
+     0
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-20",
+    "h": "Club Atlético de Madrid",
+    "a": "Real Madrid CF",
+    "ft": [
+     2,
+     1
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-20",
+    "h": "RC Deportivo La Coruña",
+    "a": "Real Betis Balompié",
+    "ft": [
+     1,
+     1
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-20",
+    "h": "Villarreal CF",
+    "a": "Levante UD",
+    "ft": [
+     3,
+     1
+    ]
+   },
+   {
+    "r": 7,
+    "d": "2026-09-20",
+    "h": "Valencia CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": [
+     2,
+     3
+    ]
+   },
+   {
+    "r": 8,
+    "d": "2026-10-09",
+    "h": "Málaga CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-10",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-10",
+    "h": "Deportivo Alavés",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-10",
+    "h": "FC Barcelona",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-10",
+    "h": "Real Madrid CF",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-11",
+    "h": "Elche CF",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-11",
+    "h": "Real Sociedad de Fútbol",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-11",
+    "h": "Real Betis Balompié",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-11",
+    "h": "Real Racing Club de Santander",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 8,
+    "d": "2026-10-12",
+    "h": "Levante UD",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-16",
+    "h": "RC Deportivo La Coruña",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-17",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-17",
+    "h": "Villarreal CF",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-17",
+    "h": "Real Betis Balompié",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-17",
+    "h": "Valencia CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-18",
+    "h": "CA Osasuna",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-18",
+    "h": "RC Celta de Vigo",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-18",
+    "h": "Málaga CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-18",
+    "h": "Real Madrid CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 9,
+    "d": "2026-10-19",
+    "h": "Getafe CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 6,
+    "d": "2026-10-21",
+    "h": "Levante UD",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Deportivo Alavés",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Athletic Club",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Sevilla FC",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Valencia CF",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "FC Barcelona",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Club Atlético de Madrid",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "RC Celta de Vigo",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 10,
+    "d": "2026-10-25",
+    "h": "Real Racing Club de Santander",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Real Betis Balompié",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Villarreal CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Elche CF",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Athletic Club",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Levante UD",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "RC Deportivo La Coruña",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "FC Barcelona",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Getafe CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Real Racing Club de Santander",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 11,
+    "d": "2026-11-01",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Elche CF",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "CA Osasuna",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Sevilla FC",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Valencia CF",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "RC Celta de Vigo",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Málaga CF",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Club Atlético de Madrid",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 12,
+    "d": "2026-11-08",
+    "h": "Villarreal CF",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Athletic Club",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "FC Barcelona",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Real Racing Club de Santander",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "CA Osasuna",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Getafe CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Real Madrid CF",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Deportivo Alavés",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Sevilla FC",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 13,
+    "d": "2026-11-22",
+    "h": "Levante UD",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "RC Celta de Vigo",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Elche CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Real Betis Balompié",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Valencia CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Real Madrid CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Levante UD",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "RC Deportivo La Coruña",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 14,
+    "d": "2026-11-29",
+    "h": "Málaga CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "CA Osasuna",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Sevilla FC",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Deportivo Alavés",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Club Atlético de Madrid",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Real Racing Club de Santander",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "FC Barcelona",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Getafe CF",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Athletic Club",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Villarreal CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 15,
+    "d": "2026-12-06",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Málaga CF",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Real Madrid CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "RC Deportivo La Coruña",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Levante UD",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Elche CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Villarreal CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Real Betis Balompié",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 16,
+    "d": "2026-12-13",
+    "h": "Club Atlético de Madrid",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Athletic Club",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Getafe CF",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Deportivo Alavés",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Valencia CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "CA Osasuna",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "FC Barcelona",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "RC Celta de Vigo",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "RC Deportivo La Coruña",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 17,
+    "d": "2026-12-20",
+    "h": "Sevilla FC",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Real Madrid CF",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Real Sociedad de Fútbol",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Levante UD",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Real Racing Club de Santander",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Málaga CF",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Real Betis Balompié",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "RC Celta de Vigo",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Villarreal CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 18,
+    "d": "2027-01-03",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Athletic Club",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Elche CF",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Real Madrid CF",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "CA Osasuna",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "RC Deportivo La Coruña",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Club Atlético de Madrid",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Deportivo Alavés",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Sevilla FC",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 19,
+    "d": "2027-01-10",
+    "h": "Valencia CF",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Málaga CF",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "FC Barcelona",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Villarreal CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Real Racing Club de Santander",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Levante UD",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "RC Celta de Vigo",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Getafe CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Real Betis Balompié",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 20,
+    "d": "2027-01-17",
+    "h": "Club Atlético de Madrid",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Real Madrid CF",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Getafe CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Valencia CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Elche CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Deportivo Alavés",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Real Racing Club de Santander",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "Athletic Club",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 21,
+    "d": "2027-01-24",
+    "h": "RC Deportivo La Coruña",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Real Betis Balompié",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Club Atlético de Madrid",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "RC Celta de Vigo",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Villarreal CF",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Levante UD",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "FC Barcelona",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Sevilla FC",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "CA Osasuna",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 22,
+    "d": "2027-01-31",
+    "h": "Málaga CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Athletic Club",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Deportivo Alavés",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Real Betis Balompié",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Elche CF",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Getafe CF",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "RC Deportivo La Coruña",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "Valencia CF",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 23,
+    "d": "2027-02-07",
+    "h": "FC Barcelona",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Sevilla FC",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "CA Osasuna",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "RC Celta de Vigo",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Villarreal CF",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Elche CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Valencia CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Levante UD",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Real Racing Club de Santander",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 24,
+    "d": "2027-02-14",
+    "h": "Real Madrid CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Deportivo Alavés",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Málaga CF",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Villarreal CF",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "FC Barcelona",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Athletic Club",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Sevilla FC",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Club Atlético de Madrid",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "RC Deportivo La Coruña",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 25,
+    "d": "2027-02-21",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "RC Celta de Vigo",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Levante UD",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Málaga CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "CA Osasuna",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Real Madrid CF",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Getafe CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Athletic Club",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Real Racing Club de Santander",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Real Betis Balompié",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 26,
+    "d": "2027-02-28",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "FC Barcelona",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Elche CF",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Deportivo Alavés",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Sevilla FC",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Club Atlético de Madrid",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Villarreal CF",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "Valencia CF",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "RC Deportivo La Coruña",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 27,
+    "d": "2027-03-07",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "CA Osasuna",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Elche CF",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Deportivo Alavés",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Athletic Club",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Real Betis Balompié",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Real Racing Club de Santander",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Málaga CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Getafe CF",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "FC Barcelona",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 28,
+    "d": "2027-03-14",
+    "h": "Real Madrid CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Villarreal CF",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Sevilla FC",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Levante UD",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "RC Celta de Vigo",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Real Racing Club de Santander",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Valencia CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 29,
+    "d": "2027-03-21",
+    "h": "Club Atlético de Madrid",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Levante UD",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "FC Barcelona",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Málaga CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Athletic Club",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "RC Deportivo La Coruña",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Elche CF",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Real Madrid CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Getafe CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 30,
+    "d": "2027-04-04",
+    "h": "Real Betis Balompié",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Villarreal CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Deportivo Alavés",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Valencia CF",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Sevilla FC",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "RC Celta de Vigo",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Real Racing Club de Santander",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "CA Osasuna",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 31,
+    "d": "2027-04-11",
+    "h": "Club Atlético de Madrid",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Club Atlético de Madrid",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "FC Barcelona",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Levante UD",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Málaga CF",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "RC Deportivo La Coruña",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Elche CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Deportivo Alavés",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Real Betis Balompié",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 32,
+    "d": "2027-04-18",
+    "h": "Getafe CF",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Getafe CF",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Valencia CF",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "RC Celta de Vigo",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "CA Osasuna",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Real Madrid CF",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Athletic Club",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Real Racing Club de Santander",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Villarreal CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "Sevilla FC",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 33,
+    "d": "2027-04-21",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "RC Deportivo La Coruña",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "RC Celta de Vigo",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "FC Barcelona",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Málaga CF",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Real Betis Balompié",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Elche CF",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Levante UD",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 34,
+    "d": "2027-05-02",
+    "h": "Club Atlético de Madrid",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Valencia CF",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "CA Osasuna",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Deportivo Alavés",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Athletic Club",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Real Racing Club de Santander",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Real Betis Balompié",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Real Madrid CF",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Getafe CF",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 35,
+    "d": "2027-05-09",
+    "h": "Villarreal CF",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Club Atlético de Madrid",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Sevilla FC",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Real Sociedad de Fútbol",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Elche CF",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Málaga CF",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "RC Deportivo La Coruña",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Levante UD",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Valencia CF",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "Real Madrid CF",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 36,
+    "d": "2027-05-16",
+    "h": "CA Osasuna",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Club Atlético de Madrid",
+    "a": "Athletic Club",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Deportivo Alavés",
+    "a": "Real Madrid CF",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Sevilla FC",
+    "a": "Getafe CF",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Villarreal CF",
+    "a": "CA Osasuna",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Real Racing Club de Santander",
+    "a": "Levante UD",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "RC Deportivo La Coruña",
+    "a": "RCD Espanyol de Barcelona",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Rayo Vallecano de Madrid",
+    "a": "Real Betis Balompié",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "FC Barcelona",
+    "a": "Málaga CF",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "Valencia CF",
+    "a": "Elche CF",
+    "ft": null
+   },
+   {
+    "r": 37,
+    "d": "2027-05-23",
+    "h": "RC Celta de Vigo",
+    "a": "Real Sociedad de Fútbol",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Levante UD",
+    "a": "RC Celta de Vigo",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Real Madrid CF",
+    "a": "RC Deportivo La Coruña",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Real Betis Balompié",
+    "a": "Club Atlético de Madrid",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Real Sociedad de Fútbol",
+    "a": "Villarreal CF",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Málaga CF",
+    "a": "Sevilla FC",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Elche CF",
+    "a": "Real Racing Club de Santander",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Athletic Club",
+    "a": "Rayo Vallecano de Madrid",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "RCD Espanyol de Barcelona",
+    "a": "Deportivo Alavés",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "Getafe CF",
+    "a": "FC Barcelona",
+    "ft": null
+   },
+   {
+    "r": 38,
+    "d": "2027-05-30",
+    "h": "CA Osasuna",
+    "a": "Valencia CF",
+    "ft": null
+   }
+  ]
+ }
+}
