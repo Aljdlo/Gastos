@@ -1,0 +1,80 @@
+# Guarda este archivo en tu repositorio como .github/workflows/resultados.yml
+# Cada lunes a las 23:59 (hora de Madrid) descarga los resultados de LaLiga y los guarda en resultados.json.
+# Catalina lo lee para rellenar sola la tabla de Resultados de la pestaña Apuestas.
+name: Actualizar resultados LaLiga
+on:
+  schedule:
+    - cron: "59 21 * * 1"   # 23:59 en Madrid en horario de verano
+    - cron: "59 22 * * 1"   # 23:59 en Madrid en horario de invierno
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  resultados:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar resultados
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, pathlib, re, unicodedata
+          def get(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+              return json.load(urllib.request.urlopen(req, timeout=30))
+          def toks(n):
+              n = unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower()
+              stop = {"cf","fc","ud","cd","sd","rcd","rc","ca","club","de","del","la","balompie","futbol"}
+              return {t for t in re.findall(r"[a-z]+", n) if t not in stop}
+          def ftof(m):
+              sc = m.get("score")
+              if isinstance(sc, list) and len(sc) == 2: return sc
+              if isinstance(sc, dict) and isinstance(sc.get("ft"), list): return sc["ft"]
+              return None
+          def sim(a, b):
+              A, B = toks(a), toks(b)
+              return len(A & B) / max(1, len(A | B))
+          hoy = datetime.date.today()
+          y = hoy.year if hoy.month >= 7 else hoy.year - 1
+          sk = f"{y}-{str(y + 1)[2:]}"
+          p = pathlib.Path("resultados.json")
+          out = json.loads(p.read_text()) if p.exists() else {}
+          old = {(m["r"], m["h"], m["a"]): m.get("ft") for m in out.get(sk, {}).get("matches", [])}
+          cal = get(f"https://raw.githubusercontent.com/openfootball/football.json/master/{sk}/es.1.json")["matches"]
+          espn = {}
+          for m in cal:
+              d = m.get("date", "")
+              if not d or datetime.date.fromisoformat(d) > hoy or ftof(m):
+                  continue
+              if d in espn:
+                  continue
+              d0 = (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).strftime("%Y%m%d")
+              d1 = (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).strftime("%Y%m%d")
+              try:
+                  espn[d] = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={d0}-{d1}").get("events", [])
+              except Exception as e:
+                  print("ESPN", d, e); espn[d] = []
+          res = []
+          for m in cal:
+              r = int(re.sub(r"\D", "", m["round"]) or 0)
+              ft = ftof(m) or old.get((r, m["team1"], m["team2"]))
+              if not ft and m.get("date") in espn:
+                  for ev in espn[m["date"]]:
+                      c = ev["competitions"][0]
+                      if not c.get("status", ev.get("status", {})).get("type", {}).get("completed"):
+                          continue
+                      h = next(x for x in c["competitors"] if x["homeAway"] == "home")
+                      a = next(x for x in c["competitors"] if x["homeAway"] == "away")
+                      if sim(h["team"]["displayName"], m["team1"]) >= 0.5 and sim(a["team"]["displayName"], m["team2"]) >= 0.5:
+                          ft = [int(h["score"]), int(a["score"])]
+                          break
+              res.append({"r": r, "d": m.get("date", ""), "h": m["team1"], "a": m["team2"], "ft": ft})
+          out[sk] = {"actualizado": datetime.datetime.now(datetime.timezone.utc).isoformat(), "matches": res}
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+          print(sk, sum(1 for m in res if m["ft"]), "partidos con resultado")
+          PY
+      - name: Guardar resultados.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add resultados.json
+          git diff --cached --quiet || (git commit -m "Actualizar resultados" && git push)
