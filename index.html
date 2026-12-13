@@ -109,6 +109,7 @@ table.it{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;font
 .it td{padding:9px 6px;text-align:right;white-space:nowrap;border-top:1px solid rgba(127,127,127,.22)}.it tbody tr{cursor:pointer}.it tfoot td{font-weight:700;border-top:1.5px solid var(--mu)}
 .tg{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}.tg.p{background:rgba(232,184,74,.22);color:var(--p)}.tg.r{background:var(--ac-soft);color:var(--ac)}
 .isum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;cursor:pointer}.isum span{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.isum b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips.tch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.chips.tch button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 4px;border-radius:14px;font-size:14px;font-weight:600;white-space:nowrap;min-width:0}.chips.tch i{width:8px;height:8px;border-radius:50%;flex:none}.chips.tch .on i{box-shadow:0 0 0 2px rgba(255,255,255,.75)}
 .dr2{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center}.ck{display:flex;gap:10px;align-items:center;font-size:14px}.ck input{width:20px;height:20px;padding:0;flex:none}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
@@ -123,7 +124,7 @@ table.it{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;font
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:28,f:"13 dic 2026",c:["Al pulsar + y elegir Inversiones se abre el mismo formulario de compra que en la pesta\u00f1a Inversi\u00f3n, y la compra se apunta tambi\u00e9n en Movimientos.","En la pesta\u00f1a Inversi\u00f3n, el + abre directamente la nueva compra.","Cada activo se puede contraer y desplegar tocando su nombre. Contra\u00eddo muestra el valor actual, el porcentaje y el precio actual.","Se quita la lista de apuntes de Inversiones en Movimientos, que ya est\u00e1n en Aportaciones."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:29,f:"13 dic 2026",c:["Los tipos de movimiento del bot\u00f3n + se ordenan en una cuadr\u00edcula sim\u00e9trica de 3 \u00d7 2, con nombres cortos y un punto con el color de cada tipo."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -161,6 +162,7 @@ function loadView(){let v={};try{v=JSON.parse(localStorage.getItem(vk()))||{}}ca
 function saveView(){try{localStorage.setItem(vk(),JSON.stringify({s:sS,p:upct,l:gl}))}catch(e){}}
 const MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const SEC={i:["Ingresos","--g"],f:["Gastos fijos","--fx"],c:["Gastos comunes","--p"],v:["Inversiones","--o"],t:["Créditos temporales","--cr"],x:["Gastos extra","--r"]};
+const TSH={i:"Ingresos",f:"Fijos",c:"Comunes",v:"Inversiones",t:"Cr\u00e9ditos",x:"Extra"};
 const KEY="gastos_alex_v1";
 const mk=(i,f,x,c,v,g)=>({i,f,x,c,v,g});
 const A=a=>a.map(([n,a])=>({id:Math.random().toString(36).slice(2,9),n,a}));
@@ -344,7 +346,7 @@ if(!keep)OE={id:o?o.id:null,a:o?o.a:(OE&&D.a.some(a=>a.id==OE.a)?OE.a:D.a[0].id)
 const a=D.a.find(x=>x.id==OE.a)||D.a[0];OE.a=a.id;
 const vd=pv&&pv.d?pv.d:o?o.d:(OM&&cur!=nowKey?cur+"-01":todayS()),vc=pv?pv.c:o?String(o.c):"",vp=pv?pv.p:o?String(o.p):"",vf=pv?pv.f:o?String(o.f||""):"",cp=aPx(a);
 const mvOn=pv&&pv.m!==null?pv.m:o?!!mvFind(o.mv):OM||!hidK(vd.slice(0,7));
-g("sheet").innerHTML=`${OM?`<div class="chips">${Object.keys(SEC).map(t=>`<button class="${t=="v"?"on":""}${t=="i"?" gi":""}" onclick="${t=="v"?"":`openSheet('${t}')`}">${SEC[t][0]}</button>`).join("")}</div>`:""}<h2 style="margin:0">${o?"Editar compra":"Nueva compra"}</h2>
+g("sheet").innerHTML=`${OM?`<div class="chips tch">${Object.keys(SEC).map(t=>`<button class="${t=="v"?"on":""}${t=="i"?" gi":""}" onclick="${t=="v"?"":`openSheet('${t}')`}"><i style="background:var(${SEC[t][1]})"></i>${TSH[t]}</button>`).join("")}</div>`:""}<h2 style="margin:0">${o?"Editar compra":"Nueva compra"}</h2>
 <div class="chips">${D.a.map(x=>`<button class="${x.id==a.id?"on":""}" onclick="OE.a='${x.id}';openOp(OE.id,1)">${esc(x.n)}</button>`).join("")}<button onclick="openAsset(null,1)">+ Activo</button></div>
 <div class="chips"><button class="${OE.t=="r"?"on":""}" onclick="OE.t='r';openOp(OE.id,1)">Peri\u00f3dica</button><button class="${OE.t=="p"?"on":""}" onclick="OE.t='p';openOp(OE.id,1)">Puntual</button></div>
 <div class="dr2"><span class="mu">Fecha</span><input id="od" type="date" value="${esc(vd)}" onchange="updOp()"></div>
@@ -467,7 +469,7 @@ function openSheet(k,id,keep){if(k=="t")return openCr(id,keep);if(k=="v"){const 
 const pv=keep&&g("fn")?{n:g("fn").value,a:g("fa").value,c:g("fc")?g("fc").value:""}:null;
 const names=[...new Set(Object.values(S.m).flatMap(m=>(m[k]||[]).map(x=>x.n)))];
 const vn=pv?pv.n:it?it.n:"",va=pv?pv.a:it?it.a:"",dc=k=="c"?"Gastos comunes":k=="v"?"Inversiones":"",vc=pv&&pv.c?pv.c:it&&it.k?it.k:dc;
-g("sheet").innerHTML=`<div class="chips">${Object.keys(SEC).map(t=>`<button class="${t==k?"on":""}${t=="i"?" gi":""}" onclick="openSheet('${t}',${it?`'${it.id}'`:"null"},1)">${SEC[t][0]}</button>`).join("")}</div>
+g("sheet").innerHTML=`<div class="chips tch">${Object.keys(SEC).map(t=>`<button class="${t==k?"on":""}${t=="i"?" gi":""}" onclick="openSheet('${t}',${it?`'${it.id}'`:"null"},1)"><i style="background:var(${SEC[t][1]})"></i>${TSH[t]}</button>`).join("")}</div>
 ${k!="i"?`<select id="fc"><option value="">Categoría</option>${CATS.map(c=>`<option value="${c}"${c==vc?" selected":""}>${c}</option>`).join("")}</select>`:""}
 <input id="fn" list="dl" placeholder="Concepto" value="${esc(String(vn))}" autocomplete="off" oninput="autoCat()"><datalist id="dl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
 <input id="fa" inputmode="decimal" placeholder="Importe (€)" value="${esc(String(va))}">
@@ -489,7 +491,7 @@ ed={k:"t",id:id||null,cr:!!cr};
 const pv=keep&&g("fn")?{n:g("fn").value,a:g("fa").value,c:g("fc")?g("fc").value:"",s:g("cs_y")?g("cs_y").value+"-"+g("cs_m").value:"",e:g("ce_y")?g("ce_y").value+"-"+g("ce_m").value:""}:null;
 const src=cr||ni,vn=pv?pv.n:src?src.n:"",va=pv?pv.a:src?src.a:"",vc=pv&&pv.c?pv.c:src&&src.k?src.k:"",s0=pv&&pv.s?pv.s:cr?cr.s:cur,e0=pv&&pv.e?pv.e:cr?cr.e:addM(cur,11);
 const names=[...new Set(Object.values(S.m).flatMap(m=>(m.f||[]).concat(m.c||[],m.x||[]).map(x=>x.n)).concat(CR().map(x=>x.n)))];
-g("sheet").innerHTML=`<div class="chips">${Object.keys(SEC).map(t=>`<button class="${t=="t"?"on":""}${t=="i"?" gi":""}" onclick="openSheet('${t}',${id?`'${id}'`:"null"},1)">${SEC[t][0]}</button>`).join("")}</div>
+g("sheet").innerHTML=`<div class="chips tch">${Object.keys(SEC).map(t=>`<button class="${t=="t"?"on":""}${t=="i"?" gi":""}" onclick="openSheet('${t}',${id?`'${id}'`:"null"},1)"><i style="background:var(${SEC[t][1]})"></i>${TSH[t]}</button>`).join("")}</div>
 <select id="fc"><option value="">Categoría</option>${CATS.map(c=>`<option value="${c}"${c==vc?" selected":""}>${c}</option>`).join("")}</select>
 <input id="fn" list="dl" placeholder="Concepto" value="${esc(String(vn))}" autocomplete="off" oninput="autoCat()"><datalist id="dl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
 <input id="fa" inputmode="decimal" placeholder="Cuota mensual (€)" value="${esc(String(va))}" oninput="updCr()">
