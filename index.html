@@ -122,7 +122,7 @@ table.it{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;font
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:26,f:"13 dic 2026",c:["Nueva pesta\u00f1a Inversi\u00f3n, como tu Excel: valor de la cartera, ganancia real y porcentaje, y una ficha por activo con precio medio, comisiones y unidades.","Tabla de operaciones de cada activo con tipo, fecha, cantidad, precio, comisi\u00f3n y unidades compradas.","Precio del Bitcoin en vivo y precio manual para fondos.","Importa y exporta tus compras en CSV desde el men\u00fa."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:26,f:"13 dic 2026",c:["Nueva pesta\u00f1a Inversi\u00f3n, como tu Excel: valor de la cartera, ganancia real y porcentaje, y una ficha por activo con precio medio, comisiones y unidades.","Tabla de operaciones de cada activo con tipo, fecha, cantidad, precio, comisi\u00f3n y unidades compradas.","Precio del Bitcoin en vivo y precio autom\u00e1tico diario para fondos con ticker de Yahoo.","Importa y exporta tus compras en CSV desde el men\u00fa."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -275,7 +275,7 @@ const INVD=()=>S.inv&&Array.isArray(S.inv.a)&&Array.isArray(S.inv.o)?S.inv:{a:[]
 function invW(){if(!S.inv||!Array.isArray(S.inv.a)||!Array.isArray(S.inv.o))S.inv={a:[],o:[]};return S.inv}
 const invData=()=>JSON.parse(JSON.stringify({a:INVD().a,o:INVD().o}));
 function cleanInv(j){if(!j||typeof j!="object")return null;const sid=x=>String(x||"").replace(/[^\w-]/g,"")||rid();
-const a=(Array.isArray(j.a)?j.a:[]).map(x=>({id:sid(x.id),n:String(x.n||""),isin:String(x.isin||""),k:x.k=="c"?"c":"f",cg:String(x.cg||""),mp:Number(x.mp)||0,md:String(x.md||"")})).filter(x=>x.n),ids=new Set(a.map(x=>x.id));
+const a=(Array.isArray(j.a)?j.a:[]).map(x=>({id:sid(x.id),n:String(x.n||""),isin:String(x.isin||""),k:x.k=="c"?"c":"f",cg:String(x.cg||""),yt:String(x.yt||"").trim(),mp:Number(x.mp)||0,md:String(x.md||"")})).filter(x=>x.n),ids=new Set(a.map(x=>x.id));
 const o=(Array.isArray(j.o)?j.o:[]).map(x=>({id:sid(x.id),a:String(x.a||""),d:String(x.d||""),t:x.t=="r"?"r":"p",c:Number(x.c)||0,p:Number(x.p)||0,f:Number(x.f)||0,mv:String(x.mv||"")})).filter(x=>ids.has(x.a)&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&x.c>0&&x.p>0);
 return{a,o}}
 function invSave(){try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncInv()}
@@ -294,18 +294,20 @@ const ACOL=["--o","--fx","--cr","--p","--g"];
 let PX={},PXU=null,pxBusy=0,pxT=0,ivo={},OE=null,AE=null;
 const pxk=()=>"gastos_px_"+U;
 function pxGet(){if(PXU!==U){PXU=U;try{PX=JSON.parse(localStorage.getItem(pxk()))||{}}catch(e){PX={}}}return PX}
-function fetchPx(force){const ids=[...new Set(INVD().a.map(a=>a.cg).filter(Boolean))],P=pxGet(),now=Date.now();if(!ids.length||pxBusy)return;
+const YMAP={IE00BYX5MX67:"0P0001CLDM.F"};let pjT=0;
+function fetchPJ(force){if(!INVD().a.some(a=>a.yt))return;const now=Date.now();if(!force&&now-pjT<10*60e3)return;pjT=now;fetch("precios.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!="object")return;const P=pxGet();let ch=0;Object.keys(j).forEach(k=>{const v=j[k];if(v&&+v.p>0){const o={p:+v.p,t:Date.parse(v.t)||now};const q=P["y:"+k];if(!q||q.p!=o.p||q.t!=o.t){P["y:"+k]=o;ch=1}}});if(ch){try{localStorage.setItem(pxk(),JSON.stringify(P))}catch(e){}if(tab==4&&!dg("ov").classList.contains("on"))render()}}).catch(()=>{})}
+function fetchPx(force){fetchPJ(force);const ids=[...new Set(INVD().a.map(a=>a.cg).filter(Boolean))],P=pxGet(),now=Date.now();if(!ids.length||pxBusy)return;
 if(!force&&(now-pxT<60e3||ids.every(i=>P[i]&&now-P[i].t<5*60e3)))return;pxBusy=1;pxT=now;
 fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ids.join(",")+"&vs_currencies=eur,usd").then(r=>r.json()).then(j=>{ids.forEach(i=>{const v=j&&j[i];if(v&&v.eur>0)P[i]={p:v.eur,u:v.usd||0,t:Date.now()}});try{localStorage.setItem(pxk(),JSON.stringify(P))}catch(e){}pxBusy=0;if(tab==4&&!dg("ov").classList.contains("on"))render()}).catch(()=>{pxBusy=0})}
 function hace(t){const m=Math.round((Date.now()-t)/60000);return m<1?"ahora mismo":m<60?"hace "+m+" min":new Date(t).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
 function lastOp(a){return INVD().o.filter(o=>o.a==a.id).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0)[0]}
-function aPx(a){if(a.cg){const P=pxGet()[a.cg];if(P)return{p:P.p,u:P.u,src:"auto",t:P.t}}if(a.mp>0)return{p:a.mp,src:"man",t:a.md};const l=lastOp(a);return l?{p:l.p,src:"last",t:l.d}:{p:0,src:"none"}}
+function aPx(a){if(a.cg){const P=pxGet()[a.cg];if(P)return{p:P.p,u:P.u,src:"auto",t:P.t}}if(a.yt){const P=pxGet()["y:"+a.yt];if(P)return{p:P.p,src:"auto",t:P.t,y:1}}if(a.mp>0)return{p:a.mp,src:"man",t:a.md};const l=lastOp(a);return l?{p:l.p,src:"last",t:l.d}:{p:0,src:"none"}}
 function aSt(a){const os=INVD().o.filter(o=>o.a==a.id),I=os.reduce((t,o)=>t+o.c,0),F=os.reduce((t,o)=>t+(o.f||0),0),Q=os.reduce((t,o)=>t+oU(o),0),px=aPx(a),V=Q*px.p,G=V-I;return{os,I,F,Q,px,V,G,P:I>0?G/I:0,pm:Q>0?(I-F)/Q:0}}
 function opTable(a,s){const L=s.os.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),hf=a.k=="c"||s.F>0,pf=n=>(n*100).toLocaleString("es-ES",{maximumFractionDigits:2})+" %";
 if(!L.length)return`<div class="mu" style="padding-top:8px">Sin compras todav\u00eda. Usa el bot\u00f3n + para a\u00f1adir la primera.</div>`;
 return`<div class="tbw"><table class="it"${hf?"":` style="min-width:0"`}><thead><tr><th>Tipo</th><th>Fecha</th><th>Cantidad</th><th>Precio</th>${hf?"<th>Comisi\u00f3n</th><th>% Com.</th>":""}<th>${a.k=="c"?uLab(a)+" comprados":"Participaciones"}</th></tr></thead><tbody>${L.map(o=>`<tr onclick="openOp('${o.id}')"><td><span class="tg ${o.t}">${o.t=="r"?"Peri\u00f3dica":"Puntual"}</span></td><td>${fd(o.d)}</td><td>${eur(o.c)}</td><td>${ep(o.p)}</td>${hf?`<td>${eur(o.f||0)}</td><td>${o.c?pf((o.f||0)/o.c):"\u2013"}</td>`:""}<td>${fq(oU(o),a)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">Total</td><td>${eur(s.I)}</td><td></td>${hf?`<td>${eur(s.F)}</td><td>${s.I?pf(s.F/s.I):""}</td>`:""}<td>${fq(s.Q,a)}</td></tr></tfoot></table></div>`}
 function aCard(a,s,i){const px=s.px,open=ivo[a.id]!==false,u=uLab(a);
-const note=px.src=="auto"?"en vivo \u00b7 "+hace(px.t)+(px.u?" \u00b7 "+usd(px.u):""):px.src=="man"?"manual \u00b7 "+fd(px.t):px.src=="last"?"\u00faltimo de compra \u00b7 toca para cambiar":"toca para a\u00f1adirlo";
+const note=px.y?"autom\u00e1tico \u00b7 cierre del "+fd(new Date(px.t).toISOString()):px.src=="auto"?"en vivo \u00b7 "+hace(px.t)+(px.u?" \u00b7 "+usd(px.u):""):px.src=="man"?"manual \u00b7 "+fd(px.t):px.src=="last"?"\u00faltimo de compra \u00b7 toca para cambiar":"toca para a\u00f1adirlo";
 return`<div class="card"><div class="sh"><h2><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(a.n)}</h2><button class="add" onclick="openAsset('${a.id}')">Editar</button></div>${a.isin?`<div class="mu">${esc(a.isin)}</div>`:""}
 <div class="ig"><div><span>Cantidad invertida</span><b>${eur(s.I)}</b></div><div><span>Valor actual</span><b>${eur(s.V)}</b></div>
 <div><span>Ganancia real</span><b class="${cls(s.G)}">${se(s.G)}</b></div><div><span>Porcentaje</span><b class="${cls(s.G)}">${sp(s.P)}</b></div>
@@ -360,13 +362,13 @@ function delOp(){const D=invW(),o=D.o.find(x=>x.id==OE.id);if(!o)return closeShe
 if(!confirm("Se eliminar\u00e1 esta compra"+(f?" y su apunte en Movimientos de "+lab(f.k):"")+". \u00bfContinuar?"))return;
 if(f){S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}D.o=D.o.filter(x=>x.id!=o.id);invSave();closeSheet();render()}
 function openAsset(id,back,keep){const g=dg,a=id?INVD().a.find(x=>x.id==id):null;
-const pv=keep&&g("an")?{n:g("an").value,i:g("ai")?g("ai").value:"",m:g("am")?g("am").value:""}:null;
+const pv=keep&&g("an")?{n:g("an").value,i:g("ai")?g("ai").value:"",y:g("ay")?g("ay").value:"",m:g("am")?g("am").value:""}:null;
 if(!keep)AE={id:a?a.id:null,back:!!back,k:a?a.k:"f",cg:a?a.cg:""};
 const vm=pv&&pv.m?pv.m:a&&a.mp?String(a.mp):"";
 g("sheet").innerHTML=`<h2 style="margin:0">${a?"Editar activo":"Nuevo activo"}</h2>
 <div class="chips"><button class="${AE.k=="c"?"on":""}" onclick="AE.k='c';if(!AE.cg)AE.cg='bitcoin';openAsset(AE.id,AE.back,1)">Criptomoneda</button><button class="${AE.k=="f"?"on":""}" onclick="AE.k='f';AE.cg='';openAsset(AE.id,AE.back,1)">Fondo, ETF o acci\u00f3n</button></div>
 <div class="dr2"><span class="mu">Nombre</span><input id="an" placeholder="${AE.k=="c"?"Nombre (p. ej. BTC)":"Nombre (p. ej. Fidelity S&amp;P 500)"}" value="${esc(pv?pv.n:a?a.n:"")}" autocomplete="off"></div>
-${AE.k=="f"?`<div class="dr2"><span class="mu">ISIN</span><input id="ai" placeholder="ISIN o ticker (opcional)" value="${esc(pv?pv.i:a?a.isin:"")}" autocomplete="off" autocapitalize="characters"></div>`:""}
+${AE.k=="f"?`<div class="dr2"><span class="mu">ISIN</span><input id="ai" placeholder="ISIN o ticker (opcional)" value="${esc(pv?pv.i:a?a.isin:"")}" autocomplete="off" autocapitalize="characters"></div><div class="dr2"><span class="mu">Ticker</span><input id="ay" placeholder="Ticker de Yahoo para precio autom\u00e1tico" value="${esc(pv?pv.y:a?(a.yt||YMAP[a.isin]||""):"")}" autocomplete="off" autocapitalize="characters"></div>`:""}
 ${AE.k=="c"?`<div class="dr2"><span class="mu">Precio</span><select id="acg" onchange="AE.cg=this.value;openAsset(AE.id,AE.back,1)">${[["bitcoin","Bitcoin, en vivo"],["ethereum","Ethereum, en vivo"],["","Lo escribo yo"]].map(([v,t])=>`<option value="${v}"${v==AE.cg?" selected":""}>${t}</option>`).join("")}</select></div>`:""}
 ${AE.cg?"":`<div class="dr2"><span class="mu">Precio actual</span><input id="am" inputmode="decimal" placeholder="Por ${AE.k=="c"?"unidad":"participaci\u00f3n"} (\u20ac)" value="${esc(vm)}"></div>`}
 <div id="aerr" class="mu" style="color:var(--r)"></div>
@@ -374,17 +376,17 @@ ${AE.cg?"":`<div class="dr2"><span class="mu">Precio actual</span><input id="am"
 g("ov").classList.add("on");if(!keep)setTimeout(()=>{const e=g("an");if(e&&!a)e.focus()},50)}
 function saveAsset(){const g=dg,n=g("an").value.trim();if(!n){g("aerr").textContent="Ponle un nombre al activo.";return}
 const D=invW(),old=AE.id?D.a.find(x=>x.id==AE.id):null,mp=g("am")?pn(g("am").value):old?old.mp:0;
-const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
+const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",yt:AE.k=="f"&&g("ay")?g("ay").value.trim().toUpperCase():"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
 if(old)D.a[D.a.indexOf(old)]=a;else D.a.push(a);invSave();
 if(AE.back){OE=OE||{id:null,t:"r"};OE.a=a.id;render();openOp(OE.id)}else{closeSheet();render()}}
 function delAsset(){const D=invW(),n=D.o.filter(o=>o.a==AE.id).length;if(!confirm("Se eliminar\u00e1 este activo"+(n?" y sus "+n+" compras":"")+". Los apuntes que haya en Movimientos se mantienen. \u00bfContinuar?"))return;
 D.a=D.a.filter(x=>x.id!=AE.id);D.o=D.o.filter(o=>o.a!=AE.id);invSave();closeSheet();render()}
 function openPx(id){const a=INVD().a.find(x=>x.id==id);if(!a)return;const P=a.cg?pxGet()[a.cg]:null;
 dg("sheet").innerHTML=`<h2 style="margin:0">Precio de ${esc(a.n)}</h2>
-${a.cg?`<div class="mu">${P?`Precio en vivo: <b>${ep(P.p)}</b>${P.u?" ("+usd(P.u)+")":""}, actualizado ${hace(P.t)}.`:"Todav\u00eda no se ha podido obtener el precio en vivo."} Se actualiza solo desde CoinGecko cada pocos minutos.</div><button class="btn" onclick="closeSheet();fetchPx(1)">Actualizar ahora</button><div class="mu">Si no hay conexi\u00f3n, se usar\u00e1 este precio:</div>`:`<div class="mu">Escribe el valor liquidativo actual de una participaci\u00f3n. Lo ver\u00e1s en tu banco o br\u00f3ker${a.isin?" buscando "+esc(a.isin):""}.</div>`}
+${a.yt&&!a.cg?(()=>{const Y=pxGet()["y:"+a.yt];return`<div class="mu">${Y?`Precio autom\u00e1tico: <b>${ep(Y.p)}</b>, cierre del ${fd(new Date(Y.t).toISOString())}.`:"Todav\u00eda no hay precio autom\u00e1tico."} Se actualiza cada d\u00eda con el ticker ${esc(a.yt)} de Yahoo Finance.</div><button class="btn" onclick="closeSheet();fetchPx(1)">Actualizar ahora</button><div class="mu">Si no hay precio autom\u00e1tico, se usar\u00e1 este:</div>`})():a.cg?`<div class="mu">${P?`Precio en vivo: <b>${ep(P.p)}</b>${P.u?" ("+usd(P.u)+")":""}, actualizado ${hace(P.t)}.`:"Todav\u00eda no se ha podido obtener el precio en vivo."} Se actualiza solo desde CoinGecko cada pocos minutos.</div><button class="btn" onclick="closeSheet();fetchPx(1)">Actualizar ahora</button><div class="mu">Si no hay conexi\u00f3n, se usar\u00e1 este precio:</div>`:`<div class="mu">Escribe el valor liquidativo actual de una participaci\u00f3n. Lo ver\u00e1s en tu banco o br\u00f3ker${a.isin?" buscando "+esc(a.isin):""}.</div>`}
 <input id="pxm" inputmode="decimal" placeholder="Precio actual (\u20ac)" value="${a.mp?String(a.mp):""}">${a.md?`<div class="mu">\u00daltimo precio escrito el ${fd(a.md)}</div>`:""}
 <button class="btn" onclick="savePx('${a.id}')">Guardar precio</button><button class="btn d" style="color:var(--mu)" onclick="closeSheet()">Cancelar</button>`;
-dg("ov").classList.add("on");if(!a.cg)setTimeout(()=>{const e=dg("pxm");if(e)e.focus()},50)}
+dg("ov").classList.add("on");if(!a.cg&&!a.yt)setTimeout(()=>{const e=dg("pxm");if(e)e.focus()},50)}
 function savePx(id){const D=invW(),a=D.a.find(x=>x.id==id),v=pn(dg("pxm").value);if(!a)return;a.mp=v>0?v:0;a.md=v>0?todayS():"";invSave();closeSheet();render()}
 function pDate(v){v=String(v).trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}return""}
 function impCsv(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{
@@ -394,7 +396,7 @@ const rows=L.map(l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,"").trim()));i
 const D=JSON.parse(JSON.stringify(INVD())),key=o=>o.a+"|"+o.d+"|"+o.c.toFixed(2)+"|"+o.p.toFixed(4),seen=new Set(D.o.map(key));let add=0,dup=0,bad=0;
 rows.forEach(c=>{const n=c[0]||"",d=pDate(c[2]||""),q=Math.round(pn(c[3])*100)/100,p=pn(c[4]),fe=Math.round(pn(c[5])*100)/100,isin=(c[6]||"").toUpperCase();
 if(!n||!d||!(q>0)||!(p>0)||fe<0||fe>=q){bad++;return}
-let a=D.a.find(x=>nk(x.n)==nk(n));if(!a){const cr=/btc|bitcoin|eth|ether|cripto/.test(nk(n))&&!isin;a={id:rid(),n,isin,k:cr?"c":"f",cg:cr?(/eth/.test(nk(n))?"ethereum":"bitcoin"):"",mp:0,md:""};D.a.push(a)}else if(isin&&!a.isin)a.isin=isin;
+let a=D.a.find(x=>nk(x.n)==nk(n));if(!a){const cr=/btc|bitcoin|eth|ether|cripto/.test(nk(n))&&!isin;a={id:rid(),n,isin,k:cr?"c":"f",cg:cr?(/eth/.test(nk(n))?"ethereum":"bitcoin"):"",yt:cr?"":YMAP[isin]||"",mp:0,md:""};D.a.push(a)}else if(isin&&!a.isin)a.isin=isin;
 const o={id:rid(),a:a.id,d,t:/peri/i.test(nk(c[1]||""))?"r":"p",c:q,p,f:fe,mv:""};if(seen.has(key(o))){dup++;return}seen.add(key(o));D.o.push(o);add++});
 if(!add){alert("No hay compras nuevas que importar"+(dup?" ("+dup+" ya estaban)":"")+(bad?". "+bad+" filas no se pudieron leer.":"."));return}
 if(!confirm("Se a\u00f1adir\u00e1n "+add+" compras a tus inversiones"+(dup?" ("+dup+" repetidas se omiten)":"")+(bad?". "+bad+" filas no se pudieron leer":"")+". No se apuntan en Movimientos. \u00bfContinuar?"))return;
