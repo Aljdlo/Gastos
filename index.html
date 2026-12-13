@@ -103,10 +103,17 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 .sw input:checked+i{background:var(--ac)}.sw input:checked+i::after{transform:translateX(20px)}
 nav{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .dr{display:grid;grid-template-columns:54px 1fr 96px;gap:8px;align-items:center}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:12px 0 4px}.ig>div{min-width:0}.ig span{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.ig b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.ig em{display:block;font-style:normal;font-size:11px;color:var(--mu)}.ig .tap{cursor:pointer;border-radius:12px;margin:-4px;padding:4px;background:var(--ac-soft)}
+.tbw{overflow-x:auto;margin:6px -16px -4px;padding:0 16px;-webkit-overflow-scrolling:touch}
+table.it{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;font-variant-numeric:tabular-nums}.it th{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);text-align:right;font-weight:600;padding:6px;white-space:nowrap}.it th:first-child,.it td:first-child{text-align:left;padding-left:0}
+.it td{padding:9px 6px;text-align:right;white-space:nowrap;border-top:1px solid rgba(127,127,127,.22)}.it tbody tr{cursor:pointer}.it tfoot td{font-weight:700;border-top:1.5px solid var(--mu)}
+.tg{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}.tg.p{background:rgba(232,184,74,.22);color:var(--p)}.tg.r{background:var(--ac-soft);color:var(--ac)}
+.dr2{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center}.ck{display:flex;gap:10px;align-items:center;font-size:14px}.ck input{width:20px;height:20px;padding:0;flex:none}
 </style></head><body><div id="app"></div>
 <nav><div id="tabs"></div></nav><button class="fab" id="fab" aria-label="Añadir">+</button>
 <div class="ov" id="lg"><div class="sheet"><img src="icon-192.png?v=20" alt="" width="64" height="64" style="border-radius:16px;justify-self:center;box-shadow:0 4px 14px rgba(0,0,0,.25)"><h2 style="margin:0;text-align:center">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impo(this)">
+<input type="file" id="impc" accept=".csv,text/csv,text/plain" style="display:none" onchange="impCsv(this)">
 <input type="file" id="fto" accept="image/*" style="display:none" onchange="setFoto(this)">
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script src="firebase-config.js"></script>
@@ -115,11 +122,11 @@ nav{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:25,f:"13 dic 2026",c:["Gastos fijos ahora en azul.","Ahorros: mensajes distintos si ahorraste menos de lo esperado o si gastaste m\u00e1s de lo que ingresaste.","La pesta\u00f1a Inversi\u00f3n pasa a ser la segunda, junto a Inicio.","Mant\u00e9n pulsada la barra de pesta\u00f1as para personalizarla: reordenar, mostrar u ocultar.","Nueva categor\u00eda Cr\u00e9ditos temporales: con fecha de inicio y fin, Catalina a\u00f1ade la cuota cada mes hasta pagarlo por completo."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:26,f:"13 dic 2026",c:["Nueva pesta\u00f1a Inversi\u00f3n, como tu Excel: valor de la cartera, ganancia real y porcentaje, y una ficha por activo con precio medio, comisiones y unidades.","Tabla de operaciones de cada activo con tipo, fecha, cantidad, precio, comisi\u00f3n y unidades compradas.","Precio del Bitcoin en vivo y precio manual para fondos.","Importa y exporta tus compras en CSV desde el men\u00fa."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const hasInv=()=>Object.values(S.m).some(m=>m&&m.v&&m.v.length);
+const hasInv=()=>Object.values(S.m).some(m=>m&&m.v&&m.v.length)||!!(S.inv&&Array.isArray(S.inv.o)&&S.inv.o.length);
 const TABS={0:[HOME,"Inicio"],1:["☰","Movimientos"],2:["◔","Estadísticas"],3:["◈","Ahorros"],4:[INV,"Inversión"]};
 const tpk=()=>"gastos_tabs_"+U;
 function normTP(v){const o=[],seen={};(v&&Array.isArray(v.o)?v.o:[]).forEach(x=>{x=+x;if(x>=0&&x<=4&&!seen[x]){seen[x]=1;o.push(x)}});
@@ -232,7 +239,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){cur=fixK(cur);const hv=hasInv(),hc=CR().length>0;{const vt=visTabs();if(vt.indexOf(tab)<0)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="t"&&!hc)sf="all";
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;mu=false;render()" aria-label="Men\u00fa">${LOGO}</button><div class="hd"><small>${tab==4?"Inversi\u00f3n":tab==3?"Ahorros":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div><button class="who0" onclick="mu=!mu;mo=false;render()">${S.foto?`<img class="av" src="${S.foto}" alt="">`:"👤"}<span>${nm()}</span></button>${mu?`<div class="bk" onclick="mu=false;render()"></div><div class="pop pr"><div class="pl">FOTO DE PERFIL</div><button onclick="mu=false;render();document.getElementById('fto').click()">${S.foto?"Cambiar foto":"Añadir foto"}</button>${S.foto?`<button class="rd" onclick="quitarFoto()">Quitar foto</button>`:""}</div>`:""}${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();openDef()">Ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button>${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div></header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;mu=false;render()" aria-label="Men\u00fa">${LOGO}</button><div class="hd"><small>${tab==4?"Inversi\u00f3n":tab==3?"Ahorros":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div><button class="who0" onclick="mu=!mu;mo=false;render()">${S.foto?`<img class="av" src="${S.foto}" alt="">`:"👤"}<span>${nm()}</span></button>${mu?`<div class="bk" onclick="mu=false;render()"></div><div class="pop pr"><div class="pl">FOTO DE PERFIL</div><button onclick="mu=false;render();document.getElementById('fto').click()">${S.foto?"Cambiar foto":"Añadir foto"}</button>${S.foto?`<button class="rd" onclick="quitarFoto()">Quitar foto</button>`:""}</div>`:""}${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();openDef()">Ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button><div class="pl">INVERSIONES</div><button onclick="mo=false;render();openOp()">Nueva compra de inversi\u00f3n</button><button onclick="mo=false;render();document.getElementById('impc').click()">Importar compras (CSV)</button>${INVD().o.length?`<button onclick="mo=false;render();expCsv()">Exportar compras (CSV)</button>`:""}${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div></header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["t",c.Tc],["x",c.X]].filter(x=>(x[0]!="v"||hv)&&(x[0]!="t"||hc));
@@ -258,12 +265,143 @@ const ks=allKeys().filter(k=>k.slice(0,4)==cur.slice(0,4)).sort().reverse(),ys=k
 h+=`<div class="card hero"><div class="l">Ahorro real ${cur.slice(0,4)}</div><div class="big ${TS>=0?"pos":"neg"}">${eur(TS)}</div></div>`;
 h+=ks.map((k,i)=>{const q=ys[i];return`<div class="card" onclick="cur='${k}';tab=0;render()"><div class="sh"><h2>${lab(k)}</h2><b class="${q.sv>=0?"pos":"neg"}">${eur(q.sv)}</b></div><div class="bw"><i style="width:${Math.abs(q.sv)/mx*85}%;background:var(${q.sv>=0?"--g":"--r"})"></i></div><div class="mu" style="display:flex;align-items:flex-start;gap:6px">${q.g?(q.sv>=q.g?CHK+"Objetivo de ahorro cumplido":CRS+(q.sv<0?"Objetivo incumplido, has gastado más de lo que has ingresado":"Objetivo de ahorro incumplido, has ahorrado menos de lo esperado")):"Sin objetivo"}</div></div>`}).join("")+'<div class="sec">Ahorro real = ingresos menos todos los gastos'+(hv?' e inversiones':'')+' del mes</div>';
 }else if(tab==4){
-const yr=cur.slice(0,4),ks=Object.keys(S.m).filter(k=>k.slice(0,4)==yr&&(S.m[k].v||[]).length).sort().reverse(),TY=ks.reduce((t,k)=>t+calc(k).V,0),TA=Object.keys(S.m).reduce((t,k)=>t+calc(k).V,0);
-h+=`<div class="card hero"><div class="l">Invertido ${yr}</div><div class="big">${eur(TY)}</div><div class="mu">Total invertido: ${eur(TA)}</div></div>`;
-h+=ks.length?ks.map(k=>`<div class="card" onclick="cur='${k}';tab=1;render()"><div class="sh"><h2>${lab(k)}</h2><b>${eur(calc(k).V)}</b></div>${S.m[k].v.map(x=>`<div class="row"><span class="n">${esc(String(x.n))}</span><b>${eur(x.a)}</b></div>`).join("")}</div>`).join(""):`<div class="sec">Sin inversiones en ${yr}</div>`;
+h+=invView();
 }
 app.innerHTML=h;if(tab==2)drawStats();
 drawNav()}
+// ===== Inversiones: cartera como en la hoja DCA =====
+const rid=()=>Math.random().toString(36).slice(2,9);
+const INVD=()=>S.inv&&Array.isArray(S.inv.a)&&Array.isArray(S.inv.o)?S.inv:{a:[],o:[]};
+function invW(){if(!S.inv||!Array.isArray(S.inv.a)||!Array.isArray(S.inv.o))S.inv={a:[],o:[]};return S.inv}
+const invData=()=>JSON.parse(JSON.stringify({a:INVD().a,o:INVD().o}));
+function cleanInv(j){if(!j||typeof j!="object")return null;const sid=x=>String(x||"").replace(/[^\w-]/g,"")||rid();
+const a=(Array.isArray(j.a)?j.a:[]).map(x=>({id:sid(x.id),n:String(x.n||""),isin:String(x.isin||""),k:x.k=="c"?"c":"f",cg:String(x.cg||""),mp:Number(x.mp)||0,md:String(x.md||"")})).filter(x=>x.n),ids=new Set(a.map(x=>x.id));
+const o=(Array.isArray(j.o)?j.o:[]).map(x=>({id:sid(x.id),a:String(x.a||""),d:String(x.d||""),t:x.t=="r"?"r":"p",c:Number(x.c)||0,p:Number(x.p)||0,f:Number(x.f)||0,mv:String(x.mv||"")})).filter(x=>ids.has(x.a)&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&x.c>0&&x.p>0);
+return{a,o}}
+function invSave(){try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncInv()}
+function syncInv(){if(!fdb||!fuser)return;if(!dbc){const d=getDirty();if(d.indexOf("inversiones")<0){d.push("inversiones");setDirty(d)}return}
+const col=dbc,data=invData();clearTimeout(TM.inv);TM.inv=setTimeout(()=>col.doc("inversiones").set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
+const pn=v=>{v=String(v==null?"":v).replace(/[€$\s]/g,"");if(v.indexOf(",")>=0)v=v.replace(/\./g,"").replace(",",".");const n=parseFloat(v);return isFinite(n)?n:0};
+const todayS=()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const fd=d=>d?String(d).slice(0,10).split("-").reverse().join("/"):"";
+const ep=n=>n.toLocaleString("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:n<100?4:2});
+const usd=n=>n.toLocaleString("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const se=n=>(n>0?"+":"")+eur(n),sp=x=>(x>0?"+":"")+(x*100).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" %",cls=n=>n>0?"pos":n<0?"neg":"";
+const uLab=a=>a.k=="c"?(a.cg=="bitcoin"?"BTC":a.cg=="ethereum"?"ETH":"uds."):"part.";
+const fq=(q,a,u)=>q.toLocaleString("es-ES",{minimumFractionDigits:a.k=="c"?8:4,maximumFractionDigits:a.k=="c"?8:4})+(u?" "+uLab(a):"");
+const oU=o=>o.p>0?(o.c-(o.f||0))/o.p:0;
+const ACOL=["--o","--fx","--cr","--p","--g"];
+let PX={},PXU=null,pxBusy=0,pxT=0,ivo={},OE=null,AE=null;
+const pxk=()=>"gastos_px_"+U;
+function pxGet(){if(PXU!==U){PXU=U;try{PX=JSON.parse(localStorage.getItem(pxk()))||{}}catch(e){PX={}}}return PX}
+function fetchPx(force){const ids=[...new Set(INVD().a.map(a=>a.cg).filter(Boolean))],P=pxGet(),now=Date.now();if(!ids.length||pxBusy)return;
+if(!force&&(now-pxT<60e3||ids.every(i=>P[i]&&now-P[i].t<5*60e3)))return;pxBusy=1;pxT=now;
+fetch("https://api.coingecko.com/api/v3/simple/price?ids="+ids.join(",")+"&vs_currencies=eur,usd").then(r=>r.json()).then(j=>{ids.forEach(i=>{const v=j&&j[i];if(v&&v.eur>0)P[i]={p:v.eur,u:v.usd||0,t:Date.now()}});try{localStorage.setItem(pxk(),JSON.stringify(P))}catch(e){}pxBusy=0;if(tab==4&&!dg("ov").classList.contains("on"))render()}).catch(()=>{pxBusy=0})}
+function hace(t){const m=Math.round((Date.now()-t)/60000);return m<1?"ahora mismo":m<60?"hace "+m+" min":new Date(t).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function lastOp(a){return INVD().o.filter(o=>o.a==a.id).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0)[0]}
+function aPx(a){if(a.cg){const P=pxGet()[a.cg];if(P)return{p:P.p,u:P.u,src:"auto",t:P.t}}if(a.mp>0)return{p:a.mp,src:"man",t:a.md};const l=lastOp(a);return l?{p:l.p,src:"last",t:l.d}:{p:0,src:"none"}}
+function aSt(a){const os=INVD().o.filter(o=>o.a==a.id),I=os.reduce((t,o)=>t+o.c,0),F=os.reduce((t,o)=>t+(o.f||0),0),Q=os.reduce((t,o)=>t+oU(o),0),px=aPx(a),V=Q*px.p,G=V-I;return{os,I,F,Q,px,V,G,P:I>0?G/I:0,pm:Q>0?(I-F)/Q:0}}
+function opTable(a,s){const L=s.os.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),hf=a.k=="c"||s.F>0,pf=n=>(n*100).toLocaleString("es-ES",{maximumFractionDigits:2})+" %";
+if(!L.length)return`<div class="mu" style="padding-top:8px">Sin compras todav\u00eda. Usa el bot\u00f3n + para a\u00f1adir la primera.</div>`;
+return`<div class="tbw"><table class="it"${hf?"":` style="min-width:0"`}><thead><tr><th>Tipo</th><th>Fecha</th><th>Cantidad</th><th>Precio</th>${hf?"<th>Comisi\u00f3n</th><th>% Com.</th>":""}<th>${a.k=="c"?uLab(a)+" comprados":"Participaciones"}</th></tr></thead><tbody>${L.map(o=>`<tr onclick="openOp('${o.id}')"><td><span class="tg ${o.t}">${o.t=="r"?"Peri\u00f3dica":"Puntual"}</span></td><td>${fd(o.d)}</td><td>${eur(o.c)}</td><td>${ep(o.p)}</td>${hf?`<td>${eur(o.f||0)}</td><td>${o.c?pf((o.f||0)/o.c):"\u2013"}</td>`:""}<td>${fq(oU(o),a)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">Total</td><td>${eur(s.I)}</td><td></td>${hf?`<td>${eur(s.F)}</td><td>${s.I?pf(s.F/s.I):""}</td>`:""}<td>${fq(s.Q,a)}</td></tr></tfoot></table></div>`}
+function aCard(a,s,i){const px=s.px,open=ivo[a.id]!==false,u=uLab(a);
+const note=px.src=="auto"?"en vivo \u00b7 "+hace(px.t)+(px.u?" \u00b7 "+usd(px.u):""):px.src=="man"?"manual \u00b7 "+fd(px.t):px.src=="last"?"\u00faltimo de compra \u00b7 toca para cambiar":"toca para a\u00f1adirlo";
+return`<div class="card"><div class="sh"><h2><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(a.n)}</h2><button class="add" onclick="openAsset('${a.id}')">Editar</button></div>${a.isin?`<div class="mu">${esc(a.isin)}</div>`:""}
+<div class="ig"><div><span>Cantidad invertida</span><b>${eur(s.I)}</b></div><div><span>Valor actual</span><b>${eur(s.V)}</b></div>
+<div><span>Ganancia real</span><b class="${cls(s.G)}">${se(s.G)}</b></div><div><span>Porcentaje</span><b class="${cls(s.G)}">${sp(s.P)}</b></div>
+<div><span>${a.k=="c"?"Total "+u+" comprados":"Total participaciones"}</span><b>${fq(s.Q,a)}</b>${a.cg=="bitcoin"?`<em>${Math.round(s.Q*1e8).toLocaleString("es-ES")} sats</em>`:""}</div><div><span>Total en comisiones</span><b>${eur(s.F)}</b></div>
+<div class="tap" onclick="openPx('${a.id}')"><span>Precio actual \u270e</span><b>${px.p?ep(px.p):"\u2013"}</b><em>${note}</em></div><div><span>Precio medio de compra</span><b>${s.Q?ep(s.pm):"\u2013"}</b></div></div>
+<button class="dd" style="padding:12px 0 2px" onclick="ivo['${a.id}']=${open?"false":"true"};render()"><span class="mu" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Operaciones (${s.os.length})</span><span class="mu">${open?"\u25b4":"\u25be"}</span></button>${open?opTable(a,s):""}</div>`}
+function invView(){const D=INVD(),yr=cur.slice(0,4);fetchPx();
+const lk_=Object.keys(S.m).filter(k=>k.slice(0,4)==yr&&(S.m[k].v||[]).length).sort().reverse(),legacy=lk_.length?`<div class="card"><div class="sh"><h2>Apuntes de Inversiones en Movimientos ${yr}</h2><b>${eur(lk_.reduce((t,k)=>t+calc(k).V,0))}</b></div>${lk_.map(k=>`<div class="row" onclick="cur='${k}';tab=1;render()"><span class="n">${lab(k)} <span class="mu">\u00b7 ${S.m[k].v.map(x=>esc(String(x.n))).join(", ")}</span></span><b>${eur(calc(k).V)}</b></div>`).join("")}</div>`:"";
+if(!D.a.length)return`<div class="card hero"><div class="l">Tu cartera</div><div class="big" style="font-size:30px">Como en tu Excel</div><div class="mu">Apunta cada compra con su fecha, cantidad, precio y comisi\u00f3n, y Catalina calcular\u00e1 el valor actual, el precio medio y la ganancia real de cada activo.</div></div><div class="card" style="display:grid;gap:10px"><button class="btn" onclick="openOp()">A\u00f1adir primera compra</button><button class="btn" style="background:var(--glass-in);color:var(--tx);border:1px solid var(--glass-b)" onclick="dg('impc').click()">Importar compras desde CSV</button><div class="mu">El CSV lleva una fila por compra: Activo; Tipo; Fecha; Cantidad; Precio; Comisi\u00f3n; ISIN.</div></div>`+legacy;
+const st=D.a.map(a=>({a,s:aSt(a)})),TI=st.reduce((t,x)=>t+x.s.I,0),TV=st.reduce((t,x)=>t+x.s.V,0),TF=st.reduce((t,x)=>t+x.s.F,0),TG=TV-TI,TP=TI>0?TG/TI:0;
+let h=`<div class="card hero"><div class="l">Valor de la cartera</div><div class="big">${eur(TV)}</div><div class="mu">Invertido ${eur(TI)} \u00b7 <b class="${cls(TG)}">${se(TG)} (${sp(TP)})</b></div>${TV>0?`<div class="sbar">${st.map((x,i)=>x.s.V>0?`<i style="flex:${x.s.V} 1 0;background:var(${ACOL[i%ACOL.length]})"></i>`:"").join("")}</div><div class="mu" style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center">${st.map((x,i)=>`<span><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(x.a.n)} ${pc(x.s.V,TV)}</span>`).join("")}</div>`:""}</div>`;
+h+=`<div class="grid"><div class="k" style="--c:var(--o)"><div class="mu">Total invertido</div><div class="v">${eur(TI)}</div></div><div class="k" style="--c:var(--b)"><div class="mu">Valor actual</div><div class="v">${eur(TV)}</div></div><div class="k" style="--c:var(${TG<0?"--r":"--g"})"><div class="mu">Ganancia real</div><div class="v ${cls(TG)}">${se(TG)}</div></div><div class="k" style="--c:var(${TG<0?"--r":"--g"})"><div class="mu">Porcentaje</div><div class="v ${cls(TG)}">${sp(TP)}</div></div></div>`;
+h+=st.map((x,i)=>aCard(x.a,x.s,i)).join("");
+const yo=D.o.filter(o=>o.d.slice(0,4)==yr),bm={};yo.forEach(o=>{const k=o.d.slice(0,7),b=bm[k]||(bm[k]={p:0,r:0});b[o.t]+=o.c});
+const mks=Object.keys(bm).sort(),mmx=Math.max(1,...mks.map(k=>bm[k].p+bm[k].r)),Tr=yo.filter(o=>o.t=="r").reduce((t,o)=>t+o.c,0),Tp=yo.filter(o=>o.t=="p").reduce((t,o)=>t+o.c,0);
+h+=`<div class="card"><div class="sh"><h2>Aportaciones ${yr}</h2><b>${eur(Tr+Tp)}</b></div>${mks.length?`<div class="mu" style="margin-bottom:8px"><span style="color:var(--ac)">\u25cf</span> Peri\u00f3dicas ${eur(Tr)} \u00b7 <span style="color:var(--p)">\u25cf</span> Puntuales ${eur(Tp)}${TF?" \u00b7 Comisiones totales "+eur(TF):""}</div>${mks.map(k=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span>${bm[k].r?`<i style="width:${bm[k].r/mmx*58}%;background:var(--ac)"></i>`:""}${bm[k].p?`<i style="width:${bm[k].p/mmx*58}%;background:var(--p)"></i>`:""}<span class="mu">${eur(bm[k].r+bm[k].p)}</span></div>`).join("")}`:`<div class="mu">Sin aportaciones en ${yr}</div>`}</div>`;
+h+=`<div class="sec">Ganancia real = valor actual menos cantidad invertida (comisiones incluidas). Precio medio = (invertido \u2212 comisiones) \u00f7 unidades.</div>`;
+return h+legacy}
+function mvFind(id){if(!id)return null;for(const k of Object.keys(S.m)){const x=(S.m[k].v||[]).find(y=>y.id==id);if(x)return{k,x}}return null}
+function mvLink(old,o,want){const a=INVD().a.find(x=>x.id==o.a),f=mvFind(old&&old.mv),k=o.d.slice(0,7);
+if(f&&(!want||f.k!=k)){S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}
+if(!want){o.mv="";return}
+if(f&&f.k==k){f.x.a=o.c;f.x.n=a.n;o.mv=f.x.id;sync(k);return}
+if(!S.m[k])S.m[k]=blank();S.m[k].v=S.m[k].v||[];const id=rid();S.m[k].v.push({id,n:a.n,a:o.c,k:"Inversiones"});o.mv=id;sync(k)}
+function openOp(id,keep){const D=INVD(),g=dg,o=id?D.o.find(x=>x.id==id):null;
+if(!D.a.length)return openAsset(null,1);
+const pv=keep&&g("oc")?{d:g("od").value,c:g("oc").value,p:g("op").value,f:g("of").value,m:g("omv")?g("omv").checked:null}:null;
+if(!keep)OE={id:o?o.id:null,a:o?o.a:(OE&&D.a.some(a=>a.id==OE.a)?OE.a:D.a[0].id),t:o?o.t:(OE&&OE.t)||"r"};
+const a=D.a.find(x=>x.id==OE.a)||D.a[0];OE.a=a.id;
+const vd=pv&&pv.d?pv.d:o?o.d:todayS(),vc=pv?pv.c:o?String(o.c):"",vp=pv?pv.p:o?String(o.p):"",vf=pv?pv.f:o?String(o.f||""):"",cp=aPx(a);
+const mvOn=pv&&pv.m!==null?pv.m:o?!!mvFind(o.mv):!hidK(vd.slice(0,7));
+g("sheet").innerHTML=`<h2 style="margin:0">${o?"Editar compra":"Nueva compra"}</h2>
+<div class="chips">${D.a.map(x=>`<button class="${x.id==a.id?"on":""}" onclick="OE.a='${x.id}';openOp(OE.id,1)">${esc(x.n)}</button>`).join("")}<button onclick="openAsset(null,1)">+ Activo</button></div>
+<div class="chips"><button class="${OE.t=="r"?"on":""}" onclick="OE.t='r';openOp(OE.id,1)">Peri\u00f3dica</button><button class="${OE.t=="p"?"on":""}" onclick="OE.t='p';openOp(OE.id,1)">Puntual</button></div>
+<div class="dr2"><span class="mu">Fecha</span><input id="od" type="date" value="${esc(vd)}" onchange="updOp()"></div>
+<div class="dr2"><span class="mu">Cantidad</span><input id="oc" inputmode="decimal" placeholder="Cantidad invertida (\u20ac)" value="${esc(vc)}" oninput="updOp()"></div>
+<div class="dr2"><span class="mu">Precio</span><input id="op" inputmode="decimal" placeholder="Precio ${a.k=="c"?"de 1 "+uLab(a):"de la participaci\u00f3n"} (\u20ac)${cp.src=="auto"?" \u00b7 ahora "+ep(cp.p):""}" value="${esc(vp)}" oninput="updOp()"></div>
+<div class="dr2"><span class="mu">Comisi\u00f3n</span><input id="of" inputmode="decimal" placeholder="Coste de operaci\u00f3n o comisi\u00f3n (\u20ac)" value="${esc(vf)}" oninput="updOp()"></div>
+<div id="oinfo" class="mu"></div>
+<label class="ck"><input type="checkbox" id="omv" ${mvOn?"checked":""}><span id="omvl">Apuntar tambi\u00e9n en Movimientos</span></label>
+<div id="oerr" class="mu" style="color:var(--r)"></div>
+<button class="btn" onclick="commitOp()">Guardar</button>${o?`<button class="btn d" onclick="delOp()">Eliminar compra</button>`:""}`;
+g("ov").classList.add("on");updOp();if(!keep&&!o)setTimeout(()=>{const e=g("oc");if(e)e.focus()},50)}
+function updOp(){const g=dg;if(!g("oc")||!OE)return;const c=pn(g("oc").value),p=pn(g("op").value),f=pn(g("of").value),a=INVD().a.find(x=>x.id==OE.a),r=[];
+if(c>0)r.push("Comisi\u00f3n "+(f/c*100).toLocaleString("es-ES",{maximumFractionDigits:2})+" %");if(a&&c>0&&p>0)r.push(fq((c-f)/p,a,1)+" comprados");g("oinfo").textContent=r.join(" \u00b7 ");
+const d=g("od").value,l=g("omvl");if(l&&/^\d{4}-\d{2}/.test(d))l.textContent="Apuntar tambi\u00e9n en Movimientos de "+lab(d.slice(0,7))}
+function commitOp(){const g=dg,e=g("oerr"),c=Math.round(pn(g("oc").value)*100)/100,p=pn(g("op").value),f=Math.round(pn(g("of").value)*100)/100,d=g("od").value;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){e.textContent="Pon la fecha de la compra.";return}if(!(c>0)){e.textContent="Pon la cantidad invertida.";return}if(!(p>0)){e.textContent="Pon el precio de compra.";return}if(f<0||f>=c){e.textContent="La comisi\u00f3n tiene que ser menor que la cantidad.";return}
+const D=invW(),old=OE.id?D.o.find(x=>x.id==OE.id):null,o={id:old?old.id:rid(),a:OE.a,d,t:OE.t,c,p,f,mv:old?old.mv||"":""};
+mvLink(old,o,g("omv").checked);if(old)D.o[D.o.indexOf(old)]=o;else D.o.push(o);invSave();closeSheet();render()}
+function delOp(){const D=invW(),o=D.o.find(x=>x.id==OE.id);if(!o)return closeSheet();const f=mvFind(o.mv);
+if(!confirm("Se eliminar\u00e1 esta compra"+(f?" y su apunte en Movimientos de "+lab(f.k):"")+". \u00bfContinuar?"))return;
+if(f){S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}D.o=D.o.filter(x=>x.id!=o.id);invSave();closeSheet();render()}
+function openAsset(id,back,keep){const g=dg,a=id?INVD().a.find(x=>x.id==id):null;
+const pv=keep&&g("an")?{n:g("an").value,i:g("ai")?g("ai").value:"",m:g("am")?g("am").value:""}:null;
+if(!keep)AE={id:a?a.id:null,back:!!back,k:a?a.k:"f",cg:a?a.cg:""};
+const vm=pv&&pv.m?pv.m:a&&a.mp?String(a.mp):"";
+g("sheet").innerHTML=`<h2 style="margin:0">${a?"Editar activo":"Nuevo activo"}</h2>
+<div class="chips"><button class="${AE.k=="c"?"on":""}" onclick="AE.k='c';if(!AE.cg)AE.cg='bitcoin';openAsset(AE.id,AE.back,1)">Criptomoneda</button><button class="${AE.k=="f"?"on":""}" onclick="AE.k='f';AE.cg='';openAsset(AE.id,AE.back,1)">Fondo, ETF o acci\u00f3n</button></div>
+<div class="dr2"><span class="mu">Nombre</span><input id="an" placeholder="${AE.k=="c"?"Nombre (p. ej. BTC)":"Nombre (p. ej. Fidelity S&amp;P 500)"}" value="${esc(pv?pv.n:a?a.n:"")}" autocomplete="off"></div>
+${AE.k=="f"?`<div class="dr2"><span class="mu">ISIN</span><input id="ai" placeholder="ISIN o ticker (opcional)" value="${esc(pv?pv.i:a?a.isin:"")}" autocomplete="off" autocapitalize="characters"></div>`:""}
+${AE.k=="c"?`<div class="dr2"><span class="mu">Precio</span><select id="acg" onchange="AE.cg=this.value;openAsset(AE.id,AE.back,1)">${[["bitcoin","Bitcoin, en vivo"],["ethereum","Ethereum, en vivo"],["","Lo escribo yo"]].map(([v,t])=>`<option value="${v}"${v==AE.cg?" selected":""}>${t}</option>`).join("")}</select></div>`:""}
+${AE.cg?"":`<div class="dr2"><span class="mu">Precio actual</span><input id="am" inputmode="decimal" placeholder="Por ${AE.k=="c"?"unidad":"participaci\u00f3n"} (\u20ac)" value="${esc(vm)}"></div>`}
+<div id="aerr" class="mu" style="color:var(--r)"></div>
+<button class="btn" onclick="saveAsset()">Guardar</button>${a?`<button class="btn d" onclick="delAsset()">Eliminar activo</button>`:""}<button class="btn d" style="color:var(--mu)" onclick="${back||AE.back?"INVD().a.length?openOp(OE&&OE.id):closeSheet()":"closeSheet()"}">Cancelar</button>`;
+g("ov").classList.add("on");if(!keep)setTimeout(()=>{const e=g("an");if(e&&!a)e.focus()},50)}
+function saveAsset(){const g=dg,n=g("an").value.trim();if(!n){g("aerr").textContent="Ponle un nombre al activo.";return}
+const D=invW(),old=AE.id?D.a.find(x=>x.id==AE.id):null,mp=g("am")?pn(g("am").value):old?old.mp:0;
+const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
+if(old)D.a[D.a.indexOf(old)]=a;else D.a.push(a);invSave();
+if(AE.back){OE=OE||{id:null,t:"r"};OE.a=a.id;render();openOp(OE.id)}else{closeSheet();render()}}
+function delAsset(){const D=invW(),n=D.o.filter(o=>o.a==AE.id).length;if(!confirm("Se eliminar\u00e1 este activo"+(n?" y sus "+n+" compras":"")+". Los apuntes que haya en Movimientos se mantienen. \u00bfContinuar?"))return;
+D.a=D.a.filter(x=>x.id!=AE.id);D.o=D.o.filter(o=>o.a!=AE.id);invSave();closeSheet();render()}
+function openPx(id){const a=INVD().a.find(x=>x.id==id);if(!a)return;const P=a.cg?pxGet()[a.cg]:null;
+dg("sheet").innerHTML=`<h2 style="margin:0">Precio de ${esc(a.n)}</h2>
+${a.cg?`<div class="mu">${P?`Precio en vivo: <b>${ep(P.p)}</b>${P.u?" ("+usd(P.u)+")":""}, actualizado ${hace(P.t)}.`:"Todav\u00eda no se ha podido obtener el precio en vivo."} Se actualiza solo desde CoinGecko cada pocos minutos.</div><button class="btn" onclick="closeSheet();fetchPx(1)">Actualizar ahora</button><div class="mu">Si no hay conexi\u00f3n, se usar\u00e1 este precio:</div>`:`<div class="mu">Escribe el valor liquidativo actual de una participaci\u00f3n. Lo ver\u00e1s en tu banco o br\u00f3ker${a.isin?" buscando "+esc(a.isin):""}.</div>`}
+<input id="pxm" inputmode="decimal" placeholder="Precio actual (\u20ac)" value="${a.mp?String(a.mp):""}">${a.md?`<div class="mu">\u00daltimo precio escrito el ${fd(a.md)}</div>`:""}
+<button class="btn" onclick="savePx('${a.id}')">Guardar precio</button><button class="btn d" style="color:var(--mu)" onclick="closeSheet()">Cancelar</button>`;
+dg("ov").classList.add("on");if(!a.cg)setTimeout(()=>{const e=dg("pxm");if(e)e.focus()},50)}
+function savePx(id){const D=invW(),a=D.a.find(x=>x.id==id),v=pn(dg("pxm").value);if(!a)return;a.mp=v>0?v:0;a.md=v>0?todayS():"";invSave();closeSheet();render()}
+function pDate(v){v=String(v).trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);if(m){const y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}return""}
+function impCsv(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{
+const L=String(r.result).replace(/^\ufeff/,"").split(/\r?\n/).filter(x=>x.trim());if(!L.length){alert("El archivo est\u00e1 vac\u00edo.");return}
+const sep=(L[0].match(/;/g)||[]).length>=(L[0].match(/,/g)||[]).length?";":L[0].indexOf("\t")>=0?"\t":",";
+const rows=L.map(l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,"").trim()));if(/activo/i.test(rows[0][0]))rows.shift();
+const D=JSON.parse(JSON.stringify(INVD())),key=o=>o.a+"|"+o.d+"|"+o.c.toFixed(2)+"|"+o.p.toFixed(4),seen=new Set(D.o.map(key));let add=0,dup=0,bad=0;
+rows.forEach(c=>{const n=c[0]||"",d=pDate(c[2]||""),q=Math.round(pn(c[3])*100)/100,p=pn(c[4]),fe=Math.round(pn(c[5])*100)/100,isin=(c[6]||"").toUpperCase();
+if(!n||!d||!(q>0)||!(p>0)||fe<0||fe>=q){bad++;return}
+let a=D.a.find(x=>nk(x.n)==nk(n));if(!a){const cr=/btc|bitcoin|eth|ether|cripto/.test(nk(n))&&!isin;a={id:rid(),n,isin,k:cr?"c":"f",cg:cr?(/eth/.test(nk(n))?"ethereum":"bitcoin"):"",mp:0,md:""};D.a.push(a)}else if(isin&&!a.isin)a.isin=isin;
+const o={id:rid(),a:a.id,d,t:/peri/i.test(nk(c[1]||""))?"r":"p",c:q,p,f:fe,mv:""};if(seen.has(key(o))){dup++;return}seen.add(key(o));D.o.push(o);add++});
+if(!add){alert("No hay compras nuevas que importar"+(dup?" ("+dup+" ya estaban)":"")+(bad?". "+bad+" filas no se pudieron leer.":"."));return}
+if(!confirm("Se a\u00f1adir\u00e1n "+add+" compras a tus inversiones"+(dup?" ("+dup+" repetidas se omiten)":"")+(bad?". "+bad+" filas no se pudieron leer":"")+". No se apuntan en Movimientos. \u00bfContinuar?"))return;
+S.inv=cleanInv(D);invSave();tab=4;render()};r.readAsText(f)}
+function expCsv(){const D=INVD(),nf=(v,d)=>v.toLocaleString("es-ES",{useGrouping:false,maximumFractionDigits:d});
+const t="Activo;Tipo;Fecha;Cantidad;Precio;Comisi\u00f3n;ISIN\n"+D.o.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).map(o=>{const a=D.a.find(x=>x.id==o.a)||{n:"",isin:""};return[a.n,o.t=="r"?"Peri\u00f3dica":"Puntual",fd(o.d),nf(o.c,2),nf(o.p,6),nf(o.f||0,2),a.isin].map(x=>String(x).replace(/;/g,",")).join(";")}).join("\n");
+const u=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="inversiones-"+todayS()+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function setGoal(v){if(!S.m[cur])S.m[cur]=blank();S.m[cur].g=num(v);save();render()}
 let q="",sf="all",sel=null,sS=false,sE=false,sm="Y",mo=false,mu=false,cs=[],co=false;
 viewReady=true;loadView();
@@ -290,7 +428,7 @@ try{const f=new File([t],n,{type:"application/json"});if(navigator.canShare&&nav
 const u=URL.createObjectURL(new Blob([t],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function impo(el){const f=el.files[0];el.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),o={},cl=a=>(Array.isArray(a)?a:[]).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,9)),n:String(x.n||""),a:Number(x.a)||0,k:String(x.k||"")}));
 Object.keys(j.m||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)){const m=j.m[k];o[k]={i:cl(m.i),f:cl(m.f),x:cl(m.x),c:cl(m.c),v:cl(m.v),g:Number(m.g)||0}}});
-if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;S={m:o,foto:S.foto};if(j.def&&typeof j.def=="object"){const q=a=>cl(a).map(x=>({n:x.n,a:x.a,k:x.k}));S.def={i:q(j.def.i),f:q(j.def.f)}}if(typeof j.foto=="string"&&/^data:image\//.test(j.foto))S.foto=j.foto;S.cr=(Array.isArray(j.cr)?j.cr:[]).map(c=>({id:String(c.id||Math.random().toString(36).slice(2,9)),n:String(c.n||""),a:Number(c.a)||0,k:String(c.k||""),s:String(c.s||""),e:String(c.e||"")})).filter(c=>c.n&&c.a>0&&/^\d{4}-\d{2}$/.test(c.s)&&/^\d{4}-\d{2}$/.test(c.e)&&c.e>=c.s);save();Object.keys(S.m).forEach(sync);syncDef();syncCr();render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
+if(!Object.keys(o).length)throw 0;if(!confirm("Se reemplazarán los datos actuales por los de la copia ("+Object.keys(o).length+" meses). ¿Continuar?"))return;const oI=S.inv;S={m:o,foto:S.foto};if(oI)S.inv=oI;if(j.def&&typeof j.def=="object"){const q=a=>cl(a).map(x=>({n:x.n,a:x.a,k:x.k}));S.def={i:q(j.def.i),f:q(j.def.f)}}if(typeof j.foto=="string"&&/^data:image\//.test(j.foto))S.foto=j.foto;S.cr=(Array.isArray(j.cr)?j.cr:[]).map(c=>({id:String(c.id||Math.random().toString(36).slice(2,9)),n:String(c.n||""),a:Number(c.a)||0,k:String(c.k||""),s:String(c.s||""),e:String(c.e||"")})).filter(c=>c.n&&c.a>0&&/^\d{4}-\d{2}$/.test(c.s)&&/^\d{4}-\d{2}$/.test(c.e)&&c.e>=c.s);{const ni=cleanInv(j.inv);if(ni&&ni.a.length)S.inv=ni}save();Object.keys(S.m).forEach(sync);syncDef();syncCr();syncInv();render()}catch(e){alert("El archivo no es una copia válida.")}};r.readAsText(f)}
 function pickUser(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">\u00bfQui\u00e9n eres?</h2>${Object.keys(UN).map(u=>`<button class="btn" style="${u==U?"":"background:var(--bg);color:var(--tx);border:1px solid var(--ln)"}" onclick="setUser('${u}')">${UN[u]}${u==U?" \u2713":""}</button>`).join("")}<div class="mu">Cada usuario tiene sus propios datos.</div>${fuser?`<div class="mu">Sesi\u00f3n: ${esc((fuser.email||"").split("@")[0])}</div><button class="btn d" onclick="logout()">Cerrar sesi\u00f3n</button>`:""}`;document.getElementById("ov").classList.add("on")}
 function setUser(u){closeSheet();if(u==U)return;U=u;try{localStorage.setItem("gastos_user",u)}catch(e){}loadLocal();tab=0;render();connect()}
 function fbInit(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||!window.firebase)return;
@@ -306,12 +444,12 @@ function connect(){const p=U;if(unsub){try{unsub()}catch(e){}unsub=null}dbc=null
 const col=fdb.collection("perfiles").doc(p).collection("meses");let first=true;
 setTimeout(()=>{if(p==U&&!dbc){cloud="Sin conexi\u00f3n con la nube";paint()}},10000);
 const handle=s=>{try{if(p!=U||s.metadata.fromCache)return;
-const rem={};let rd=null,rf=null,rc=null;s.forEach(d=>{if(/^\d{4}-\d{2}$/.test(d.id))rem[d.id]=JSON.parse(JSON.stringify(d.data()));else if(d.id==="defecto")rd=JSON.parse(JSON.stringify(d.data()));else if(d.id==="perfil"){const x=d.data();rf=typeof x.foto==="string"?x.foto:""}else if(d.id==="creditos"){const x=d.data();rc=Array.isArray(x.l)?JSON.parse(JSON.stringify(x.l)):[]}});
-if(first){first=false;const dr=getDirty().filter(k=>k=="defecto"?S.def:k=="perfil"||k=="creditos"?true:S.m[k]);
-if(!Object.keys(rem).length&&!rd&&rf===null&&rc===null){Object.keys(S.m).forEach(k=>col.doc(k).set(JSON.parse(JSON.stringify(S.m[k]))));if(S.def)col.doc("defecto").set(JSON.parse(JSON.stringify(S.def)));if(S.foto)col.doc("perfil").set({foto:S.foto});if(S.cr&&S.cr.length)col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr))})}
-else{const m=Object.assign({},rem);dr.forEach(k=>{if(k=="defecto")col.doc("defecto").set(JSON.parse(JSON.stringify(S.def)));else if(k=="perfil")col.doc("perfil").set({foto:S.foto||""});else if(k=="creditos")col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr||[]))});else{m[k]=S.m[k];col.doc(k).set(JSON.parse(JSON.stringify(S.m[k])))}});if(rd&&dr.indexOf("defecto")<0)S.def=rd;if(rf!==null&&dr.indexOf("perfil")<0){if(rf)S.foto=rf;else delete S.foto}if(rc!==null&&dr.indexOf("creditos")<0)S.cr=rc;if(rc===null&&S.cr&&S.cr.length&&dr.indexOf("creditos")<0)col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr))});S.m=m}
+const rem={};let rd=null,rf=null,rc=null,ri=null;s.forEach(d=>{if(/^\d{4}-\d{2}$/.test(d.id))rem[d.id]=JSON.parse(JSON.stringify(d.data()));else if(d.id==="defecto")rd=JSON.parse(JSON.stringify(d.data()));else if(d.id==="perfil"){const x=d.data();rf=typeof x.foto==="string"?x.foto:""}else if(d.id==="creditos"){const x=d.data();rc=Array.isArray(x.l)?JSON.parse(JSON.stringify(x.l)):[]}else if(d.id==="inversiones"){ri=cleanInv(d.data())||{a:[],o:[]}}});
+if(first){first=false;const dr=getDirty().filter(k=>k=="defecto"?S.def:k=="perfil"||k=="creditos"||k=="inversiones"?true:S.m[k]);
+if(!Object.keys(rem).length&&!rd&&rf===null&&rc===null&&ri===null){if(S.inv&&S.inv.a&&S.inv.a.length)col.doc("inversiones").set(invData());Object.keys(S.m).forEach(k=>col.doc(k).set(JSON.parse(JSON.stringify(S.m[k]))));if(S.def)col.doc("defecto").set(JSON.parse(JSON.stringify(S.def)));if(S.foto)col.doc("perfil").set({foto:S.foto});if(S.cr&&S.cr.length)col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr))})}
+else{const m=Object.assign({},rem);dr.forEach(k=>{if(k=="defecto")col.doc("defecto").set(JSON.parse(JSON.stringify(S.def)));else if(k=="perfil")col.doc("perfil").set({foto:S.foto||""});else if(k=="creditos")col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr||[]))});else if(k=="inversiones")col.doc("inversiones").set(invData());else{m[k]=S.m[k];col.doc(k).set(JSON.parse(JSON.stringify(S.m[k])))}});if(rd&&dr.indexOf("defecto")<0)S.def=rd;if(rf!==null&&dr.indexOf("perfil")<0){if(rf)S.foto=rf;else delete S.foto}if(rc!==null&&dr.indexOf("creditos")<0)S.cr=rc;if(rc===null&&S.cr&&S.cr.length&&dr.indexOf("creditos")<0)col.doc("creditos").set({l:JSON.parse(JSON.stringify(S.cr))});if(ri!==null&&dr.indexOf("inversiones")<0)S.inv=ri;if(ri===null&&S.inv&&S.inv.a&&S.inv.a.length&&dr.indexOf("inversiones")<0)col.doc("inversiones").set(invData());S.m=m}
 setDirty([]);dbc=col}
-else if(!s.metadata.hasPendingWrites){if(JSON.stringify(rem)==JSON.stringify(S.m)&&JSON.stringify(rd||null)==JSON.stringify(S.def||null)&&(rf===null||rf==(S.foto||""))&&(rc===null||JSON.stringify(rc)==JSON.stringify(S.cr||[]))){cloud="Guardado en la nube";paint();return}S.m=rem;if(rd)S.def=rd;if(rf!==null){if(rf)S.foto=rf;else delete S.foto}if(rc!==null)S.cr=rc}else return;
+else if(!s.metadata.hasPendingWrites){if(JSON.stringify(rem)==JSON.stringify(S.m)&&JSON.stringify(rd||null)==JSON.stringify(S.def||null)&&(rf===null||rf==(S.foto||""))&&(rc===null||JSON.stringify(rc)==JSON.stringify(S.cr||[]))&&(ri===null||JSON.stringify(ri)==JSON.stringify(INVD()))){cloud="Guardado en la nube";paint();return}S.m=rem;if(rd)S.def=rd;if(rf!==null){if(rf)S.foto=rf;else delete S.foto}if(rc!==null)S.cr=rc;if(ri!==null)S.inv=ri}else return;
 try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}
 cloud="Guardado en la nube";if(!document.getElementById("ov").classList.contains("on"))render();else paint()}catch(x){cloud="Error: "+(x&&x.message||x);paint()}};
 const fail=e=>{if(!dbc){cloud="Error: "+(e&&e.code||"conexi\u00f3n");paint()}};
@@ -362,7 +500,7 @@ const id=ed.cr?ed.id:Math.random().toString(36).slice(2,9),o={id,n,a,k:fc?fc.val
 try{localStorage.setItem(lk(),JSON.stringify(S))}catch(x){}if(S.m[cur])sync(cur);syncCr();closeSheet();if(tab>2)tab=0;render()}
 function syncCr(){if(!fdb||!fuser)return;if(!dbc){const d=getDirty();if(d.indexOf("creditos")<0){d.push("creditos");setDirty(d)}return}
 const col=dbc,data={l:JSON.parse(JSON.stringify(S.cr||[]))};clearTimeout(TM.cr);TM.cr=setTimeout(()=>col.doc("creditos").set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
-document.getElementById("fab").onclick=()=>openSheet(tab==1?"x":"x");
+document.getElementById("fab").onclick=()=>tab==4?openOp():openSheet("x");
 document.getElementById("ov").onclick=e=>{if(e.target.id=="ov")closeSheet()};
 render();fbInit();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
