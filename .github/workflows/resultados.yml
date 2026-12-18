@@ -59,8 +59,8 @@ jobs:
               d0 = datetime.date.fromisoformat(d) - datetime.timedelta(days=1)
               d1 = datetime.date.fromisoformat(d) + datetime.timedelta(days=1)
               espn[d] = [ev for mes in sorted({d0.strftime("%Y%m"), d1.strftime("%Y%m")}) for ev in mes_espn(mes)]
-          # Día y hora oficiales de los partidos de los próximos 14 días (para «Próxima jornada»)
-          prox = [ev for mes in sorted({hoy.strftime("%Y%m"), (hoy + datetime.timedelta(days=14)).strftime("%Y%m")}) for ev in mes_espn(mes)]
+          # Día y hora oficiales de los partidos de los próximos 21 días (para «Próxima jornada»)
+          prox = [ev for mes in sorted({hoy.strftime("%Y%m"), (hoy + datetime.timedelta(days=21)).strftime("%Y%m")}) for ev in mes_espn(mes)]
           oldk = {(m["r"], m["h"], m["a"]): m.get("k") for m in out.get(sk, {}).get("matches", [])}
           res = []
           for m in cal:
@@ -77,7 +77,7 @@ jobs:
                           ft = [int(h["score"]), int(a["score"])]
                           break
               k = oldk.get((r, m["team1"], m["team2"]))
-              if not ft:
+              if not ft and m.get("date") and datetime.date.fromisoformat(m["date"]) <= hoy + datetime.timedelta(days=24):
                   for ev in prox:
                       c = ev["competitions"][0]
                       h = next(x for x in c["competitors"] if x["homeAway"] == "home")
