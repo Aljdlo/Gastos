@@ -612,8 +612,9 @@ function koGet(sk){if(!KO[sk]){try{KO[sk]=JSON.parse(localStorage.getItem("gasto
 function koLoad(T,j){const sk=fxSeason(T),c=fxGet(sk);if(!c||!sk||koBusy[sk])return;const ds=c.m.filter(x=>x.r==j&&x.d).map(x=>x.d).sort();if(!ds.length)return;
 const k0=koGet(sk),key=j+"|"+ds[0];if(k0&&k0.key==key&&Date.now()-k0.t<3*3600e3)return;
 const f=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10).replace(/-/g,"")};
-koBusy[sk]=1;fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates="+f(ds[0],-4)+"-"+f(ds[ds.length-1],3)+"&limit=100",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(J=>{koBusy[sk]=0;
-const ev=(J&&Array.isArray(J.events)?J.events:[]).map(e=>{const c=e.competitions&&e.competitions[0]||{},cp=c.competitors||[],h=cp.find(x=>x.homeAway=="home"),a=cp.find(x=>x.homeAway=="away");return h&&a?{d:e.date||c.date||"",ok:c.timeValid!==false,h:h.team&&(h.team.displayName||h.team.name)||"",a:a.team&&(a.team.displayName||a.team.name)||""}:null}).filter(Boolean);
+const ms=[...new Set([f(ds[0],-4),f(ds[ds.length-1],3)].map(x=>x.slice(0,6)))];
+koBusy[sk]=1;Promise.all(ms.map(m=>fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates="+m,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(JS=>{koBusy[sk]=0;
+const ev=[].concat(...JS.map(J=>J&&Array.isArray(J.events)?J.events:[])).map(e=>{const c=e.competitions&&e.competitions[0]||{},cp=c.competitors||[],h=cp.find(x=>x.homeAway=="home"),a=cp.find(x=>x.homeAway=="away");return h&&a?{d:e.date||c.date||"",ok:c.timeValid!==false,h:h.team&&(h.team.displayName||h.team.name)||"",a:a.team&&(a.team.displayName||a.team.name)||""}:null}).filter(Boolean);
 KO[sk]={t:Date.now(),key,ev};try{localStorage.setItem("gastos_ko_"+sk,JSON.stringify(KO[sk]))}catch(e){}if(tab==5&&!dg("ov").classList.contains("on"))render()}).catch(()=>{koBusy[sk]=0;KO[sk]={t:Date.now(),key,ev:[]}})}
 function nxMatch(T,e,j){const f=fxFor(T,e,j);if(!f)return"";const k=koGet(fxSeason(T)),ev=k&&k.ev?k.ev.find(x=>(koSim(x.h,f.me)&&koSim(x.a,f.rl))||(koSim(x.a,f.me)&&koSim(x.h,f.rl))):null;
 let iso="",hr=false;if(ev&&ev.d){iso=ev.d;hr=ev.ok}else if(f.k){iso=f.k;hr=true}
