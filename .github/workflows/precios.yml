@@ -1,6 +1,6 @@
 # Guarda este archivo en tu repositorio como .github/workflows/precios.yml
 # Cada día consulta en Yahoo Finance el precio de los tickers de la lista y lo escribe en precios.json.
-# Catalina lee ese archivo para actualizar el precio de tus fondos.
+# Catalina lee ese archivo para actualizar el precio de tus fondos (y el cierre anterior, para la flecha verde/roja).
 name: Actualizar precios
 on:
   schedule:
@@ -25,10 +25,14 @@ jobs:
           for t in os.environ["TICKERS"].split():
               try:
                   req = urllib.request.Request(
-                      f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=5d&interval=1d",
+                      f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d",
                       headers={"User-Agent": "Mozilla/5.0"})
-                  m = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]["meta"]
-                  out[t] = {"p": m["regularMarketPrice"],
+                  res = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]
+                  m = res["meta"]
+                  # cierre anterior: el penúltimo valor liquidativo (o el último si aún no incluye el de hoy)
+                  cl = [c for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
+                  pc = (cl[-2] if len(cl) > 1 and abs(cl[-1] - m["regularMarketPrice"]) < 1e-6 else cl[-1]) if cl else None
+                  out[t] = {"p": m["regularMarketPrice"], "pc": pc,
                             "t": datetime.datetime.fromtimestamp(m["regularMarketTime"], datetime.timezone.utc).isoformat(),
                             "f": "Yahoo Finance"}
                   print(t, out[t])

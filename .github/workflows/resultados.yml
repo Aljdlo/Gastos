@@ -53,6 +53,13 @@ jobs:
                   espn[d] = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={d0}-{d1}").get("events", [])
               except Exception as e:
                   print("ESPN", d, e); espn[d] = []
+          # Día y hora oficiales de los partidos de los próximos 14 días (para «Próxima jornada»)
+          prox = []
+          try:
+              prox = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={hoy.strftime('%Y%m%d')}-{(hoy + datetime.timedelta(days=14)).strftime('%Y%m%d')}&limit=100").get("events", [])
+          except Exception as e:
+              print("ESPN próximos", e)
+          oldk = {(m["r"], m["h"], m["a"]): m.get("k") for m in out.get(sk, {}).get("matches", [])}
           res = []
           for m in cal:
               r = int(re.sub(r"\D", "", m["round"]) or 0)
@@ -67,7 +74,16 @@ jobs:
                       if sim(h["team"]["displayName"], m["team1"]) >= 0.5 and sim(a["team"]["displayName"], m["team2"]) >= 0.5:
                           ft = [int(h["score"]), int(a["score"])]
                           break
-              res.append({"r": r, "d": m.get("date", ""), "h": m["team1"], "a": m["team2"], "ft": ft})
+              k = oldk.get((r, m["team1"], m["team2"]))
+              if not ft:
+                  for ev in prox:
+                      c = ev["competitions"][0]
+                      h = next(x for x in c["competitors"] if x["homeAway"] == "home")
+                      a = next(x for x in c["competitors"] if x["homeAway"] == "away")
+                      if c.get("timeValid", True) and sim(h["team"]["displayName"], m["team1"]) >= 0.5 and sim(a["team"]["displayName"], m["team2"]) >= 0.5:
+                          k = ev["date"]
+                          break
+              res.append({"r": r, "d": m.get("date", ""), "k": k or "", "h": m["team1"], "a": m["team2"], "ft": ft})
           out[sk] = {"actualizado": datetime.datetime.now(datetime.timezone.utc).isoformat(), "matches": res}
           p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
           print(sk, sum(1 for m in res if m["ft"]), "partidos con resultado")
