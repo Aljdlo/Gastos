@@ -40,6 +40,15 @@ jobs:
           out = json.loads(p.read_text()) if p.exists() else {}
           old = {(m["r"], m["h"], m["a"]): m.get("ft") for m in out.get(sk, {}).get("matches", [])}
           cal = get(f"https://raw.githubusercontent.com/openfootball/football.json/master/{sk}/es.1.json")["matches"]
+          # La API de ESPN ya no acepta rangos de días: se pide el mes entero (AAAAMM)
+          cache_mes = {}
+          def mes_espn(mes):
+              if mes not in cache_mes:
+                  try:
+                      cache_mes[mes] = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={mes}").get("events", [])
+                  except Exception as e:
+                      print("ESPN", mes, e); cache_mes[mes] = []
+              return cache_mes[mes]
           espn = {}
           for m in cal:
               d = m.get("date", "")
@@ -47,18 +56,11 @@ jobs:
                   continue
               if d in espn:
                   continue
-              d0 = (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).strftime("%Y%m%d")
-              d1 = (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).strftime("%Y%m%d")
-              try:
-                  espn[d] = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={d0}-{d1}").get("events", [])
-              except Exception as e:
-                  print("ESPN", d, e); espn[d] = []
+              d0 = datetime.date.fromisoformat(d) - datetime.timedelta(days=1)
+              d1 = datetime.date.fromisoformat(d) + datetime.timedelta(days=1)
+              espn[d] = [ev for mes in sorted({d0.strftime("%Y%m"), d1.strftime("%Y%m")}) for ev in mes_espn(mes)]
           # Día y hora oficiales de los partidos de los próximos 14 días (para «Próxima jornada»)
-          prox = []
-          try:
-              prox = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={hoy.strftime('%Y%m%d')}-{(hoy + datetime.timedelta(days=14)).strftime('%Y%m%d')}&limit=100").get("events", [])
-          except Exception as e:
-              print("ESPN próximos", e)
+          prox = [ev for mes in sorted({hoy.strftime("%Y%m"), (hoy + datetime.timedelta(days=14)).strftime("%Y%m")}) for ev in mes_espn(mes)]
           oldk = {(m["r"], m["h"], m["a"]): m.get("k") for m in out.get(sk, {}).get("matches", [])}
           res = []
           for m in cal:
