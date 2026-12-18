@@ -14,7 +14,7 @@ jobs:
     env:
       TICKERS: "0P0001CLDM.F"   # separa varios con espacios
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Descargar precios
         run: |
           python3 - <<'PY'
@@ -47,4 +47,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
           git add precios.json
-          git diff --cached --quiet || (git commit -m "Actualizar precios" && git push)
+          git diff --cached --quiet || (git commit -m "Actualizar precios" && git pull --rebase origin main && git push origin HEAD:main)
