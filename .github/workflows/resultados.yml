@@ -33,6 +33,13 @@ jobs:
           def sim(a, b):
               A, B = toks(a), toks(b)
               return len(A & B) / max(1, len(A | B))
+          CORTO = {"Deportivo Alavés": "Alavés", "Club Atlético de Madrid": "Atlético", "Real Betis Balompié": "Betis", "RC Celta de Vigo": "Celta", "RC Deportivo La Coruña": "Deportivo", "RCD Espanyol de Barcelona": "Espanyol", "Real Racing Club de Santander": "Racing", "Real Sociedad de Fútbol": "Real Sociedad", "Rayo Vallecano de Madrid": "Rayo", "Athletic Club": "Athletic"}
+          def same(espn, of):
+              # nombre corto para no confundir, p. ej., Deportivo con Deportivo Alavés
+              A, B = toks(espn), toks(CORTO.get(of, of))
+              if not A or not B: return False
+              s, l = (A, B) if len(A) <= len(B) else (B, A)
+              return s <= l
           hoy = datetime.date.today()
           y = hoy.year if hoy.month >= 7 else hoy.year - 1
           sk = f"{y}-{str(y + 1)[2:]}"
@@ -73,7 +80,7 @@ jobs:
                           continue
                       h = next(x for x in c["competitors"] if x["homeAway"] == "home")
                       a = next(x for x in c["competitors"] if x["homeAway"] == "away")
-                      if sim(h["team"]["displayName"], m["team1"]) >= 0.5 and sim(a["team"]["displayName"], m["team2"]) >= 0.5:
+                      if same(h["team"]["displayName"], m["team1"]) and same(a["team"]["displayName"], m["team2"]):
                           ft = [int(h["score"]), int(a["score"])]
                           break
               k = oldk.get((r, m["team1"], m["team2"]))
@@ -82,7 +89,7 @@ jobs:
                       c = ev["competitions"][0]
                       h = next(x for x in c["competitors"] if x["homeAway"] == "home")
                       a = next(x for x in c["competitors"] if x["homeAway"] == "away")
-                      if c.get("timeValid", True) and sim(h["team"]["displayName"], m["team1"]) >= 0.5 and sim(a["team"]["displayName"], m["team2"]) >= 0.5:
+                      if c.get("timeValid", True) and same(h["team"]["displayName"], m["team1"]) and same(a["team"]["displayName"], m["team2"]):
                           k = ev["date"]
                           break
               res.append({"r": r, "d": m.get("date", ""), "k": k or "", "h": m["team1"], "a": m["team2"], "ft": ft})
