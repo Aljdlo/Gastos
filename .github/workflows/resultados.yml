@@ -1,11 +1,13 @@
 # Guarda este archivo en tu repositorio como .github/workflows/resultados.yml
-# Cada lunes a las 23:59 (hora de Madrid) descarga los resultados de LaLiga y los guarda en resultados.json.
+# Todos los días a las 23:50 (hora de Madrid) descarga los resultados de LaLiga y los guarda en resultados.json.
+# GitHub solo entiende la hora UTC: hay dos horarios (verano e invierno) y el paso «¿Toca hoy?» deja pasar solo el que
+# corresponde a las 23:50 de Madrid, así no se ejecuta dos veces. GitHub puede retrasar unos minutos el arranque.
 # Catalina lo lee para rellenar sola la tabla de Resultados de la pestaña Apuestas.
 name: Actualizar resultados LaLiga
 on:
   schedule:
-    - cron: "59 21 * * 1"   # 23:59 en Madrid en horario de verano
-    - cron: "59 22 * * 1"   # 23:59 en Madrid en horario de invierno
+    - cron: "50 21 * * *"   # 23:50 en Madrid en horario de verano
+    - cron: "50 22 * * *"   # 23:50 en Madrid en horario de invierno
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,8 +15,22 @@ jobs:
   resultados:
     runs-on: ubuntu-latest
     steps:
+      - name: ¿Toca hoy?
+        id: toca
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # Lanzado a mano: siempre. Programado: solo el horario que cae a las 23:50 de Madrid.
+          off=$(TZ=Europe/Madrid date +%z)
+          if [ -z "$CRON" ] || { [ "$off" = "+0200" ] && [ "$CRON" = "50 21 * * *" ]; } || { [ "$off" = "+0100" ] && [ "$CRON" = "50 22 * * *" ]; }; then
+            echo "si=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "No toca: este horario no es las 23:50 de Madrid ($off)"
+          fi
       - uses: actions/checkout@v5
+        if: steps.toca.outputs.si == '1'
       - name: Descargar resultados
+        if: steps.toca.outputs.si == '1'
         run: |
           python3 - <<'PY'
           import json, urllib.request, datetime, pathlib, re, unicodedata
@@ -98,6 +114,7 @@ jobs:
           print(sk, sum(1 for m in res if m["ft"]), "partidos con resultado")
           PY
       - name: Guardar resultados.json
+        if: steps.toca.outputs.si == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
