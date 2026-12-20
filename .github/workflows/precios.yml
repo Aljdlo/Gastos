@@ -1,5 +1,6 @@
 # Guarda este archivo en tu repositorio como .github/workflows/precios.yml
-# Cada día consulta en Yahoo Finance el precio de los tickers de la lista y lo escribe en precios.json.
+# Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance y en finanzen.net,
+# se queda con el más reciente de los dos y lo escribe en precios.json.
 # Catalina lee ese archivo para actualizar el precio de tus fondos (y el cierre anterior, para la flecha verde/roja).
 name: Actualizar precios
 on:
@@ -13,14 +14,31 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TICKERS: "0P0001CLDM.F"   # separa varios con espacios
+      # Segunda fuente (finanzen.net): ticker=dirección de la ficha del fondo en finanzen.net/fonds/...
+      FINANZEN: "0P0001CLDM.F=fidelity-sp-500-index-fund-p-ie00byx5mx67"
     steps:
       - uses: actions/checkout@v5
       - name: Descargar precios
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, datetime, pathlib
+          import json, os, re, urllib.request, datetime, pathlib
           p = pathlib.Path("precios.json")
           old = json.loads(p.read_text()) if p.exists() else {}
+          fz = dict(x.split("=", 1) for x in os.environ.get("FINANZEN", "").split())
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+
+          def finanzen(slug):
+              # Valor liquidativo y su fecha en la ficha del fondo (bloque "Kurs ... Kursdatum")
+              req = urllib.request.Request("https://www.finanzen.net/fonds/" + slug, headers=UA)
+              html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+              m = re.search(r'>Kurs</td>\s*<td[^>]*>\s*([\d.]+,\d+)\s*EUR\s*</td>\s*</tr>\s*<tr[^>]*>\s*'
+                            r'<td[^>]*>Kursdatum</td>\s*<td[^>]*>\s*(\d\d)\.(\d\d)\.(\d{4})', html)
+              if not m:
+                  raise ValueError("no encuentro el valor liquidativo en finanzen.net")
+              v = float(m.group(1).replace(".", "").replace(",", "."))
+              d = datetime.datetime(int(m.group(4)), int(m.group(3)), int(m.group(2)), 21, tzinfo=datetime.timezone.utc)
+              return v, d.isoformat()
+
           out = {}
           for t in os.environ["TICKERS"].split():
               try:
@@ -37,9 +55,20 @@ jobs:
                             "f": "Yahoo Finance"}
                   print(t, out[t])
               except Exception as e:
-                  print("Error con", t, e)
+                  print("Error con", t, "en Yahoo:", e)
                   if t in old:
                       out[t] = old[t]
+              if t in fz:
+                  try:
+                      v, d = finanzen(fz[t])
+                      print(t, "finanzen.net", v, d)
+                      cur = out.get(t)
+                      if not cur or d[:10] > cur["t"][:10]:
+                          # finanzen.net va por delante: el cierre anterior es el último valor que teníamos
+                          prev = cur["p"] if cur else None
+                          out[t] = {"p": v, "pc": prev, "t": d, "f": "finanzen.net"}
+                  except Exception as e:
+                      print("Error con", t, "en finanzen.net:", e)
           p.write_text(json.dumps(out, indent=1) + "\n")
           PY
       - name: Guardar precios.json
