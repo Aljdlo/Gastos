@@ -1,6 +1,6 @@
 {
  "2026-27": {
-  "actualizado": "2026-12-18T23:18:18.686426+00:00",
+  "actualizado": "2026-12-20T23:26:09.592523+00:00",
   "matches": [
    {
     "r": 1,
@@ -767,12 +767,15 @@
     "k": "",
     "h": "Málaga CF",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 8,
     "d": "2026-10-10",
-    "k": "",
+    "k": "2026-12-09T19:00Z",
     "h": "Rayo Vallecano de Madrid",
     "a": "Athletic Club",
     "ft": null
@@ -783,7 +786,10 @@
     "k": "",
     "h": "Deportivo Alavés",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 8,
@@ -791,7 +797,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "Getafe CF",
-    "ft": null
+    "ft": [
+     3,
+     0
+    ]
    },
    {
     "r": 8,
@@ -799,7 +808,10 @@
     "k": "",
     "h": "Real Madrid CF",
     "a": "Villarreal CF",
-    "ft": null
+    "ft": [
+     1,
+     0
+    ]
    },
    {
     "r": 8,
@@ -807,7 +819,10 @@
     "k": "",
     "h": "Elche CF",
     "a": "RC Celta de Vigo",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 8,
@@ -815,7 +830,10 @@
     "k": "",
     "h": "Real Sociedad de Fútbol",
     "a": "RC Deportivo La Coruña",
-    "ft": null
+    "ft": [
+     3,
+     2
+    ]
    },
    {
     "r": 8,
@@ -823,7 +841,10 @@
     "k": "",
     "h": "Real Betis Balompié",
     "a": "CA Osasuna",
-    "ft": null
+    "ft": [
+     5,
+     2
+    ]
    },
    {
     "r": 8,
@@ -831,7 +852,10 @@
     "k": "",
     "h": "Real Racing Club de Santander",
     "a": "Valencia CF",
-    "ft": null
+    "ft": [
+     2,
+     2
+    ]
    },
    {
     "r": 8,
@@ -839,7 +863,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Sevilla FC",
-    "ft": null
+    "ft": [
+     3,
+     3
+    ]
    },
    {
     "r": 9,
@@ -847,7 +874,10 @@
     "k": "",
     "h": "RC Deportivo La Coruña",
     "a": "Levante UD",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 9,
@@ -855,7 +885,10 @@
     "k": "",
     "h": "RCD Espanyol de Barcelona",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 9,
@@ -863,7 +896,10 @@
     "k": "",
     "h": "Villarreal CF",
     "a": "Elche CF",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 9,
@@ -871,7 +907,10 @@
     "k": "",
     "h": "Real Betis Balompié",
     "a": "FC Barcelona",
-    "ft": null
+    "ft": [
+     2,
+     5
+    ]
    },
    {
     "r": 9,
@@ -879,7 +918,10 @@
     "k": "",
     "h": "Valencia CF",
     "a": "Athletic Club",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 9,
@@ -887,7 +929,10 @@
     "k": "",
     "h": "CA Osasuna",
     "a": "Real Racing Club de Santander",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 9,
@@ -895,7 +940,10 @@
     "k": "",
     "h": "RC Celta de Vigo",
     "a": "Deportivo Alavés",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 9,
@@ -903,7 +951,10 @@
     "k": "",
     "h": "Málaga CF",
     "a": "Real Sociedad de Fútbol",
-    "ft": null
+    "ft": [
+     2,
+     5
+    ]
    },
    {
     "r": 9,
@@ -911,7 +962,10 @@
     "k": "",
     "h": "Real Madrid CF",
     "a": "Sevilla FC",
-    "ft": null
+    "ft": [
+     4,
+     1
+    ]
    },
    {
     "r": 9,
@@ -919,7 +973,10 @@
     "k": "",
     "h": "Getafe CF",
     "a": "Rayo Vallecano de Madrid",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 6,
@@ -927,7 +984,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Athletic Club",
-    "ft": null
+    "ft": [
+     3,
+     1
+    ]
    },
    {
     "r": 10,
@@ -935,7 +995,10 @@
     "k": "",
     "h": "Rayo Vallecano de Madrid",
     "a": "Elche CF",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 10,
@@ -943,7 +1006,10 @@
     "k": "",
     "h": "Deportivo Alavés",
     "a": "Málaga CF",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 10,
@@ -951,7 +1017,10 @@
     "k": "",
     "h": "Athletic Club",
     "a": "Getafe CF",
-    "ft": null
+    "ft": [
+     4,
+     0
+    ]
    },
    {
     "r": 10,
@@ -959,7 +1028,10 @@
     "k": "",
     "h": "Sevilla FC",
     "a": "CA Osasuna",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 10,
@@ -967,7 +1039,10 @@
     "k": "",
     "h": "Valencia CF",
     "a": "Villarreal CF",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 10,
@@ -975,7 +1050,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "Real Madrid CF",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 10,
@@ -983,7 +1061,10 @@
     "k": "",
     "h": "Club Atlético de Madrid",
     "a": "RC Deportivo La Coruña",
-    "ft": null
+    "ft": [
+     1,
+     0
+    ]
    },
    {
     "r": 10,
@@ -991,7 +1072,10 @@
     "k": "",
     "h": "RC Celta de Vigo",
     "a": "Real Betis Balompié",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 10,
@@ -999,7 +1083,10 @@
     "k": "",
     "h": "Real Sociedad de Fútbol",
     "a": "Levante UD",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 10,
@@ -1007,7 +1094,10 @@
     "k": "",
     "h": "Real Racing Club de Santander",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1015,7 +1105,10 @@
     "k": "",
     "h": "Real Betis Balompié",
     "a": "Málaga CF",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1023,7 +1116,10 @@
     "k": "",
     "h": "Villarreal CF",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1031,7 +1127,10 @@
     "k": "",
     "h": "Elche CF",
     "a": "Valencia CF",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1039,7 +1138,10 @@
     "k": "",
     "h": "Athletic Club",
     "a": "Real Sociedad de Fútbol",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1047,7 +1149,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     0,
+     2
+    ]
    },
    {
     "r": 11,
@@ -1055,7 +1160,10 @@
     "k": "",
     "h": "RC Deportivo La Coruña",
     "a": "CA Osasuna",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1063,7 +1171,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "Deportivo Alavés",
-    "ft": null
+    "ft": [
+     6,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1071,7 +1182,10 @@
     "k": "",
     "h": "Getafe CF",
     "a": "Sevilla FC",
-    "ft": null
+    "ft": [
+     3,
+     1
+    ]
    },
    {
     "r": 11,
@@ -1079,7 +1193,10 @@
     "k": "",
     "h": "Real Racing Club de Santander",
     "a": "Real Madrid CF",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 11,
@@ -1087,7 +1204,10 @@
     "k": "",
     "h": "Rayo Vallecano de Madrid",
     "a": "RC Celta de Vigo",
-    "ft": null
+    "ft": [
+     3,
+     0
+    ]
    },
    {
     "r": 12,
@@ -1095,7 +1215,10 @@
     "k": "",
     "h": "Elche CF",
     "a": "Real Betis Balompié",
-    "ft": null
+    "ft": [
+     0,
+     2
+    ]
    },
    {
     "r": 12,
@@ -1103,7 +1226,10 @@
     "k": "",
     "h": "CA Osasuna",
     "a": "Athletic Club",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 12,
@@ -1111,7 +1237,10 @@
     "k": "",
     "h": "Sevilla FC",
     "a": "Deportivo Alavés",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 12,
@@ -1119,7 +1248,10 @@
     "k": "",
     "h": "Valencia CF",
     "a": "Real Madrid CF",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 12,
@@ -1127,7 +1259,10 @@
     "k": "",
     "h": "RC Celta de Vigo",
     "a": "Levante UD",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 12,
@@ -1135,7 +1270,10 @@
     "k": "",
     "h": "Real Sociedad de Fútbol",
     "a": "Rayo Vallecano de Madrid",
-    "ft": null
+    "ft": [
+     1,
+     0
+    ]
    },
    {
     "r": 12,
@@ -1143,7 +1281,10 @@
     "k": "",
     "h": "Málaga CF",
     "a": "Real Racing Club de Santander",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 12,
@@ -1151,7 +1292,10 @@
     "k": "",
     "h": "RCD Espanyol de Barcelona",
     "a": "RC Deportivo La Coruña",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 12,
@@ -1159,7 +1303,10 @@
     "k": "",
     "h": "Club Atlético de Madrid",
     "a": "FC Barcelona",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 12,
@@ -1167,7 +1314,10 @@
     "k": "",
     "h": "Villarreal CF",
     "a": "Getafe CF",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 13,
@@ -1175,7 +1325,10 @@
     "k": "",
     "h": "Athletic Club",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 13,
@@ -1183,7 +1336,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "Villarreal CF",
-    "ft": null
+    "ft": [
+     3,
+     2
+    ]
    },
    {
     "r": 13,
@@ -1191,7 +1347,10 @@
     "k": "",
     "h": "Real Racing Club de Santander",
     "a": "Real Sociedad de Fútbol",
-    "ft": null
+    "ft": [
+     3,
+     2
+    ]
    },
    {
     "r": 13,
@@ -1199,7 +1358,10 @@
     "k": "",
     "h": "Rayo Vallecano de Madrid",
     "a": "Valencia CF",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 13,
@@ -1207,7 +1369,10 @@
     "k": "",
     "h": "CA Osasuna",
     "a": "Málaga CF",
-    "ft": null
+    "ft": [
+     1,
+     0
+    ]
    },
    {
     "r": 13,
@@ -1215,7 +1380,10 @@
     "k": "",
     "h": "Getafe CF",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 13,
@@ -1223,7 +1391,10 @@
     "k": "",
     "h": "Real Madrid CF",
     "a": "RC Celta de Vigo",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 13,
@@ -1231,7 +1402,10 @@
     "k": "",
     "h": "Deportivo Alavés",
     "a": "RC Deportivo La Coruña",
-    "ft": null
+    "ft": [
+     3,
+     1
+    ]
    },
    {
     "r": 13,
@@ -1239,7 +1413,10 @@
     "k": "",
     "h": "Sevilla FC",
     "a": "Real Betis Balompié",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 13,
@@ -1247,7 +1424,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Elche CF",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 14,
@@ -1255,7 +1435,10 @@
     "k": "",
     "h": "RC Celta de Vigo",
     "a": "Villarreal CF",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 14,
@@ -1263,7 +1446,10 @@
     "k": "",
     "h": "Elche CF",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     2,
+     3
+    ]
    },
    {
     "r": 14,
@@ -1271,7 +1457,10 @@
     "k": "",
     "h": "Real Betis Balompié",
     "a": "Rayo Vallecano de Madrid",
-    "ft": null
+    "ft": [
+     0,
+     1
+    ]
    },
    {
     "r": 14,
@@ -1279,7 +1468,10 @@
     "k": "",
     "h": "Valencia CF",
     "a": "CA Osasuna",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 14,
@@ -1287,7 +1479,10 @@
     "k": "",
     "h": "Real Madrid CF",
     "a": "Deportivo Alavés",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 14,
@@ -1295,7 +1490,10 @@
     "k": "",
     "h": "RCD Espanyol de Barcelona",
     "a": "Getafe CF",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 14,
@@ -1303,7 +1501,10 @@
     "k": "",
     "h": "Real Sociedad de Fútbol",
     "a": "Sevilla FC",
-    "ft": null
+    "ft": [
+     2,
+     4
+    ]
    },
    {
     "r": 14,
@@ -1311,7 +1512,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Real Racing Club de Santander",
-    "ft": null
+    "ft": [
+     1,
+     3
+    ]
    },
    {
     "r": 14,
@@ -1319,7 +1523,10 @@
     "k": "",
     "h": "RC Deportivo La Coruña",
     "a": "FC Barcelona",
-    "ft": null
+    "ft": [
+     1,
+     5
+    ]
    },
    {
     "r": 14,
@@ -1327,7 +1534,10 @@
     "k": "",
     "h": "Málaga CF",
     "a": "Athletic Club",
-    "ft": null
+    "ft": [
+     3,
+     4
+    ]
    },
    {
     "r": 15,
@@ -1335,7 +1545,10 @@
     "k": "",
     "h": "CA Osasuna",
     "a": "Elche CF",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 15,
@@ -1343,7 +1556,10 @@
     "k": "",
     "h": "Sevilla FC",
     "a": "Málaga CF",
-    "ft": null
+    "ft": [
+     6,
+     1
+    ]
    },
    {
     "r": 15,
@@ -1351,7 +1567,10 @@
     "k": "",
     "h": "Deportivo Alavés",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     2,
+     2
+    ]
    },
    {
     "r": 15,
@@ -1359,7 +1578,10 @@
     "k": "",
     "h": "Club Atlético de Madrid",
     "a": "Real Betis Balompié",
-    "ft": null
+    "ft": [
+     5,
+     6
+    ]
    },
    {
     "r": 15,
@@ -1367,7 +1589,10 @@
     "k": "",
     "h": "Real Racing Club de Santander",
     "a": "RC Deportivo La Coruña",
-    "ft": null
+    "ft": [
+     1,
+     2
+    ]
    },
    {
     "r": 15,
@@ -1375,7 +1600,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "RC Celta de Vigo",
-    "ft": null
+    "ft": [
+     4,
+     1
+    ]
    },
    {
     "r": 15,
@@ -1383,7 +1611,10 @@
     "k": "",
     "h": "Getafe CF",
     "a": "Valencia CF",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 15,
@@ -1391,7 +1622,10 @@
     "k": "",
     "h": "Athletic Club",
     "a": "Real Madrid CF",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 15,
@@ -1399,7 +1633,10 @@
     "k": "",
     "h": "Villarreal CF",
     "a": "Real Sociedad de Fútbol",
-    "ft": null
+    "ft": [
+     3,
+     1
+    ]
    },
    {
     "r": 15,
@@ -1407,7 +1644,10 @@
     "k": "",
     "h": "Rayo Vallecano de Madrid",
     "a": "Levante UD",
-    "ft": null
+    "ft": [
+     2,
+     1
+    ]
    },
    {
     "r": 16,
@@ -1415,7 +1655,10 @@
     "k": "",
     "h": "RCD Espanyol de Barcelona",
     "a": "RC Celta de Vigo",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 16,
@@ -1423,7 +1666,10 @@
     "k": "",
     "h": "Málaga CF",
     "a": "FC Barcelona",
-    "ft": null
+    "ft": [
+     0,
+     6
+    ]
    },
    {
     "r": 16,
@@ -1431,7 +1677,10 @@
     "k": "",
     "h": "Real Madrid CF",
     "a": "CA Osasuna",
-    "ft": null
+    "ft": [
+     5,
+     0
+    ]
    },
    {
     "r": 16,
@@ -1439,7 +1688,10 @@
     "k": "",
     "h": "RC Deportivo La Coruña",
     "a": "Athletic Club",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 16,
@@ -1447,7 +1699,10 @@
     "k": "",
     "h": "Levante UD",
     "a": "Deportivo Alavés",
-    "ft": null
+    "ft": [
+     3,
+     3
+    ]
    },
    {
     "r": 16,
@@ -1455,7 +1710,10 @@
     "k": "",
     "h": "Elche CF",
     "a": "Sevilla FC",
-    "ft": null
+    "ft": [
+     0,
+     0
+    ]
    },
    {
     "r": 16,
@@ -1463,7 +1721,10 @@
     "k": "",
     "h": "Villarreal CF",
     "a": "Rayo Vallecano de Madrid",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 16,
@@ -1471,7 +1732,10 @@
     "k": "",
     "h": "Real Betis Balompié",
     "a": "Real Racing Club de Santander",
-    "ft": null
+    "ft": [
+     1,
+     1
+    ]
    },
    {
     "r": 16,
@@ -1479,7 +1743,10 @@
     "k": "",
     "h": "Real Sociedad de Fútbol",
     "a": "Getafe CF",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 16,
@@ -1487,12 +1754,15 @@
     "k": "",
     "h": "Club Atlético de Madrid",
     "a": "Valencia CF",
-    "ft": null
+    "ft": [
+     2,
+     2
+    ]
    },
    {
     "r": 17,
     "d": "2026-12-20",
-    "k": "",
+    "k": "2026-12-21T20:00Z",
     "h": "Athletic Club",
     "a": "Real Betis Balompié",
     "ft": null
@@ -1503,7 +1773,10 @@
     "k": "",
     "h": "Getafe CF",
     "a": "Levante UD",
-    "ft": null
+    "ft": [
+     1,
+     0
+    ]
    },
    {
     "r": 17,
@@ -1511,7 +1784,10 @@
     "k": "",
     "h": "Deportivo Alavés",
     "a": "Elche CF",
-    "ft": null
+    "ft": [
+     2,
+     0
+    ]
    },
    {
     "r": 17,
@@ -1519,7 +1795,10 @@
     "k": "",
     "h": "Valencia CF",
     "a": "RCD Espanyol de Barcelona",
-    "ft": null
+    "ft": [
+     0,
+     2
+    ]
    },
    {
     "r": 17,
@@ -1527,7 +1806,10 @@
     "k": "",
     "h": "CA Osasuna",
     "a": "Villarreal CF",
-    "ft": null
+    "ft": [
+     1,
+     3
+    ]
    },
    {
     "r": 17,
@@ -1535,7 +1817,10 @@
     "k": "",
     "h": "FC Barcelona",
     "a": "Real Sociedad de Fútbol",
-    "ft": null
+    "ft": [
+     3,
+     0
+    ]
    },
    {
     "r": 17,
@@ -1543,7 +1828,10 @@
     "k": "",
     "h": "RC Celta de Vigo",
     "a": "Club Atlético de Madrid",
-    "ft": null
+    "ft": [
+     0,
+     2
+    ]
    },
    {
     "r": 17,
@@ -1551,7 +1839,10 @@
     "k": "",
     "h": "Rayo Vallecano de Madrid",
     "a": "Málaga CF",
-    "ft": null
+    "ft": [
+     3,
+     2
+    ]
    },
    {
     "r": 17,
@@ -1559,7 +1850,10 @@
     "k": "",
     "h": "RC Deportivo La Coruña",
     "a": "Real Madrid CF",
-    "ft": null
+    "ft": [
+     0,
+     3
+    ]
    },
    {
     "r": 17,
@@ -1567,12 +1861,15 @@
     "k": "",
     "h": "Sevilla FC",
     "a": "Real Racing Club de Santander",
-    "ft": null
+    "ft": [
+     4,
+     0
+    ]
    },
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-03T15:15Z",
     "h": "Real Madrid CF",
     "a": "Getafe CF",
     "ft": null
@@ -1580,7 +1877,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-02T17:30Z",
     "h": "Real Sociedad de Fútbol",
     "a": "CA Osasuna",
     "ft": null
@@ -1588,7 +1885,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-02T15:15Z",
     "h": "Levante UD",
     "a": "Valencia CF",
     "ft": null
@@ -1596,7 +1893,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-03T17:30Z",
     "h": "Real Racing Club de Santander",
     "a": "Athletic Club",
     "ft": null
@@ -1604,7 +1901,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-03T17:30Z",
     "h": "Málaga CF",
     "a": "Elche CF",
     "ft": null
@@ -1612,7 +1909,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-04T20:00Z",
     "h": "Real Betis Balompié",
     "a": "Deportivo Alavés",
     "ft": null
@@ -1620,7 +1917,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-03T20:00Z",
     "h": "RC Celta de Vigo",
     "a": "RC Deportivo La Coruña",
     "ft": null
@@ -1628,7 +1925,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-02T20:00Z",
     "h": "RCD Espanyol de Barcelona",
     "a": "FC Barcelona",
     "ft": null
@@ -1636,7 +1933,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-03T13:00Z",
     "h": "Villarreal CF",
     "a": "Sevilla FC",
     "ft": null
@@ -1644,7 +1941,7 @@
    {
     "r": 18,
     "d": "2027-01-03",
-    "k": "",
+    "k": "2027-01-02T13:00Z",
     "h": "Rayo Vallecano de Madrid",
     "a": "Club Atlético de Madrid",
     "ft": null
@@ -1652,7 +1949,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-10T17:30Z",
     "h": "Athletic Club",
     "a": "Villarreal CF",
     "ft": null
@@ -1660,7 +1957,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-08T20:00Z",
     "h": "Elche CF",
     "a": "Getafe CF",
     "ft": null
@@ -1668,7 +1965,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-09T20:00Z",
     "h": "Real Madrid CF",
     "a": "Levante UD",
     "ft": null
@@ -1676,7 +1973,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-10T20:00Z",
     "h": "CA Osasuna",
     "a": "FC Barcelona",
     "ft": null
@@ -1684,7 +1981,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-09T15:15Z",
     "h": "RC Deportivo La Coruña",
     "a": "Rayo Vallecano de Madrid",
     "ft": null
@@ -1692,7 +1989,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-09T13:00Z",
     "h": "Club Atlético de Madrid",
     "a": "Real Racing Club de Santander",
     "ft": null
@@ -1700,7 +1997,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-10T13:00Z",
     "h": "Deportivo Alavés",
     "a": "Real Sociedad de Fútbol",
     "ft": null
@@ -1708,7 +2005,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-11T20:00Z",
     "h": "Sevilla FC",
     "a": "RC Celta de Vigo",
     "ft": null
@@ -1716,7 +2013,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-10T15:15Z",
     "h": "RCD Espanyol de Barcelona",
     "a": "Real Betis Balompié",
     "ft": null
@@ -1724,7 +2021,7 @@
    {
     "r": 19,
     "d": "2027-01-10",
-    "k": "",
+    "k": "2027-01-09T17:30Z",
     "h": "Valencia CF",
     "a": "Málaga CF",
     "ft": null
