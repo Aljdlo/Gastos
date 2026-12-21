@@ -1,6 +1,6 @@
 # Guarda este archivo en tu repositorio como .github/workflows/precios.yml
-# Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance y en finanzen.net,
-# se queda con el más reciente de los dos y lo escribe en precios.json.
+# Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance y en Finect (o finanzen si Finect falla),
+# se queda con el más reciente y lo escribe en precios.json.
 # Catalina lee ese archivo para actualizar el precio de tus fondos (y el cierre anterior, para la flecha verde/roja).
 name: Actualizar precios
 on:
@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TICKERS: "0P0001CLDM.F"   # separa varios con espacios
-      # Segunda fuente (finanzen.net): ticker=dirección de la ficha del fondo en finanzen.net/fonds/...
+      # Otras fuentes: ticker=dirección de la ficha del fondo (finect.com/fondos-inversion/... y finanzen.net/fonds/...)
+      FINECT: "0P0001CLDM.F=IE00BYX5MX67-Fidelity_sp_500_index_eur_p_acc"
       FINANZEN: "0P0001CLDM.F=fidelity-sp-500-index-fund-p-ie00byx5mx67"
     steps:
       - uses: actions/checkout@v5
@@ -25,7 +26,8 @@ jobs:
           p = pathlib.Path("precios.json")
           old = json.loads(p.read_text()) if p.exists() else {}
           fz = dict(x.split("=", 1) for x in os.environ.get("FINANZEN", "").split())
-          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+          fn = dict(x.split("=", 1) for x in os.environ.get("FINECT", "").split())
+          UA = {"User-Agent": "Mozilla/5.0", "Accept-Language": "es-ES,es;q=0.9"}
 
           def get(url):
               req = urllib.request.Request(url, headers=UA)
@@ -36,6 +38,15 @@ jobs:
 
           def fecha(d, m, y):
               return datetime.datetime(int(y), int(m), int(d), 21, tzinfo=datetime.timezone.utc).isoformat()
+
+          def finect(slug):
+              # Ficha de Finect: lleva un bloque lastQuote {datetime, price, change} (datos de Morningstar)
+              h = get("https://www.finect.com/fondos-inversion/" + slug)
+              m = re.search(r'lastQuote\W+datetime\W+(\d{4})-(\d\d)-(\d\d)[^,]*,\W*price\W+([\d.]+),\W*change\W+(-?[\d.eE-]+)', h)
+              if not m:
+                  raise ValueError("no encuentro el valor liquidativo en Finect")
+              v, ch = float(m.group(4)), float(m.group(5))
+              return round(v, 4), round(v - ch, 4), fecha(m.group(3), m.group(2), m.group(1)), "Finect"
 
           def finanzen(slug):
               # 1) finanzen.ch, página NAV: valor, "Vortag" (cierre anterior) y "Datum"
@@ -77,23 +88,31 @@ jobs:
                   print("Error con", t, "en Yahoo:", e)
                   if t in old:
                       out[t] = old[t]
-              if t in fz:
+              fuentes = ([lambda: finect(fn[t])] if t in fn else []) + ([lambda: finanzen(fz[t])] if t in fz else [])
+              if fuentes:
                   try:
-                      v, pc, d, src = finanzen(fz[t])
+                      for i, f in enumerate(fuentes):
+                          try:
+                              v, pc, d, src = f()
+                              break
+                          except Exception as e:
+                              print("   fuente", i + 1, "falla:", e)
+                              if i == len(fuentes) - 1:
+                                  raise
                       print(t, src, v, pc, d)
                       cur = out.get(t)
                       if not cur or d[:10] > cur["t"][:10]:
-                          # finanzen va por delante de Yahoo: nos quedamos con su valor
+                          # la otra fuente va por delante de Yahoo: nos quedamos con su valor
                           if pc is None and cur:
                               pc = cur["p"]
                           out[t] = {"p": v, "pc": pc, "t": d, "f": src}
                           print("  -> uso", src)
                   except Exception as e:
                       errores.append(t)
-                      print("Error con", t, "en finanzen:", e)
+                      print("Error con", t, "en Finect y finanzen:", e)
           p.write_text(json.dumps(out, indent=1) + "\n")
           if errores:
-              raise SystemExit("No se pudo leer finanzen para: " + " ".join(errores))
+              raise SystemExit("No se pudo leer Finect ni finanzen para: " + " ".join(errores))
           PY
       - name: Guardar precios.json
         run: |
