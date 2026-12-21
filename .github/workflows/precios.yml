@@ -2,6 +2,7 @@
 # Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance y en Finect (o finanzen si Finect falla),
 # se queda con el más reciente y lo escribe en precios.json.
 # Catalina lee ese archivo para actualizar el precio de tus fondos (y el cierre anterior, para la flecha verde/roja).
+# También guarda en historico.json los precios diarios de los últimos 12 meses, para la gráfica histórica.
 name: Actualizar precios
 on:
   schedule:
@@ -14,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TICKERS: "0P0001CLDM.F"   # separa varios con espacios
+      HISTORICO: "BTC-EUR ETH-EUR 0P0001CLDM.F"   # gráficas de 12 meses
       # Otras fuentes: ticker=dirección de la ficha del fondo (finect.com/fondos-inversion/... y finanzen.net/fonds/...)
       FINECT: "0P0001CLDM.F=IE00BYX5MX67-Fidelity_sp_500_index_eur_p_acc"
       FINANZEN: "0P0001CLDM.F=fidelity-sp-500-index-fund-p-ie00byx5mx67"
@@ -114,9 +116,43 @@ jobs:
           if errores:
               raise SystemExit("No se pudo leer Finect ni finanzen para: " + " ".join(errores))
           PY
-      - name: Guardar precios.json
+      - name: Descargar histórico de 12 meses
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, urllib.request
+          p = pathlib.Path("historico.json")
+          old = json.loads(p.read_text()) if p.exists() else {}
+          q = pathlib.Path("precios.json")
+          hoy = json.loads(q.read_text()) if q.exists() else {}
+          desde = (datetime.date.today() - datetime.timedelta(days=370)).isoformat()
+          out = {}
+          for t in os.environ["HISTORICO"].split():
+              # se parte de lo ya guardado: si Yahoo falla un día, la gráfica no se pierde
+              h = dict(zip(old.get(t, {}).get("d", []), old.get(t, {}).get("p", [])))
+              try:
+                  req = urllib.request.Request(
+                      f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=1y&interval=1d",
+                      headers={"User-Agent": "Mozilla/5.0"})
+                  r = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]
+                  for ts, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+                      if c:
+                          d = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()
+                          h[d] = round(c, 4 if c < 100 else 2)
+              except Exception as e:
+                  print("Error con el histórico de", t, ":", e)
+              if t in hoy:
+                  h[hoy[t]["t"][:10]] = hoy[t]["p"]   # el último valor liquidativo ya publicado
+              ds = sorted(d for d in h if d >= desde)
+              if ds:
+                  out[t] = {"d": ds, "p": [h[d] for d in ds]}
+                  print(t, len(ds), "días, de", ds[0], "a", ds[-1])
+          p.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+          PY
+      - name: Guardar precios.json e historico.json
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
-          git add precios.json
+          git add precios.json historico.json
           git diff --cached --quiet || (git commit -m "Actualizar precios" && git pull --rebase origin main && git push origin HEAD:main)
