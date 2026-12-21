@@ -39,12 +39,10 @@ nav div{display:flex;max-width:480px;width:100%}nav button{flex:1;border:0;backg
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:16px;padding:7px 12px;font-size:14px}.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;width:100%}.btn.d{background:none;color:var(--r)}
 .bw{display:flex;gap:4px;align-items:center;margin:3px 0}.bw i{display:block;height:8px;border-radius:4px}
-.bw i.xt{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px)!important}
 .hpl{display:grid;flex:none;place-items:center;width:30px;height:30px;margin-left:8px;border-radius:50%;border:0;background:var(--ac-soft);color:var(--ac);font-size:22px;font-weight:600;line-height:1;padding:0;vertical-align:middle}
 .lgd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;line-height:1}
 .lgd>span{display:inline-flex;align-items:center;gap:6px}
 .lgd .rc.sm{vertical-align:0;flex:none}
-.lsw{display:inline-block;width:16px;height:8px;border-radius:4px;background:var(--mu);vertical-align:1px;margin-right:4px}
 .pxa{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-left:6px}
 .pxa.up{color:var(--g)}
 .pxa.dn{color:var(--r);transform:rotate(180deg)}
@@ -130,8 +128,8 @@ table.it{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;font
 .rc.sm{width:24px;height:20px;font-size:12px;border-radius:6px;vertical-align:-4px;box-shadow:none}.ms.rt{font-size:15px;color:var(--mu);background:none;padding:0}.it.rs td,.it.rs th{text-align:center}.it.rs td:first-child,.it.rs th:first-child{text-align:left}.it.rs td{padding:5px 4px;cursor:pointer}.it.rs th{white-space:nowrap}.tg.n{background:rgba(229,72,77,.18);color:var(--r)}nav button{font-size:9px;letter-spacing:-.2px;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.it.ab td,.it.ab th{padding-left:3px;padding-right:3px}
 .ftg{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:16px}
 .dr2{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center}.ck{display:flex;gap:10px;align-items:center;font-size:14px}.ck input{width:20px;height:20px;padding:0;flex:none}
-.hgb{flex:none;margin:0 auto 0 0;border:1px solid var(--glass-b);background:var(--ac-soft);color:var(--ac);border-radius:12px;padding:5px 9px;font:inherit;font-size:11px;line-height:1.15;font-weight:700;text-align:center}
-.crd-h{gap:8px}.crd-h h2{min-width:0}
+.hgb{flex:none;margin:0 auto 0 0;border:1px solid var(--glass-b);background:var(--ac-soft);color:var(--ac);border-radius:12px;padding:5px 6px;font:inherit;font-size:10px;letter-spacing:-.2px;white-space:nowrap;line-height:1.2;font-weight:700;text-align:center}
+.crd-h{gap:6px}.crd-h h2{min-width:0;font-size:15px}
 .hgs{display:block;width:100%;height:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline-offset:4px;border-radius:8px}.hgs text{font-size:11px;fill:var(--mu);font-variant-numeric:tabular-nums}.hgs text.v{fill:var(--tx);font-weight:700}
 .hgr>b{font-size:26px;letter-spacing:-.4px}
 .hgm{max-height:210px;overflow:auto;margin-top:6px}.hgm table.it{min-width:0}.hgm .it tbody tr{cursor:default}
@@ -151,7 +149,7 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:52,f:"21 dic 2026",c:["Inversi\u00f3n: nuevo bot\u00f3n \u00abVer gr\u00e1fica hist\u00f3rica\u00bb junto al nombre de cada activo. Abre una gr\u00e1fica con el precio en euros de los \u00faltimos 12 meses, con el m\u00e1ximo, el m\u00ednimo y la subida o bajada total.","Al deslizar el dedo por la gr\u00e1fica se ve el precio de cada d\u00eda y cu\u00e1nto hab\u00eda subido o bajado desde el inicio.","Debajo de la gr\u00e1fica, \u00abVer mes a mes\u00bb muestra cu\u00e1nto subi\u00f3 o baj\u00f3 cada mes."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:54,f:"21 dic 2026",c:["Inversi\u00f3n: el bot\u00f3n de la gr\u00e1fica se llama ahora \u00abVer gr\u00e1fica de \u00faltimos 12 meses\u00bb.","Inversi\u00f3n: las compras ya no se dividen en \u00abPeri\u00f3dica\u00bb y \u00abExtra\u00bb. El tipo desaparece del formulario y de la lista de operaciones.","Aportaciones del a\u00f1o: cada mes muestra una sola barra por activo, sin separar por tipo.","El CSV de inversiones se exporta sin la columna Tipo. Los archivos antiguos que la llevan se siguen pudiendo importar."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -319,7 +317,7 @@ function invW(){if(!S.inv||!Array.isArray(S.inv.a)||!Array.isArray(S.inv.o))S.in
 const invData=()=>JSON.parse(JSON.stringify({a:INVD().a,o:INVD().o}));
 function cleanInv(j){if(!j||typeof j!="object")return null;const sid=x=>String(x||"").replace(/[^\w-]/g,"")||rid();
 const a=(Array.isArray(j.a)?j.a:[]).map(x=>({id:sid(x.id),n:String(x.n||""),isin:String(x.isin||""),k:x.k=="c"?"c":"f",cg:String(x.cg||""),yt:String(x.yt||"").trim(),mp:Number(x.mp)||0,md:String(x.md||"")})).filter(x=>x.n),ids=new Set(a.map(x=>x.id));
-const o=(Array.isArray(j.o)?j.o:[]).map(x=>({id:sid(x.id),a:String(x.a||""),d:String(x.d||""),t:x.t=="r"?"r":"p",c:Number(x.c)||0,p:Number(x.p)||0,f:Number(x.f)||0,mv:String(x.mv||"")})).filter(x=>ids.has(x.a)&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&x.c>0&&x.p>0);
+const o=(Array.isArray(j.o)?j.o:[]).map(x=>({id:sid(x.id),a:String(x.a||""),d:String(x.d||""),...(x.t=="r"||x.t=="p"?{t:x.t}:{}),c:Number(x.c)||0,p:Number(x.p)||0,f:Number(x.f)||0,mv:String(x.mv||"")})).filter(x=>ids.has(x.a)&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&x.c>0&&x.p>0);
 return{a,o}}
 function invSave(){try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncInv()}
 function syncInv(){if(!fdb||!fuser)return;if(!dbc){const d=getDirty();if(d.indexOf("inversiones")<0){d.push("inversiones");setDirty(d)}return}
@@ -349,7 +347,7 @@ function aPx(a){if(a.cg){const P=pxGet()[a.cg];if(P)return{p:P.p,u:P.u,src:"auto
 function aSt(a){const os=INVD().o.filter(o=>o.a==a.id),I=os.reduce((t,o)=>t+o.c,0),F=os.reduce((t,o)=>t+(o.f||0),0),Q=os.reduce((t,o)=>t+oU(o),0),px=aPx(a),V=Q*px.p,G=V-I;return{os,I,F,Q,px,V,G,P:I>0?G/I:0,pm:Q>0?(I-F)/Q:0}}
 function opTable(a,s){const L=s.os.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),hf=a.k=="c"||s.F>0,pf=n=>(n*100).toLocaleString("de-DE",{maximumFractionDigits:2})+" %";
 if(!L.length)return`<div class="mu" style="padding-top:8px">Sin compras todav\u00eda. Usa el bot\u00f3n + para a\u00f1adir la primera.</div>`;
-return`<div class="tbw"><table class="it"${hf?"":` style="min-width:0"`}><thead><tr><th>Tipo</th><th>Fecha</th><th>Cantidad</th><th>Precio</th>${hf?"<th>Comisi\u00f3n</th><th>% Com.</th>":""}<th>${a.k=="c"?uLab(a)+" comprados":"Participaciones"}</th></tr></thead><tbody>${L.map(o=>`<tr onclick="openOp('${o.id}')"><td><span class="tg ${o.t}">${o.t=="r"?"Peri\u00f3dica":"Extra"}</span></td><td>${fd(o.d)}</td><td>${eur(o.c)}</td><td>${ep(o.p)}</td>${hf?`<td>${eur(o.f||0)}</td><td>${o.c?pf((o.f||0)/o.c):"\u2013"}</td>`:""}<td>${fq(oU(o),a)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">Total</td><td>${eur(s.I)}</td><td></td>${hf?`<td>${eur(s.F)}</td><td>${s.I?pf(s.F/s.I):""}</td>`:""}<td>${fq(s.Q,a)}</td></tr></tfoot></table></div>`}
+return`<div class="tbw"><table class="it"${hf?"":` style="min-width:0"`}><thead><tr><th>Fecha</th><th>Cantidad</th><th>Precio</th>${hf?"<th>Comisi\u00f3n</th><th>% Com.</th>":""}<th>${a.k=="c"?uLab(a)+" comprados":"Participaciones"}</th></tr></thead><tbody>${L.map(o=>`<tr onclick="openOp('${o.id}')"><td>${fd(o.d)}</td><td>${eur(o.c)}</td><td>${ep(o.p)}</td>${hf?`<td>${eur(o.f||0)}</td><td>${o.c?pf((o.f||0)/o.c):"\u2013"}</td>`:""}<td>${fq(oU(o),a)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td>${eur(s.I)}</td><td></td>${hf?`<td>${eur(s.F)}</td><td>${s.I?pf(s.F/s.I):""}</td>`:""}<td>${fq(s.Q,a)}</td></tr></tfoot></table></div>`}
 const ivck=()=>"gastos_invc_"+U;function ivcGet(){try{return JSON.parse(localStorage.getItem(ivck()))||{}}catch(e){return{}}}
 function ivcTog(id){const c=ivcGet();if(c[id])delete c[id];else c[id]=1;try{localStorage.setItem(ivck(),JSON.stringify(c))}catch(e){}render()}
 // Flecha junto al nombre: precio actual frente al del d\u00eda anterior
@@ -390,7 +388,7 @@ function hMeses(L){const m=[];L.forEach(x=>{const k=x[0].slice(0,7),z=m[m.length
 return`<table class="it"><thead><tr><th>Mes</th><th>Precio al cierre</th><th>Cambio</th></tr></thead><tbody>${m.reverse().map(z=>{const c=z.p/z.a-1;return`<tr><td>${lab(z.k)}</td><td>${ep(z.p)}</td><td><b class="${cls(c)}">${sp(c)}</b></td></tr>`}).join("")}</tbody></table>`}
 function aCard(a,s,i){const px=s.px,open=ivo[a.id]!==false,u=uLab(a),shut=!!ivcGet()[a.id];
 const note=px.y?"autom\u00e1tico \u00b7 cierre del "+fd(new Date(px.t).toISOString()):px.src=="auto"?"en vivo \u00b7 "+hace(px.t):px.src=="man"?"manual \u00b7 "+fd(px.t):px.src=="last"?"\u00faltimo de compra \u00b7 toca para cambiar":"toca para a\u00f1adirlo";
-const head=`<div class="sh crd-h" style="cursor:pointer" onclick="ivcTog('${a.id}')"><h2><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(a.n)}${pxArrow(a)} <span class="mu" style="font-size:13px">${shut?"\u25be":"\u25b4"}</span></h2>${hKey(a)?`<button class="hgb" onclick="event.stopPropagation();openHist('${a.id}')">Ver gr\u00e1fica<br>hist\u00f3rica</button>`:""}<button class="add" onclick="event.stopPropagation();openAsset('${a.id}')">Editar</button></div>`;
+const head=`<div class="sh crd-h" style="cursor:pointer" onclick="ivcTog('${a.id}')"><h2><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(a.n)}${pxArrow(a)} <span class="mu" style="font-size:13px">${shut?"\u25be":"\u25b4"}</span></h2>${hKey(a)?`<button class="hgb" onclick="event.stopPropagation();openHist('${a.id}')">Ver gr\u00e1fica de<br>\u00faltimos 12 meses</button>`:""}<button class="add" onclick="event.stopPropagation();openAsset('${a.id}')">Editar</button></div>`;
 if(shut)return`<div class="card">${head}<div class="isum" onclick="ivcTog('${a.id}')"><div><span>Valor actual</span><b>${eur(s.V)}</b></div><div><span>Porcentaje</span><b class="${cls(s.G)}">${sp(s.P)}</b></div><div><span>Precio actual</span><b>${px.p?ep(px.p):"\u2013"}</b>${px.u?`<b class="usd">${usd2(px.u)}</b>`:""}</div></div></div>`;
 return`<div class="card">${head}${a.isin?`<div class="mu">${esc(a.isin)}</div>`:""}
 <div class="ig"><div><span>Cantidad invertida</span><b>${eur(s.I)}</b></div><div><span>Valor actual</span><b>${eur(s.V)}</b></div>
@@ -400,15 +398,15 @@ return`<div class="card">${head}${a.isin?`<div class="mu">${esc(a.isin)}</div>`:
 <button class="dd" style="padding:12px 0 2px" onclick="ivo['${a.id}']=${open?"false":"true"};render()"><span class="mu" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Operaciones (${s.os.length})</span><span class="mu">${open?"\u25b4":"\u25be"}</span></button>${open?opTable(a,s):""}</div>`}
 function invView(){const D=INVD(),yr=cur.slice(0,4);fetchPx();
 
-if(!D.a.length)return`<div class="card hero"><div class="l">Tu cartera</div><div class="big" style="font-size:30px">Como en tu Excel</div><div class="mu">Apunta cada compra con su fecha, cantidad, precio y comisi\u00f3n, y Catalina calcular\u00e1 el valor actual, el precio medio y la ganancia real de cada activo.</div></div><div class="card" style="display:grid;gap:10px"><button class="btn" onclick="openOp()">A\u00f1adir primera compra</button><button class="btn" style="background:var(--glass-in);color:var(--tx);border:1px solid var(--glass-b)" onclick="dg('impc').click()">Importar compras desde CSV</button><div class="mu">El CSV lleva una fila por compra: Activo; Tipo; Fecha; Cantidad; Precio; Comisi\u00f3n; ISIN.</div></div>`
+if(!D.a.length)return`<div class="card hero"><div class="l">Tu cartera</div><div class="big" style="font-size:30px">Como en tu Excel</div><div class="mu">Apunta cada compra con su fecha, cantidad, precio y comisi\u00f3n, y Catalina calcular\u00e1 el valor actual, el precio medio y la ganancia real de cada activo.</div></div><div class="card" style="display:grid;gap:10px"><button class="btn" onclick="openOp()">A\u00f1adir primera compra</button><button class="btn" style="background:var(--glass-in);color:var(--tx);border:1px solid var(--glass-b)" onclick="dg('impc').click()">Importar compras desde CSV</button><div class="mu">El CSV lleva una fila por compra: Activo; Fecha; Cantidad; Precio; Comisi\u00f3n; ISIN.</div></div>`
 const st=D.a.map(a=>({a,s:aSt(a)})),TI=st.reduce((t,x)=>t+x.s.I,0),TV=st.reduce((t,x)=>t+x.s.V,0),TF=st.reduce((t,x)=>t+x.s.F,0),TG=TV-TI,TP=TI>0?TG/TI:0;
 let h=`<div class="card hero"><div class="l">Valor de la cartera</div><div class="big">${eur(TV)}</div><div class="mu">Invertido ${eur(TI)} \u00b7 <b class="${cls(TG)}">${se(TG)} (${sp(TP)})</b></div>${TV>0?`<div class="sbar">${st.map((x,i)=>x.s.V>0?`<i style="flex:${x.s.V} 1 0;background:var(${ACOL[i%ACOL.length]})"></i>`:"").join("")}</div><div class="mu" style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center">${st.map((x,i)=>`<span><span style="color:var(${ACOL[i%ACOL.length]})">\u25cf</span> ${esc(x.a.n)} ${pc(x.s.V,TV)}</span>`).join("")}</div>`:""}</div>`;
 
 h+=st.map((x,i)=>aCard(x.a,x.s,i)).join("");
-const yo=D.o.filter(o=>o.d.slice(0,4)==yr),bm={},ta={};yo.forEach(o=>{const k=o.d.slice(0,7),b=bm[k]||(bm[k]={});const x=b[o.a]||(b[o.a]={r:0,p:0});x[o.t]+=o.c;ta[o.a]=(ta[o.a]||0)+o.c});
-const mT=k=>Object.values(bm[k]).reduce((t,x)=>t+x.r+x.p,0),mks=Object.keys(bm).sort(),mmx=Math.max(1,...mks.map(mT)),Tr=yo.filter(o=>o.t=="r").reduce((t,o)=>t+o.c,0),Tp=yo.filter(o=>o.t=="p").reduce((t,o)=>t+o.c,0);
+const yo=D.o.filter(o=>o.d.slice(0,4)==yr),bm={},ta={};yo.forEach(o=>{const k=o.d.slice(0,7),b=bm[k]||(bm[k]={});b[o.a]=(b[o.a]||0)+o.c;ta[o.a]=(ta[o.a]||0)+o.c});
+const mT=k=>Object.values(bm[k]).reduce((t,x)=>t+x,0),mks=Object.keys(bm).sort(),mmx=Math.max(1,...mks.map(mT)),Ty=yo.reduce((t,o)=>t+o.c,0);
 const aC=id=>{const i=D.a.findIndex(x=>x.id==id);return"var("+ACOL[(i<0?0:i)%ACOL.length]+")"},aN=id=>{const x=D.a.find(y=>y.id==id);return x?x.n:""},ao=D.a.map(x=>x.id).filter(id=>ta[id]);
-h+=`<div class="card"><div class="sh"><h2>Aportaciones ${yr}</h2><b>${eur(Tr+Tp)}</b></div>${mks.length?`<div class="mu" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:4px">${ao.map(id=>`<span><span style="color:${aC(id)}">\u25cf</span> ${esc(aN(id))} ${eur(ta[id])}</span>`).join("")}</div><div class="mu" style="margin-bottom:8px"><span class="lsw"></span>Peri\u00f3dicas ${eur(Tr)} \u00b7 <span class="lsw" style="background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px)"></span>Extra ${eur(Tp)}${TF?" \u00b7 Comisiones totales "+eur(TF):""}</div>${mks.map(k=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span>${ao.filter(id=>bm[k][id]).map(id=>{const x=bm[k][id];return(x.r?`<i title="${esc(aN(id))} \u00b7 Peri\u00f3dica \u00b7 ${eur(x.r)}" style="width:${x.r/mmx*58}%;background-color:${aC(id)}"></i>`:"")+(x.p?`<i class="xt" title="${esc(aN(id))} \u00b7 Extra \u00b7 ${eur(x.p)}" style="width:${x.p/mmx*58}%;background-color:${aC(id)}"></i>`:"")}).join("")}<span class="mu">${eur(mT(k))}</span></div>`).join("")}`:`<div class="mu">Sin aportaciones en ${yr}</div>`}</div>`;
+h+=`<div class="card"><div class="sh"><h2>Aportaciones ${yr}</h2><b>${eur(Ty)}</b></div>${mks.length?`<div class="mu" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:4px">${ao.map(id=>`<span><span style="color:${aC(id)}">\u25cf</span> ${esc(aN(id))} ${eur(ta[id])}</span>`).join("")}</div>${TF?`<div class="mu" style="margin-bottom:8px">Comisiones totales ${eur(TF)}</div>`:""}${mks.map(k=>`<div class="bw"><span class="mu" style="width:34px">${MN[+k.slice(5)-1].slice(0,3)}</span>${ao.filter(id=>bm[k][id]).map(id=>`<i title="${esc(aN(id))} \u00b7 ${eur(bm[k][id])}" style="width:${bm[k][id]/mmx*58}%;background-color:${aC(id)}"></i>`).join("")}<span class="mu">${eur(mT(k))}</span></div>`).join("")}`:`<div class="mu">Sin aportaciones en ${yr}</div>`}</div>`;
 h+=`<div class="sec">Ganancia real = valor actual menos cantidad invertida (comisiones incluidas). Precio medio = (invertido \u2212 comisiones) \u00f7 unidades.</div>`;
 return h}
 function mvFind(id){if(!id)return null;for(const k of Object.keys(S.m)){const x=(S.m[k].v||[]).find(y=>y.id==id);if(x)return{k,x}}return null}
@@ -420,13 +418,12 @@ if(!S.m[k])S.m[k]=blank();S.m[k].v=S.m[k].v||[];const id=rid(),ni={id,n:a.n,a:o.
 function openOp(id,keep,fm){const D=INVD(),g=dg,o=id?D.o.find(x=>x.id==id):null;
 if(!keep)OM=!!fm;if(!D.a.length)return openAsset(null,1);
 const pv=keep&&g("oc")?{d:g("od").value,c:g("oc").value,p:g("op").value,f:g("of").value,m:g("omv")?g("omv").checked:null}:null;
-if(!keep)OE={id:o?o.id:null,a:o?o.a:(OE&&D.a.some(a=>a.id==OE.a)?OE.a:D.a[0].id),t:o?o.t:(OE&&OE.t)||"r"};
+if(!keep)OE={id:o?o.id:null,a:o?o.a:(OE&&D.a.some(a=>a.id==OE.a)?OE.a:D.a[0].id)};
 const a=D.a.find(x=>x.id==OE.a)||D.a[0];OE.a=a.id;
 const vd=pv&&pv.d?pv.d:o?o.d:(OM&&cur!=nowKey?cur+"-01":todayS()),vc=pv?pv.c:o?String(o.c):"",vp=pv?pv.p:o?String(o.p):"",vf=pv?pv.f:o?String(o.f||""):"",cp=aPx(a);
 const mvOn=pv&&pv.m!==null?pv.m:o?!!mvFind(o.mv):OM||!hidK(vd.slice(0,7));
 g("sheet").innerHTML=`${OM?`<div class="chips tch t6">${SECK("v").map((t,ti,ta)=>`<button style="grid-column:span ${tsp(ti,ta.length)}" class="${t=="v"?"on":""}${t=="i"?" gi":""}" onclick="${t=="v"?"":`openSheet('${t}')`}"><i style="background:var(${SEC[t][1]})"></i>${TSH[t]}</button>`).join("")}</div>`:""}<h2 style="margin:0">${o?"Editar compra":"Nueva compra"}</h2>
 <div class="chips">${D.a.map(x=>`<button class="${x.id==a.id?"on":""}" onclick="OE.a='${x.id}';openOp(OE.id,1)">${esc(x.n)}</button>`).join("")}<button onclick="openAsset(null,1)">+ Activo</button></div>
-<div class="chips"><button class="${OE.t=="r"?"on":""}" onclick="OE.t='r';openOp(OE.id,1)">Peri\u00f3dica</button><button class="${OE.t=="p"?"on":""}" onclick="OE.t='p';openOp(OE.id,1)">Extra</button></div>
 <div class="dr2"><span class="mu">Fecha</span><input id="od" type="date" value="${esc(vd)}" onchange="updOp()"></div>
 <div class="dr2"><span class="mu">Cantidad</span><input id="oc" inputmode="decimal" placeholder="Cantidad invertida (\u20ac)" value="${esc(vc)}" oninput="updOp()"></div>
 <div class="dr2"><span class="mu">Precio</span><input id="op" inputmode="decimal" placeholder="Precio ${a.k=="c"?"de 1 "+uLab(a):"de la participaci\u00f3n"} (\u20ac)${cp.src=="auto"?" \u00b7 ahora "+ep(cp.p):""}" value="${esc(vp)}" oninput="updOp()"></div>
@@ -441,7 +438,7 @@ if(c>0)r.push("Comisi\u00f3n "+(f/c*100).toLocaleString("de-DE",{maximumFraction
 const d=g("od").value,l=g("omvl");if(l&&/^\d{4}-\d{2}/.test(d))l.textContent="Apuntar tambi\u00e9n en Movimientos de "+lab(d.slice(0,7))}
 function commitOp(){const g=dg,e=g("oerr"),c=Math.round(pn(g("oc").value)*100)/100,p=pn(g("op").value),f=Math.round(pn(g("of").value)*100)/100,d=g("od").value;
 if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){e.textContent="Pon la fecha de la compra.";return}if(!(c>0)){e.textContent="Pon la cantidad invertida.";return}if(!(p>0)){e.textContent="Pon el precio de compra.";return}if(f<0||f>=c){e.textContent="La comisi\u00f3n tiene que ser menor que la cantidad.";return}
-const D=invW(),old=OE.id?D.o.find(x=>x.id==OE.id):null,o={id:old?old.id:rid(),a:OE.a,d,t:OE.t,c,p,f,mv:old?old.mv||"":""};
+const D=invW(),old=OE.id?D.o.find(x=>x.id==OE.id):null,o={id:old?old.id:rid(),a:OE.a,d,...(old&&old.t?{t:old.t}:{}),c,p,f,mv:old?old.mv||"":""};
 mvLink(old,o,g("omv").checked);if(old)D.o[D.o.indexOf(old)]=o;else D.o.push(o);invSave();closeSheet();render()}
 function delOp(){const D=invW(),o=D.o.find(x=>x.id==OE.id);if(!o)return closeSheet();const f=mvFind(o.mv);
 if(!confirm("Se eliminar\u00e1 esta compra"+(f?" y su apunte en Movimientos de "+lab(f.k):"")+". \u00bfContinuar?"))return;
@@ -463,7 +460,7 @@ function saveAsset(){const g=dg,n=g("an").value.trim();if(!n){g("aerr").textCont
 const D=invW(),old=AE.id?D.a.find(x=>x.id==AE.id):null,mp=g("am")?pn(g("am").value):old?old.mp:0;
 const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",yt:AE.k=="f"&&g("ay")?g("ay").value.trim().toUpperCase():"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
 if(old)D.a[D.a.indexOf(old)]=a;else D.a.push(a);invSave();
-if(AE.back){OE=OE||{id:null,t:"r"};OE.a=a.id;render();openOp(OE.id,0,OM)}else{closeSheet();render()}}
+if(AE.back){OE=OE||{id:null};OE.a=a.id;render();openOp(OE.id,0,OM)}else{closeSheet();render()}}
 function delAsset(){const D=invW(),n=D.o.filter(o=>o.a==AE.id).length;if(!confirm("Se eliminar\u00e1 este activo"+(n?" y sus "+n+" compras":"")+". Los apuntes que haya en Movimientos se mantienen. \u00bfContinuar?"))return;
 D.a=D.a.filter(x=>x.id!=AE.id);D.o=D.o.filter(o=>o.a!=AE.id);invSave();closeSheet();render()}
 function openPx(id){const a=INVD().a.find(x=>x.id==id);if(!a)return;const P=a.cg?pxGet()[a.cg]:null;
@@ -479,15 +476,15 @@ const L=String(r.result).replace(/^\ufeff/,"").split(/\r?\n/).filter(x=>x.trim()
 const sep=(L[0].match(/;/g)||[]).length>=(L[0].match(/,/g)||[]).length?";":L[0].indexOf("\t")>=0?"\t":",";
 const rows=L.map(l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,"").trim()));if(/activo/i.test(rows[0][0]))rows.shift();
 const D=JSON.parse(JSON.stringify(INVD())),key=o=>o.a+"|"+o.d+"|"+o.c.toFixed(2)+"|"+o.p.toFixed(4),seen=new Set(D.o.map(key));let add=0,dup=0,bad=0;
-rows.forEach(c=>{const n=c[0]||"",d=pDate(c[2]||""),q=Math.round(pn(c[3])*100)/100,p=pn(c[4]),fe=Math.round(pn(c[5])*100)/100,isin=(c[6]||"").toUpperCase();
+rows.forEach(c=>{if(!pDate(c[1]||""))c.splice(1,1);const n=c[0]||"",d=pDate(c[1]||""),q=Math.round(pn(c[2])*100)/100,p=pn(c[3]),fe=Math.round(pn(c[4])*100)/100,isin=(c[5]||"").toUpperCase();
 if(!n||!d||!(q>0)||!(p>0)||fe<0||fe>=q){bad++;return}
 let a=D.a.find(x=>nk(x.n)==nk(n));if(!a){const cr=/btc|bitcoin|eth|ether|cripto/.test(nk(n))&&!isin;a={id:rid(),n,isin,k:cr?"c":"f",cg:cr?(/eth/.test(nk(n))?"ethereum":"bitcoin"):"",yt:cr?"":YMAP[isin]||"",mp:0,md:""};D.a.push(a)}else if(isin&&!a.isin)a.isin=isin;
-const o={id:rid(),a:a.id,d,t:/peri/i.test(nk(c[1]||""))?"r":"p",c:q,p,f:fe,mv:""};if(seen.has(key(o))){dup++;return}seen.add(key(o));D.o.push(o);add++});
+const o={id:rid(),a:a.id,d,c:q,p,f:fe,mv:""};if(seen.has(key(o))){dup++;return}seen.add(key(o));D.o.push(o);add++});
 if(!add){alert("No hay compras nuevas que importar"+(dup?" ("+dup+" ya estaban)":"")+(bad?". "+bad+" filas no se pudieron leer.":"."));return}
 if(!confirm("Se a\u00f1adir\u00e1n "+add+" compras a tus inversiones"+(dup?" ("+dup+" repetidas se omiten)":"")+(bad?". "+bad+" filas no se pudieron leer":"")+". No se apuntan en Movimientos. \u00bfContinuar?"))return;
 S.inv=cleanInv(D);invSave();tab=4;render()};r.readAsText(f)}
 function expCsv(){const D=INVD(),nf=(v,d)=>v.toLocaleString("de-DE",{useGrouping:false,maximumFractionDigits:d});
-const t="Activo;Tipo;Fecha;Cantidad;Precio;Comisi\u00f3n;ISIN\n"+D.o.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).map(o=>{const a=D.a.find(x=>x.id==o.a)||{n:"",isin:""};return[a.n,o.t=="r"?"Peri\u00f3dica":"Extra",fd(o.d),nf(o.c,2),nf(o.p,6),nf(o.f||0,2),a.isin].map(x=>String(x).replace(/;/g,",")).join(";")}).join("\n");
+const t="Activo;Fecha;Cantidad;Precio;Comisi\u00f3n;ISIN\n"+D.o.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).map(o=>{const a=D.a.find(x=>x.id==o.a)||{n:"",isin:""};return[a.n,fd(o.d),nf(o.c,2),nf(o.p,6),nf(o.f||0,2),a.isin].map(x=>String(x).replace(/;/g,",")).join(";")}).join("\n");
 const u=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="inversiones-"+todayS()+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 // ===== Cuentas y patrimonio =====
 const CT=()=>Array.isArray(S.ct)?S.ct:[];
