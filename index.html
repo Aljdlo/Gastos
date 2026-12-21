@@ -152,7 +152,7 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:58,f:"21 dic 2026",c:["Inversi\u00f3n: las operaciones de cada activo salen ordenadas por fecha, con la compra m\u00e1s reciente primero."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:59,f:"21 dic 2026",c:["Personalizar pesta\u00f1as: se quita el bot\u00f3n Restablecer y queda solo Listo."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -177,9 +177,8 @@ function openTabs(){const t=normTP(TP),hv=hasInv();TW={o:t.o.filter(id=>(id!=4||
 function drawTabs(drag){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">Personalizar pestañas</h2><div class="mu">Arrastra ≡ para cambiar el orden y usa el interruptor para mostrar u ocultar cada pestaña.</div>
 <div class="tw" id="tw">${TW.o.map((id,i)=>`<div class="tr${drag===i?" drag":""}"><span class="th" onpointerdown="twDrag(event,${i})">≡</span><span class="ti">${TABS[id][0]}</span><span class="tn">${TABS[id][1]}</span><label class="sw"><input type="checkbox" ${TW.h.indexOf(id)<0?"checked":""} onchange="twToggle(${id},this)"><i></i></label></div>`).join("")}</div>
 <div class="mu">Las pestañas Inversión y Apuestas aparecen cuando las activas en el menú de la C y añades tu primer movimiento de ese tipo.</div>
-<button class="btn" onclick="closeSheet()">Listo</button><button class="btn d" style="color:var(--mu)" onclick="twReset()">Restablecer</button>`}
+<button class="btn" onclick="closeSheet()">Listo</button>`}
 function twToggle(id,el){const i=TW.h.indexOf(id);if(i>=0)TW.h.splice(i,1);else{if(TW.o.filter(x=>TW.h.indexOf(x)<0).length<=1){el.checked=true;return}TW.h.push(id)}twSave()}
-function twReset(){TW={o:[0,4,1,2,3,5].filter(id=>(id!=4||hasInv()&&FT().v)&&(id!=5||hasAp()&&FT().a)),h:[]};drawTabs();twSave()}
 function twDrag(e,i0){e.preventDefault();const r=document.querySelector("#tw .tr");if(!r)return;const rh=r.getBoundingClientRect().height+8,y0=e.clientY;let cur=i0;drawTabs(cur);
 const mv=ev=>{let t=Math.max(0,Math.min(TW.o.length-1,Math.round(i0+(ev.clientY-y0)/rh)));if(t!==cur){const x=TW.o.splice(cur,1)[0];TW.o.splice(t,0,x);cur=t;drawTabs(cur);twSave()}};
 const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);drawTabs()};
