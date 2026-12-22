@@ -14,11 +14,11 @@ jobs:
   precios:
     runs-on: ubuntu-latest
     env:
-      TICKERS: "0P0001CLDM.F"   # separa varios con espacios
-      HISTORICO: "BTC-EUR ETH-EUR 0P0001CLDM.F"   # gráficas de 12 meses
+      TICKERS: "0P0001CLDM.F 0P0001CJGN.F"   # separa varios con espacios
+      HISTORICO: "BTC-EUR ETH-EUR 0P0001CLDM.F 0P0001CJGN.F"   # gráficas de 12 meses
       # Otras fuentes: ticker=dirección de la ficha del fondo (finect.com/fondos-inversion/... y finanzen.net/fonds/...)
-      FINECT: "0P0001CLDM.F=IE00BYX5MX67-Fidelity_sp_500_index_eur_p_acc"
-      FINANZEN: "0P0001CLDM.F=fidelity-sp-500-index-fund-p-ie00byx5mx67"
+      FINECT: "0P0001CLDM.F=IE00BYX5MX67-Fidelity_sp_500_index_eur_p_acc 0P0001CJGN.F=IE00BYX5MD61-Fidelity_msci_europe_indx_eur_p_acc"
+      FINANZEN: "0P0001CLDM.F=fidelity-sp-500-index-fund-p-ie00byx5mx67 0P0001CJGN.F=fidelity-msci-europe-index-fund-p-ie00byx5md61"
     steps:
       - uses: actions/checkout@v5
       - name: Descargar precios
