@@ -156,7 +156,7 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:60,f:"21 dic 2026",c:["Casillas de selecci\u00f3n redise\u00f1adas: categor\u00edas de Estad\u00edsticas, cuenta principal y \u00abApuntar tambi\u00e9n en Movimientos\u00bb.","Men\u00fa de la C: Inversi\u00f3n y Apuestas se activan con interruptores, como en Personalizar pesta\u00f1as."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:61,f:"22 dic 2026",c:["Inversi\u00f3n: Catalina ya conoce el fondo Fidelity MSCI Europe (IE00BYX5MD61), con precio autom\u00e1tico y gr\u00e1fica de 12 meses.","Nuevo activo: al escribir el ISIN de un fondo conocido se rellenan solos el nombre y el ticker."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -342,7 +342,10 @@ const ACOL=["--o","--fx","--cr","--p","--g"];
 let OM=false,PX={},PXU=null,pxBusy=0,pxT=0,ivo={},OE=null,AE=null;
 const pxk=()=>"gastos_px_"+U;
 function pxGet(){if(PXU!==U){PXU=U;try{PX=JSON.parse(localStorage.getItem(pxk()))||{}}catch(e){PX={}}}return PX}
-const YMAP={IE00BYX5MX67:"0P0001CLDM.F"};let pjT=0;
+const YMAP={IE00BYX5MX67:"0P0001CLDM.F",IE00BYX5MD61:"0P0001CJGN.F"},YNOM={IE00BYX5MX67:"Fidelity S&P 500",IE00BYX5MD61:"Fidelity MSCI Europe"};
+// Al escribir un ISIN conocido se completan el nombre y el ticker que est\u00e9n vac\u00edos
+function isinFill(v){const k=v.trim().toUpperCase(),n=dg("an"),y=dg("ay");if(!YMAP[k])return;if(n&&!n.value.trim())n.value=YNOM[k]||"";if(y&&!y.value.trim())y.value=YMAP[k]}
+let pjT=0;
 function fetchPJ(force){if(!INVD().a.some(a=>a.yt))return;const now=Date.now();if(!force&&now-pjT<10*60e3)return;pjT=now;fetch("precios.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!="object")return;const P=pxGet();let ch=0;Object.keys(j).forEach(k=>{const v=j[k];if(v&&+v.p>0){const o={p:+v.p,t:Date.parse(v.t)||now,pc:+v.pc>0?+v.pc:0};const q=P["y:"+k];if(!q||q.p!=o.p||q.t!=o.t||q.pc!=o.pc){P["y:"+k]=o;ch=1}}});if(ch){try{localStorage.setItem(pxk(),JSON.stringify(P))}catch(e){}if((tab==4||tab==3)&&!dg("ov").classList.contains("on"))render()}}).catch(()=>{})}
 function fetchPx(force){fetchPJ(force);const ids=[...new Set(INVD().a.map(a=>a.cg).filter(Boolean))],P=pxGet(),now=Date.now();if(!ids.length||pxBusy)return;
 if(!force&&(now-pxT<60e3||ids.every(i=>P[i]&&now-P[i].t<5*60e3)))return;pxBusy=1;pxT=now;
@@ -474,7 +477,7 @@ const vm=pv&&pv.m?pv.m:a&&a.mp?String(a.mp):"";
 g("sheet").innerHTML=`<h2 style="margin:0">${a?"Editar activo":"Nuevo activo"}</h2>
 <div class="chips"><button class="${AE.k=="c"?"on":""}" onclick="AE.k='c';if(!AE.cg)AE.cg='bitcoin';openAsset(AE.id,AE.back,1)">Criptomoneda</button><button class="${AE.k=="f"?"on":""}" onclick="AE.k='f';AE.cg='';openAsset(AE.id,AE.back,1)">Fondo, ETF o acci\u00f3n</button></div>
 <div class="dr2"><span class="mu">Nombre</span><input id="an" placeholder="${AE.k=="c"?"Nombre (p. ej. BTC)":"Nombre (p. ej. Fidelity S&amp;P 500)"}" value="${esc(pv?pv.n:a?a.n:"")}" autocomplete="off"></div>
-${AE.k=="f"?`<div class="dr2"><span class="mu">ISIN</span><input id="ai" placeholder="ISIN o ticker (opcional)" value="${esc(pv?pv.i:a?a.isin:"")}" autocomplete="off" autocapitalize="characters"></div><div class="dr2"><span class="mu">Ticker</span><input id="ay" placeholder="Ticker de Yahoo para precio autom\u00e1tico" value="${esc(pv?pv.y:a?(a.yt||YMAP[a.isin]||""):"")}" autocomplete="off" autocapitalize="characters"></div>`:""}
+${AE.k=="f"?`<div class="dr2"><span class="mu">ISIN</span><input id="ai" oninput="isinFill(this.value)" placeholder="ISIN o ticker (opcional)" value="${esc(pv?pv.i:a?a.isin:"")}" autocomplete="off" autocapitalize="characters"></div><div class="dr2"><span class="mu">Ticker</span><input id="ay" placeholder="Ticker de Yahoo para precio autom\u00e1tico" value="${esc(pv?pv.y:a?(a.yt||YMAP[a.isin]||""):"")}" autocomplete="off" autocapitalize="characters"></div>`:""}
 ${AE.k=="c"?`<div class="dr2"><span class="mu">Precio</span><select id="acg" onchange="AE.cg=this.value;openAsset(AE.id,AE.back,1)">${[["bitcoin","Bitcoin, en vivo"],["ethereum","Ethereum, en vivo"],["","Lo escribo yo"]].map(([v,t])=>`<option value="${v}"${v==AE.cg?" selected":""}>${t}</option>`).join("")}</select></div>`:""}
 ${AE.cg?"":`<div class="dr2"><span class="mu">Precio actual</span><input id="am" inputmode="decimal" placeholder="Por ${AE.k=="c"?"unidad":"participaci\u00f3n"} (\u20ac)" value="${esc(vm)}"></div>`}
 <div id="aerr" class="mu" style="color:var(--r)"></div>
@@ -482,7 +485,7 @@ ${AE.cg?"":`<div class="dr2"><span class="mu">Precio actual</span><input id="am"
 g("ov").classList.add("on");if(!keep)setTimeout(()=>{const e=g("an");if(e&&!a)e.focus()},50)}
 function saveAsset(){const g=dg,n=g("an").value.trim();if(!n){g("aerr").textContent="Ponle un nombre al activo.";return}
 const D=invW(),old=AE.id?D.a.find(x=>x.id==AE.id):null,mp=g("am")?pn(g("am").value):old?old.mp:0;
-const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",yt:AE.k=="f"&&g("ay")?g("ay").value.trim().toUpperCase():"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
+const a={id:old?old.id:rid(),n,isin:g("ai")?g("ai").value.trim().toUpperCase():"",k:AE.k,cg:AE.k=="c"?AE.cg:"",yt:AE.k=="f"&&g("ay")?g("ay").value.trim().toUpperCase():"",mp:mp>0?mp:0,md:mp>0?(old&&old.mp==mp&&old.md?old.md:todayS()):""};
 if(old)D.a[D.a.indexOf(old)]=a;else D.a.push(a);invSave();
 if(AE.back){OE=OE||{id:null};OE.a=a.id;render();openOp(OE.id,0,OM)}else{closeSheet();render()}}
 function delAsset(){const D=invW(),n=D.o.filter(o=>o.a==AE.id).length;if(!confirm("Se eliminar\u00e1 este activo"+(n?" y sus "+n+" compras":"")+". Los apuntes que haya en Movimientos se mantienen. \u00bfContinuar?"))return;
