@@ -157,7 +157,7 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const HOME='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 1.8 11.6H4.8V21H10.2V15H13.8V21H19.2V11.6H22.2Z"/></svg>';
-const VER={a:"26",m:"12",n:65,f:"23 dic 2026",c:["Inversi\u00f3n: el Fidelity MSCI Europe pasa de morado a amarillo en la cartera, su ficha, la gr\u00e1fica y las aportaciones."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:66,f:"24 dic 2026",c:["Patrimonio: las compras de los fondos Fidelity se restan de MyInvestor y no de la cuenta principal. BTC sigue rest\u00e1ndose de la principal.","Las compras de estos fondos que ya se hab\u00edan restado de la cuenta principal se corrigen solas; lo ver\u00e1s en el historial de cada cuenta."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>',INV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -238,8 +238,8 @@ dg("sheet").innerHTML=`<h2 style="margin:0">Conceptos repetidos</h2><div class="
 <button class="btn" onclick="applyDef()">Aplicar</button><button class="btn d" style="color:var(--mu)" onclick="closeSheet()">Cancelar</button>`}
 function cfPick(j,p){const e=dg("cfl"),st=e?e.scrollTop:0;CF[j].pick=p;drawCF();const n=dg("cfl");if(n)n.scrollTop=st}
 function applyDef(){if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur],id=()=>Math.random().toString(36).slice(2,9);
-let dv=0;CA.forEach(({s:t,x})=>{const ni={id:id(),n:x.n,a:x.a,k:x.k||""};dv+=ctIn(ni,t,cur);m[t].push(ni)});
-CF.forEach(c=>{if(c.pick=="d"){const k=c.x.k||(c.ex[0]&&c.ex[0].k)||"";m[c.s].filter(y=>nk(String(y.n))==nk(String(c.x.n))).forEach(y=>{dv+=ctOut(y,c.s)});m[c.s]=m[c.s].filter(y=>nk(String(y.n))!=nk(String(c.x.n)));const ni={id:id(),n:c.x.n,a:c.x.a,k};dv+=ctIn(ni,c.s,cur);m[c.s].push(ni)}});
+const dv={};CA.forEach(({s:t,x})=>{const ni={id:id(),n:x.n,a:x.a,k:x.k||""};ctIn(dv,ni,t,cur);m[t].push(ni)});
+CF.forEach(c=>{if(c.pick=="d"){const k=c.x.k||(c.ex[0]&&c.ex[0].k)||"";m[c.s].filter(y=>nk(String(y.n))==nk(String(c.x.n))).forEach(y=>ctOut(dv,y,c.s));m[c.s]=m[c.s].filter(y=>nk(String(y.n))!=nk(String(c.x.n)));const ni={id:id(),n:c.x.n,a:c.x.a,k};ctIn(dv,ni,c.s,cur);m[c.s].push(ni)}});
 CA=[];CF=[];save();ctAdj(dv,"Ingresos y gastos fijos por defecto");closeSheet();render()}
 function syncDef(){if(!fdb||!fuser||!S.def)return;if(!dbc){const d=getDirty();if(d.indexOf("defecto")<0){d.push("defecto");setDirty(d)}return}
 const col=dbc,data=JSON.parse(JSON.stringify(S.def));clearTimeout(TM.def);TM.def=setTimeout(()=>col.doc("defecto").set(data).then(()=>{cloud="Guardado en la nube";paint()}).catch(()=>{cloud="Error al sincronizar";paint()}),500)}
@@ -280,7 +280,7 @@ function calc(k){const m=M(k),I=sum(m.i),F=sum(m.f),C=sum(m.c),V=sum(m.v),A=sum(
 function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Math.floor(m/12);m=(m%12+12)%12;cur=y+"-"+String(m+1).padStart(2,"0");render()}
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
-function render(){cur=fixK(cur);if(!fdb||dbc)crCharge();const hv=hasInv(),hc=CR().length>0;{const vt=visTabs();if(vt.indexOf(tab)<0)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="a"&&!hasAp())sf="all";if(sf=="t"&&!hc)sf="all";
+function render(){cur=fixK(cur);if(!fdb||dbc){crCharge();fidFix()}const hv=hasInv(),hc=CR().length>0;{const vt=visTabs();if(vt.indexOf(tab)<0)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="a"&&!hasAp())sf="all";if(sf=="t"&&!hc)sf="all";
 const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb" onclick="mo=!mo;mu=false;render()" aria-label="Men\u00fa">${LOGO}</button><div class="hd"><small>${tab==5?"Apuestas":tab==4?"":tab==3?"Patrimonio":tab==2?"Estad\u00edsticas":""}</small>${tab<2?`<select class="ms ys" onchange="cur=this.value+cur.slice(4);render()">${yopts()}</select><select class="ms" onchange="cur=this.value;render()">${mopts()}</select>`:tab==4?`<span class="ms" style="background:none;padding:0">Inversi\u00f3n</span>`:tab==3?`<span class="ms rt">En tiempo real</span>`:tab==5?(AP().length?`<span style="display:flex;align-items:center"><select class="ms" onchange="apPick(this.value)">${apSel()}</select><button class="hpl" onclick="openSeason()" aria-label="Nueva temporada">+</button></span>`:`<span class="ms" style="background:none;padding:0">Temporadas</span>`):`<select class="ms" onchange="cur=this.value+cur.slice(4);sel=null;render()">${yopts()}</select>`}</div><button class="who0" onclick="mu=!mu;mo=false;render()">${S.foto?`<img class="av" src="${S.foto}" alt="">`:"👤"}<span>${nm()}</span></button>${mu?`<div class="bk" onclick="mu=false;render()"></div><div class="pop pr"><div class="pl">FOTO DE PERFIL</div><button onclick="mu=false;render();document.getElementById('fto').click()">${S.foto?"Cambiar foto":"Añadir foto"}</button>${S.foto?`<button class="rd" onclick="quitarFoto()">Quitar foto</button>`:""}</div>`:""}${mo?`<div class="bk" onclick="mo=false;render()"></div><div class="pop"><div class="pl">POR DEFECTO</div><button onclick="mo=false;render();openDef()">Ingresos y gastos fijos por defecto</button><div class="pl">GESTI\u00d3N DE DATOS</div><button onclick="mo=false;render();expo()">Exportar copia</button><button onclick="mo=false;render();document.getElementById('imp').click()">Importar copia</button><div class="pl">FUNCIONES</div><label class="ftg"><span>Inversi\u00f3n</span><span class="sw"><input type="checkbox" ${FT().v?"checked":""} onchange="setFT('v',this)"><i></i></span></label><label class="ftg"><span>Apuestas</span><span class="sw"><input type="checkbox" ${FT().a?"checked":""} onchange="setFT('a',this)"><i></i></span></label><div class="pl">APUESTAS</div><button onclick="mo=false;render();document.getElementById('impa').click()">Importar apuestas</button><div class="pl">INVERSIONES</div><button onclick="mo=false;render();openOp()">Nueva compra de inversi\u00f3n</button><button onclick="mo=false;render();document.getElementById('impc').click()">Importar compras (CSV)</button>${INVD().o.length?`<button onclick="mo=false;render();expCsv()">Exportar compras (CSV)</button>`:""}${fuser?`<button class="rd" onclick="mo=false;logout()">Cerrar sesi\u00f3n</button>`:fdb?`<button onclick="mo=false;showLogin()">Iniciar sesi\u00f3n</button>`:""}</div>`:""}</div>${tab==2?`<div class="seg"><button class="${st2=="g"?"on":""}" onclick="st2='g';saveView();render()">Gastos</button><button class="${st2=="a"?"on":""}" onclick="st2='a';saveView();render()">Ahorro real</button></div>`:""}</header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
@@ -439,11 +439,11 @@ h+=apoCard();
 h+=`<div class="sec">Ganancia real = valor actual menos cantidad invertida (comisiones incluidas). Precio medio = (invertido \u2212 comisiones) \u00f7 unidades.</div>`;
 return h}
 function mvFind(id){if(!id)return null;for(const k of Object.keys(S.m)){const x=(S.m[k].v||[]).find(y=>y.id==id);if(x)return{k,x}}return null}
-function mvLink(old,o,want){const a=INVD().a.find(x=>x.id==o.a),f=mvFind(old&&old.mv),k=o.d.slice(0,7);let dv=0;
-if(f&&(!want||f.k!=k)){dv+=ctOut(f.x,"v");S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}
+function mvLink(old,o,want){const a=INVD().a.find(x=>x.id==o.a),f=mvFind(old&&old.mv),k=o.d.slice(0,7),dv={};
+if(f&&(!want||f.k!=k)){ctOut(dv,f.x,"v");S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}
 if(!want){o.mv="";ctAdj(dv,"Inversi\u00f3n: "+a.n);return}
-if(f&&f.k==k){dv+=ctOut(f.x,"v");f.x.a=o.c;f.x.n=a.n;dv+=ctIn(f.x,"v",k,f.x.cb);o.mv=f.x.id;sync(k);ctAdj(dv,"Cambio en inversi\u00f3n: "+a.n);return}
-if(!S.m[k])S.m[k]=blank();S.m[k].v=S.m[k].v||[];const id=rid(),ni={id,n:a.n,a:o.c,k:"Inversiones"};dv+=ctIn(ni,"v",k);S.m[k].v.push(ni);o.mv=id;sync(k);ctAdj(dv,"Inversi\u00f3n: "+a.n)}
+if(f&&f.k==k){ctOut(dv,f.x,"v");f.x.a=o.c;f.x.n=a.n;ctIn(dv,f.x,"v",k,f.x.cb,a);o.mv=f.x.id;sync(k);ctAdj(dv,"Cambio en inversi\u00f3n: "+a.n);return}
+if(!S.m[k])S.m[k]=blank();S.m[k].v=S.m[k].v||[];const id=rid(),ni={id,n:a.n,a:o.c,k:"Inversiones"};ctIn(dv,ni,"v",k,0,a);S.m[k].v.push(ni);o.mv=id;sync(k);ctAdj(dv,"Inversi\u00f3n: "+a.n)}
 function openOp(id,keep,fm){const D=INVD(),g=dg,o=id?D.o.find(x=>x.id==id):null;
 if(!keep)OM=!!fm;if(!D.a.length)return openAsset(null,1);
 const pv=keep&&g("oc")?{d:g("od").value,c:g("oc").value,p:g("op").value,f:g("of").value,m:g("omv")?g("omv").checked:null}:null;
@@ -464,14 +464,14 @@ g("sheet").innerHTML=`${OM?`<div class="chips tch t6">${SECK("v").map((t,ti,ta)=
 g("ov").classList.add("on");updOp();if(!keep&&!o)setTimeout(()=>{const e=g("oc");if(e)e.focus()},50)}
 function updOp(){const g=dg;if(!g("oc")||!OE)return;const c=pn(g("oc").value),p=pn(g("op").value),f=pn(g("of").value),a=INVD().a.find(x=>x.id==OE.a),r=[];
 if(c>0)r.push("Comisi\u00f3n "+(f/c*100).toLocaleString("de-DE",{maximumFractionDigits:2})+" %");if(a&&c>0&&p>0)r.push(fq((c-f)/p,a,1)+" comprados");g("oinfo").textContent=r.join(" \u00b7 ");
-const d=g("od").value,l=g("omvl");if(l&&/^\d{4}-\d{2}/.test(d))l.textContent="Apuntar tambi\u00e9n en Movimientos de "+lab(d.slice(0,7))}
+const d=g("od").value,l=g("omvl");if(l&&/^\d{4}-\d{2}/.test(d)){const q=a&&d.slice(0,7)==nowKey&&ctOf({n:a.n},"v",a);l.textContent="Apuntar tambi\u00e9n en Movimientos de "+lab(d.slice(0,7))+(q?" y restar de "+q.n:"")}}
 function commitOp(){const g=dg,e=g("oerr"),c=Math.round(pn(g("oc").value)*100)/100,p=pn(g("op").value),f=Math.round(pn(g("of").value)*100)/100,d=g("od").value;
 if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){e.textContent="Pon la fecha de la compra.";return}if(!(c>0)){e.textContent="Pon la cantidad invertida.";return}if(!(p>0)){e.textContent="Pon el precio de compra.";return}if(f<0||f>=c){e.textContent="La comisi\u00f3n tiene que ser menor que la cantidad.";return}
 const D=invW(),old=OE.id?D.o.find(x=>x.id==OE.id):null,o={id:old?old.id:rid(),a:OE.a,d,...(old&&old.t?{t:old.t}:{}),c,p,f,mv:old?old.mv||"":""};
 mvLink(old,o,g("omv").checked);if(old)D.o[D.o.indexOf(old)]=o;else D.o.push(o);invSave();closeSheet();render()}
 function delOp(){const D=invW(),o=D.o.find(x=>x.id==OE.id);if(!o)return closeSheet();const f=mvFind(o.mv);
 if(!confirm("Se eliminar\u00e1 esta compra"+(f?" y su apunte en Movimientos de "+lab(f.k):"")+". \u00bfContinuar?"))return;
-if(f){ctAdj(ctOut(f.x,"v"),"Borrado: inversi\u00f3n "+f.x.n);S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}D.o=D.o.filter(x=>x.id!=o.id);invSave();closeSheet();render()}
+if(f){const dv={};ctOut(dv,f.x,"v");ctAdj(dv,"Borrado: inversi\u00f3n "+f.x.n);S.m[f.k].v=S.m[f.k].v.filter(y=>y.id!=f.x.id);sync(f.k)}D.o=D.o.filter(x=>x.id!=o.id);invSave();closeSheet();render()}
 function openAsset(id,back,keep){const g=dg,a=id?INVD().a.find(x=>x.id==id):null;
 const pv=keep&&g("an")?{n:g("an").value,i:g("ai")?g("ai").value:"",y:g("ay")?g("ay").value:"",m:g("am")?g("am").value:""}:null;
 if(!keep)AE={id:a?a.id:null,back:!!back,k:a?a.k:"f",cg:a?a.cg:""};
@@ -548,11 +548,24 @@ function ctSave(){try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syn
 const nowISO=()=>new Date().toISOString();
 const ctPr=()=>CT().find(c=>c.p);
 const sgS=s=>s=="i"?1:s=="t"?0:-1;
-// Movimiento nuevo o editado: cuenta en la principal si es del mes actual (o si ya contaba antes)
-function ctIn(x,s,k,force){if(!ctPr()||!sgS(s)||(!force&&k!=nowKey))return 0;x.cb=1;return sgS(s)*x.a}
-function ctOut(x,s){return x&&x.cb?-sgS(s)*x.a:0}
+// Los fondos Fidelity se compran desde MyInvestor; el resto de movimientos va a la cuenta principal
+function isFid(x,ac){const D=INVD(),o=D.o.find(y=>y.mv&&y.mv==x.id),a=ac||D.a.find(y=>o?y.id==o.a:nk(y.n)==nk(String(x.n)));return/fidelity/i.test((ac?"":x.n+" ")+(a?a.n+" "+(YNOM[a.isin.trim().toUpperCase()]||""):""))}
+const ctOf=(x,s,ac)=>s=="v"&&isFid(x,ac)&&intCt()||ctPr();
+// D acumula el cambio de saldo de cada cuenta {id:importe}. x.cb guarda d\u00f3nde cont\u00f3 el movimiento: 1 = principal, si no el id de la cuenta
+function ctAdd(D,c,v){if(c)D[c.id]=(D[c.id]||0)+v}
+// Movimiento nuevo o editado: cuenta en su cuenta si es del mes actual (o si ya contaba antes)
+function ctIn(D,x,s,k,force,ac){const c=ctOf(x,s,ac);if(!c||!sgS(s)||(!force&&k!=nowKey))return;x.cb=c.p?1:c.id;ctAdd(D,c,sgS(s)*x.a)}
+function ctOut(D,x,s){if(x&&x.cb)ctAdd(D,x.cb===1?ctPr():CT().find(c=>c.id==x.cb),-sgS(s)*x.a)}
 function ctLog(c,k,n,v){c.h=(c.h||[]).concat({t:nowISO(),k,n,v:Math.round(v*100)/100,s:Math.round(c.s*100)/100}).slice(-300);c.d=todayS()}
-function ctAdj(v,n){v=Math.round(v*100)/100;const c=ctPr();if(!c||!v)return;c.s=Math.round((c.s+v)*100)/100;ctLog(c,"a",n,v);ctSave()}
+function ctAdj(D,n){let ch=0;Object.keys(D).forEach(id=>{const c=CT().find(x=>x.id==id),v=Math.round(D[id]*100)/100;if(!c||!v)return;c.s=Math.round((c.s+v)*100)/100;ctLog(c,"a",n,v);ch=1});if(ch)ctSave()}
+function ctAdjP(v,n){const D={};ctAdd(D,ctPr(),v);ctAdj(D,n)}
+// Compras Fidelity que se restaron de la principal: pasan a MyInvestor una sola vez (cb deja de ser 1).
+// Una cuenta con saldo escrito a mano despu\u00e9s de la compra ya est\u00e1 al d\u00eda y no se toca.
+function fidFix(){const P=ctPr(),Q=intCt();if(!P||!Q||P.id==Q.id)return;const H=(P.h||[]).slice().reverse(),used=new Set(),late=(c,t)=>(c.h||[]).some(e=>(e.k=="m"||e.k=="i")&&e.t>t);let ch=0;
+Object.keys(S.m).sort().reverse().forEach(k=>{let mk=0;(S.m[k].v||[]).slice().reverse().forEach(x=>{if(x.cb!==1||!isFid(x))return;
+const o=INVD().o.find(y=>y.mv==x.id),nm=e=>e.k=="a"&&!used.has(e)&&/^(Inversi|Cambio en )/.test(e.n)&&e.n.endsWith(": "+x.n),e=H.find(y=>nm(y)&&Math.abs(y.v+x.a)<.005)||H.find(nm),t=e?e.t:o?o.d:k+"-01",sP=late(P,t),sQ=late(Q,t);if(e)used.add(e);
+if(!sP)ctAdj({[P.id]:x.a},"Pasa a "+Q.n+": "+x.n);if(!sQ)ctAdj({[Q.id]:-x.a},"Inversi\u00f3n: "+x.n);x.cb=Q.id;mk=ch=1});if(mk)sync(k)});
+if(ch)try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}}
 const invTV=()=>INVD().a.reduce((t,a)=>t+aSt(a).V,0);
 const sgE=v=>(v>0?"+":"")+eur(v);
 function patView(){const L=CT().slice().sort((a,b)=>b.p-a.p),TC=L.reduce((t,x)=>t+x.s,0),hi=INVD().a.length;if(hi)fetchPx();const TI=hi?invTV():0,TP=TC+TI;
@@ -597,9 +610,9 @@ S.ct=L;ctSave();closeSheet();render()}
 // Cuotas de créditos temporales: restan solas de la cuenta principal una vez al mes
 function crCharge(){if(!Array.isArray(S.cr)||!S.cr.length)return;const P=ctPr();let ch=0;
 S.cr.forEach(c=>{const on=nowKey>=c.s&&nowKey<=c.e;if(!c.cb||typeof c.cb!="object"){c.cb={};if(on)c.cb[nowKey]=c.a;ch=1;return}
-if(!P)return;const was=+c.cb[nowKey]||0,want=on?c.a:0;if(was===want)return;if(want)c.cb[nowKey]=want;else delete c.cb[nowKey];ch=1;ctAdj(was-want,(was&&!want?"Cuota devuelta: ":was?"Cambio en cuota: ":"Cuota de cr\u00e9dito: ")+c.n)});
+if(!P)return;const was=+c.cb[nowKey]||0,want=on?c.a:0;if(was===want)return;if(want)c.cb[nowKey]=want;else delete c.cb[nowKey];ch=1;ctAdjP(was-want,(was&&!want?"Cuota devuelta: ":was?"Cambio en cuota: ":"Cuota de cr\u00e9dito: ")+c.n)});
 if(ch){try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncCr()}}
-function crRefund(id){const c=CR().find(x=>x.id==id);if(c&&c.cb&&+c.cb[nowKey])ctAdj(+c.cb[nowKey],"Cuota devuelta: "+c.n)}
+function crRefund(id){const c=CR().find(x=>x.id==id);if(c&&c.cb&&+c.cb[nowKey])ctAdjP(+c.cb[nowKey],"Cuota devuelta: "+c.n)}
 // ===== Apuestas (empates por temporada) =====
 const AP=()=>Array.isArray(S.ap)?S.ap:[];
 const NJ=38;
@@ -809,13 +822,13 @@ ${k!="i"?`<select id="fc"><option value="">Categoría</option>${CATS.map(c=>`<op
 g("ov").classList.add("on");if(!keep)setTimeout(()=>g(it?"fa":"fn").focus(),50)}
 function closeSheet(){if(ucB){cur=ucB;ucB=null}document.getElementById("ov").classList.remove("on")}
 function commit(){if(ed&&ed.k=="t")return commitCr();const n=document.getElementById("fn").value.trim(),a=num(document.getElementById("fa").value);if(!n||!a)return;
-if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur];let dv=0,oi=null;
-if(ed.id&&!ed.cr){Object.keys(SEC).filter(k=>k!="t").forEach(k=>{const y=(m[k]||[]).find(x=>x.id==ed.id);if(y)oi={k,x:y}});if(oi)dv+=ctOut(oi.x,oi.k)}
+if(!S.m[cur])S.m[cur]=blank();const m=S.m[cur];let oi=null;const dv={};
+if(ed.id&&!ed.cr){Object.keys(SEC).filter(k=>k!="t").forEach(k=>{const y=(m[k]||[]).find(x=>x.id==ed.id);if(y)oi={k,x:y}});if(oi)ctOut(dv,oi.x,oi.k)}
 if(ed.id){Object.keys(SEC).filter(k=>k!="t").forEach(k=>{m[k]=(m[k]||[]).filter(x=>x.id!=ed.id)})}
 if(ed.cr){crRefund(ed.id);S.cr=CR().filter(c=>c.id!=ed.id);syncCr()}
-m[ed.k]=m[ed.k]||[];const fc=document.getElementById("fc"),ni={id:ed.id||Math.random().toString(36).slice(2,9),n,a,k:fc?fc.value:""};if(!oi||oi.x.cb)dv+=ctIn(ni,ed.k,cur,oi&&oi.x.cb);m[ed.k].push(ni);save();ctAdj(dv,(oi?"Cambio en ":ed.k=="i"?"Ingreso: ":ed.k=="v"?"Inversi\u00f3n: ":"Gasto: ")+n);closeSheet();if(tab>2)tab=0;render()}
+m[ed.k]=m[ed.k]||[];const fc=document.getElementById("fc"),ni={id:ed.id||Math.random().toString(36).slice(2,9),n,a,k:fc?fc.value:""};if(!oi||oi.x.cb)ctIn(dv,ni,ed.k,cur,oi&&oi.x.cb);m[ed.k].push(ni);save();ctAdj(dv,(oi?"Cambio en ":ed.k=="i"?"Ingreso: ":ed.k=="v"?"Inversi\u00f3n: ":"Gasto: ")+n);closeSheet();if(tab>2)tab=0;render()}
 function del(){if(ed.cr){if(!confirm("Se eliminará este crédito de todos los meses. ¿Continuar?"))return;crRefund(ed.id);S.cr=CR().filter(c=>c.id!=ed.id);try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncCr();closeSheet();render();return}
-const m=S.m[cur];let dv=0,dn="";Object.keys(SEC).filter(k=>k!="t").forEach(k=>{const y=(m[k]||[]).find(x=>x.id==ed.id);if(y){dv+=ctOut(y,k);dn=y.n}m[k]=(m[k]||[]).filter(x=>x.id!=ed.id)});save();ctAdj(dv,"Borrado: "+dn);closeSheet();render()}
+const m=S.m[cur];let dn="";const dv={};Object.keys(SEC).filter(k=>k!="t").forEach(k=>{const y=(m[k]||[]).find(x=>x.id==ed.id);if(y){ctOut(dv,y,k);dn=y.n}m[k]=(m[k]||[]).filter(x=>x.id!=ed.id)});save();ctAdj(dv,"Borrado: "+dn);closeSheet();render()}
 function crYears(a,b){const y0=Math.min(2024,a,b),y1=Math.max(2046,a,b);let o=[];for(let y=y0;y<=y1;y++)o.push(y);return o}
 function dsel(p,k){const [y,m]=k.split("-");return `<select id="${p}_m" onchange="updCr()">${MN.map((n,i)=>`<option value="${String(i+1).padStart(2,"0")}"${+m==i+1?" selected":""}>${n}</option>`).join("")}</select><select id="${p}_y" onchange="updCr()">${crYears(+y,+y).map(v=>`<option value="${v}"${+y==v?" selected":""}>${v}</option>`).join("")}</select>`}
 function openCr(id,keep){const g=i=>document.getElementById(i);const cr=id?CR().find(c=>c.id==id):null;
