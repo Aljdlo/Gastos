@@ -121,9 +121,8 @@ nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-ev
 #tabs button,.nc>span{flex:1 1 0;min-width:0;padding:6px 0;margin:0;border-radius:26px;color:var(--tx);font-size:9px;font-weight:600;letter-spacing:-.2px;line-height:normal;text-align:center;white-space:nowrap}
 #tabs button>span{opacity:0}#tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 nav b{display:flex;align-items:center;justify-content:center;height:27px;margin-bottom:1px}nav b svg{width:27px;height:27px;display:block}
-:root{--mt:#1ea678}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mt:#6ee6b8}}:root[data-theme="dark"]{--mt:#6ee6b8}
 nav em{font-style:normal}nav.solo em{display:none}nav.solo b{height:39px;margin:0}nav.solo b svg{width:34px;height:34px}
-.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ic .m{stroke:var(--mt)}.ic .mf{fill:var(--mt);stroke:none}
+.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ic .f{fill:currentColor;stroke:none}
 .nl{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;box-shadow:none;will-change:transform}
 .nl .nc{transform-origin:0 0}.nl .nc>span{font-weight:700}
 .nl>i{position:absolute;inset:0;border-radius:inherit}.nl .n0{background:var(--np);box-shadow:var(--hi)}
@@ -177,14 +176,14 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// Iconos de las pestañas: trazo en el color del texto y detalle en menta (.m trazo, .mf relleno)
-const HOME='<svg class="ic" viewBox="153 153 718 718" stroke-width="46" aria-hidden="true"><path class="mf" d="M284 810V500Q284 460 315 435L530 275Q565 250 600 275L800 430V810Z"/><path d="M214 470Q214 425 248 397L462 222Q512 186 562 222L776 397Q810 425 810 470V735Q810 810 735 810H289Q214 810 214 735ZM415 810V625Q415 571 469 571H555Q609 571 609 625V810"/></svg>',
-INV='<svg class="ic" viewBox="162 163 700 700" stroke-width="48" aria-hidden="true"><path class="m" d="M246 690L402 534L553 676L824 405"/><path d="M192 673L402 468L553 620L829 344M643 338H829V522"/></svg>',
-TICKET='<svg class="ic" viewBox="80 80 864 864" stroke-width="54" aria-hidden="true"><path transform="translate(512 512) rotate(-45)" d="M-303 -218H303Q353 -218 353 -168V-82A82 82 0 0 0 353 82V168Q353 218 303 218H-303Q-353 218 -353 168V82A82 82 0 0 0 -353 -82V-168Q-353 -218 -303 -218ZM165 -218V-178M165 -80V-48M165 54V86M165 178V218"/><path class="m" d="M461 686 L426 614 L348 604 L405 550 L391 472 L461 510 L530 472 L516 550 L573 604 L495 614Z"/></svg>',
-WALLET='<svg class="ic" viewBox="187 186 650 650" stroke-width="42" aria-hidden="true"><path d="M768 475V440Q768 369 700 369H275Q215 369 215 325Q215 261 280 261H610Q684 261 684 330V369M215 325V690Q215 760 285 760H700Q768 760 768 690V655M680 486H780Q809 486 809 515V611Q809 640 780 640H680A77 77 0 0 1 680 486Z"/><path class="m" d="M415 478L492 506V570Q492 625 415 655Q338 625 338 570V506Z"/><circle class="mf" cx="682" cy="563" r="26"/></svg>',
-MOVES='<svg class="ic" viewBox="199 199 626 626" stroke-width="44" aria-hidden="true"><path d="M456 374H768M655 259L768 374L655 492M568 648H256M369 532L256 648L369 765"/><path class="m" d="M257 374h4M356 374h4M663 648h4M762 648h4"/></svg>',
-CLOCK='<svg class="ic" viewBox="112 112 800 800" stroke-width="48" aria-hidden="true"><path d="M262 256A358 358 0 1 1 171 405M512 275V512H700"/><path class="m" d="M218 196L220 302L322 297M241 512A271 271 0 0 0 512 783M252 436h1"/><circle class="mf" cx="512" cy="512" r="50"/></svg>';
-const VER={a:"26",m:"12",n:74,f:"25 dic 2026",c:["Inicio: nuevo bloque «Movimientos individuales», entre el resumen del mes y la versión, que abre Movimientos.","Al entrar desde ahí, arriba a la derecha hay una X para cerrar y volver a Inicio.","Puedes quitar Movimientos de la barra inferior y seguir abriéndola desde Inicio."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+// Iconos de las pestañas, en el color del texto: trazo y relleno (.f)
+const HOME='<svg class="ic" viewBox="-20 -18 680 660" aria-hidden="true"><path class="f" d="M28 290Q28 252 58 228L280 48Q320 16 360 48L582 228Q612 252 612 290V540Q612 608 544 608H432Q408 608 408 584V432Q408 400 376 400H264Q232 400 232 432V584Q232 608 208 608H96Q28 608 28 540Z"/></svg>',
+INV='<svg class="ic" viewBox="84 84 472 472" stroke-width="33" aria-hidden="true"><path d="M117 457L262 301Q275 288 289 301L340 349Q354 362 367 349L518 182M429 187L518 182L522 271"/></svg>',
+FIELD='<svg class="ic" viewBox="70 70 500 500" stroke-width="28" aria-hidden="true"><path d="M212 98H426Q461 98 461 133V506Q461 541 426 541H212Q177 541 177 506V133Q177 98 212 98ZM239 98V150Q239 162 251 162H389Q401 162 401 150V98M239 541V489Q239 477 251 477H389Q401 477 401 489V541M177 320H238M401 320H461M291 296H349M291 344H349"/><circle cx="320" cy="320" r="81"/><path stroke-width="20" d="M278 168A47 47 0 0 0 362 168M278 471A47 47 0 0 1 362 471"/></svg>',
+WALLET='<svg class="ic" viewBox="10 10 620 620" stroke-width="0" aria-hidden="true"><path class="f" fill-rule="evenodd" d="M102 80H465Q527 80 527 142V161Q573 168 573 214V273H416A86.5 86.5 0 0 0 416 446H573V506Q573 559 519 559H103Q40 559 40 496V142Q40 80 102 80ZM99.5 119A20.5 20.5 0 0 0 99.5 160H488V141Q488 119 466 119ZM416 293H573Q600 293 600 320V400Q600 427 573 427H416A67 67 0 0 1 416 293ZM389 360A27 27 0 0 0 443 360A27 27 0 0 0 389 360Z"/></svg>',
+MOVES='<svg class="ic" viewBox="60 60 520 520" stroke-width="35" aria-hidden="true"><path d="M119 190H521M430 98L521 190L430 281M521 449H119M209 359L119 449L209 541"/></svg>',
+CLOCK='<svg class="ic" viewBox="50 50 540 540" stroke-width="32" aria-hidden="true"><path d="M158 163A225 225 0 1 1 104 260M136 112V188H212M320 168V320H199"/><circle class="f" cx="320" cy="320" r="28"/></svg>';
+const VER={a:"26",m:"12",n:76,f:"25 dic 2026",c:["Barra inferior: el icono de Inicio es ahora una casa maciza, sin chimenea y con las esquinas redondeadas."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -195,7 +194,7 @@ const SECK=sel=>Object.keys(SEC).filter(k=>secOn(k)||k==sel);
 const tsp=(i,n)=>n%3==0?2:n%2==0?3:i==0?6:(n-1)%3==0?2:3;
 function setFT(k,el){const f=Object.assign({},FT());f[k]=el.checked?1:0;S.ft=f;saveFoto()}
 const hasInv=()=>Object.values(S.m).some(m=>m&&m.v&&m.v.length)||!!(S.inv&&Array.isArray(S.inv.o)&&S.inv.o.length);
-const TABS={0:[HOME,"Inicio"],1:[MOVES,"Movimientos"],2:[CLOCK,"Estadísticas"],3:[WALLET,"Patrimonio"],4:[INV,"Inversión"],5:[TICKET,"Apuestas"]};
+const TABS={0:[HOME,"Inicio"],1:[MOVES,"Movimientos"],2:[CLOCK,"Estadísticas"],3:[WALLET,"Patrimonio"],4:[INV,"Inversión"],5:[FIELD,"Apuestas"]};
 const tpk=()=>"gastos_tabs_"+U;
 function normTP(v){const o=[],seen={};(v&&Array.isArray(v.o)?v.o:[]).forEach(x=>{x=+x;if(x>=0&&x<=5&&!seen[x]){seen[x]=1;o.push(x)}});
 [0,4,1,2,3,5].forEach(x=>{if(!seen[x]){if(x==4)o.splice(Math.min(1,o.length),0,4);else o.push(x)}});
