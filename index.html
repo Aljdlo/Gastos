@@ -78,7 +78,6 @@ header{padding-top:22px;padding-bottom:10px;margin-bottom:14px}
 .wr{margin-bottom:0;gap:12px}.hb{width:40px;height:40px;flex:none}.pop{top:46px}
 .hd{flex:1 1 auto;flex-basis:auto;min-width:0;line-height:1.1}.hd small{font-size:11px;line-height:1.2}
 .ms{font-size:18px;padding:0 20px 0 0;line-height:1.2}.ys{font-size:12px}
-.mx{color:var(--tx)}
 .sbar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 14px}.sbar i{display:block;min-width:2px;border-radius:2px}
 .sbar .fr{display:block;min-width:3px;border-radius:2px;background:#fff;box-shadow:inset 0 0 0 1px rgba(60,60,67,.22)}
 .dot0{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(127,127,127,.65);margin:0 1px 0 2px;vertical-align:-1px}
@@ -174,11 +173,15 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 .hb{position:relative;color:var(--tx);cursor:pointer;transition:transform .38s cubic-bezier(.3,1.7,.5,1)}.hb:active{transform:scale(1.14)}
 @media (hover:hover){.hb:hover{transform:scale(1.06)}.hb:active{transform:scale(1.14)}}
 .hb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.hb.ad svg{width:20px;height:20px}
-.hb.mb,.hb.ad,#gm .g0{background:var(--nd);border:0;box-shadow:inset 0 0 12px var(--nd),0 2px 8px rgba(4,30,22,.16)}.hb.mb,.hb.ad{-webkit-backdrop-filter:none;backdrop-filter:none}
-.hb.mb::before,.hb.ad::before,#gm::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(170deg,var(--nl),transparent 36%,transparent 64%,var(--nl));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hb.ad{background:rgba(232,184,74,.96);color:#0e3d2e;border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(232,184,74,.3)}.hb.ad svg{width:20px;height:20px}
+.hb.mx{background:rgba(229,72,77,.96);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(229,72,77,.3)}
+.hb.mb,#gm .g0{background:var(--nd);border:0;box-shadow:inset 0 0 12px var(--nd),0 2px 8px rgba(4,30,22,.16)}.hb.mb{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hb.mb::before,#gm::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(170deg,var(--nl),transparent 36%,transparent 64%,var(--nl));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .dts{display:flex;gap:4px}.dts i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
 html.gmo .hb.mb{visibility:hidden}
+/* «+» abajo a la derecha (ajuste del menú) */
+#fab{position:fixed;z-index:9;right:max(16px,calc(50% - 224px));bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 10px)) + 84px);width:56px;height:56px;border-radius:50%}#fab[hidden]{display:none}#fab svg{width:25px;height:25px}
+html.mab #app{padding-bottom:180px}.gc .seg{margin:4px 6px 6px}.gc .seg button{padding:9px 4px}
 /* Menú de cristal: el botón redondo se lanza hacia abajo y se hincha hasta ser el menú */
 :root{--gb:rgba(250,253,251,.66)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gb:rgba(13,36,28,.62)}}:root[data-theme="dark"]{--gb:rgba(13,36,28,.62)}
 #gk{position:fixed;inset:0;z-index:15;touch-action:none}
@@ -199,7 +202,7 @@ html.gmo .hb.mb{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.hb,.gi0{transition:none}.hb:active,.gi0:active{transform:none}}
 </style></head><body><div id="app"></div>
 <nav><div class="nw"><div class="nc" id="nbase" aria-hidden="true"></div><div class="nl" id="nlens" aria-hidden="true"><i class="n0"></i><i class="n1"></i><div class="nm"><div class="nc"></div></div><div class="nr"><div class="nc"></div></div></div><div id="tabs" style="position:relative"></div></div></nav>
-<div id="gk" hidden></div><div id="gm" role="dialog" aria-modal="true" aria-label="Menú" tabindex="-1" hidden><i class="g0"></i><i class="g1"></i><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span><div class="gc" id="gc"></div><i class="g2"></i></div>
+<button class="hb ad" id="fab" onclick="addNew()" aria-label="Añadir" hidden></button><div id="gk" hidden></div><div id="gm" role="dialog" aria-modal="true" aria-label="Menú" tabindex="-1" hidden><i class="g0"></i><i class="g1"></i><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span><div class="gc" id="gc"></div><i class="g2"></i></div>
 <div class="ov" id="lg"><div class="sheet"><img src="icon-192.png?v=21" alt="" width="64" height="64" style="border-radius:16px;justify-self:center;box-shadow:0 4px 14px rgba(0,0,0,.25)"><h2 style="margin:0;text-align:center">Entrar</h2><input id="le" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><div id="lerr" class="mu" style="color:var(--r)"></div><button class="btn" onclick="doLogin()">Entrar</button></div></div>
 
 <input type="file" id="imp" accept=".json,.csv,.txt,application/json,text/csv,text/plain" style="display:none" onchange="impo(this)">
@@ -217,7 +220,7 @@ FIELD='<svg class="ic" viewBox="70 70 500 500" stroke-width="28" aria-hidden="tr
 USER='<svg class="ic" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.6"/><circle class="f" cx="12" cy="9.6" r="3.5"/><path class="f" d="M5.4 18.3a7.2 7.2 0 0 1 13.2 0 9.1 9.1 0 0 1-13.2 0Z"/></svg>',
 MOVES='<svg class="ic" viewBox="60 60 520 520" stroke-width="35" aria-hidden="true"><path d="M119 190H521M430 98L521 190L430 281M521 449H119M209 359L119 449L209 541"/></svg>',
 CLOCK='<svg class="ic" viewBox="50 50 540 540" stroke-width="32" aria-hidden="true"><path d="M158 163A225 225 0 1 1 104 260M136 112V188H212M320 168V320H199"/><circle class="f" cx="320" cy="320" r="28"/></svg>';
-const VER={a:"26",m:"12",n:79,f:"26 dic 2026",c:["Cabecera: el botón «+» deja de ser amarillo y pasa a ser de cristal, igual que el de los tres puntos."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:82,f:"26 dic 2026",c:["Cabecera: el botón «+» vuelve a ser amarillo.","La X para cerrar tiene ahora el interior rojo.","Estadísticas: al abrirla desde el menú de los tres puntos aparece la X, que te devuelve a donde estabas.","Menú de los tres puntos: nuevo ajuste para poner el botón «+» en la cabecera o abajo a la derecha. La X para cerrar va siempre en la cabecera."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -289,7 +292,7 @@ ap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.57143C2 6.41644 2 
 out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 18.5C15.5 18.9644 15.5 19.1966 15.4743 19.3916C15.2971 20.7378 14.2378 21.7971 12.8916 21.9743C12.6966 22 12.4644 22 12 22H8.5C5.67157 22 4.25736 22 3.37868 21.1213C2.5 20.2426 2.5 18.8284 2.5 16V8C2.5 5.17157 2.5 3.75736 3.37868 2.87868C4.25736 2 5.67157 2 8.5 2H12C12.4644 2 12.6966 2 12.8916 2.02567C14.2378 2.2029 15.2971 3.26222 15.4743 4.60842C15.5 4.80337 15.5 5.03558 15.5 5.5"/><path d="M3.5 3L7.28886 4.89443L7.28886 4.89443C8.12141 5.43234 8.53769 5.7013 8.76885 6.18461C9 6.66791 9 7.26932 9 8.47214V14.8593C9 15.9072 9 16.4312 8.81686 16.8733C8.63372 17.3155 8.29634 17.6062 7.62158 18.1875L3.5 21"/><path d="M21.2131 12H13.4987M18.6316 9C19.6036 9.76 21.5 11.3289 21.5 12.0008C21.5 12.6728 19.6036 14.2417 18.6316 15.0017"/></svg>',
 in:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.00006 18.5C8.00006 18.9644 8.00006 19.1966 8.02573 19.3916C8.20296 20.7378 9.26228 21.7971 10.6085 21.9743C10.8034 22 11.0356 22 11.5001 22L15.5001 22C18.3285 22 19.7427 22 20.6214 21.1213C21.5001 20.2426 21.5001 18.8284 21.5001 16V8C21.5001 5.17157 21.5001 3.75736 20.6214 2.87868C19.7427 2 18.3285 2 15.5001 2H11.5001C11.0356 2 10.8034 2 10.6085 2.02567C9.26228 2.2029 8.20296 3.26222 8.02573 4.60842C8.00006 4.80337 8.00006 5.03558 8.00006 5.5"/><path d="M20.5001 3L17.0269 4.89443C16.0408 5.43234 15.5477 5.7013 15.2739 6.18461C15.0001 6.66791 15.0001 7.26932 15.0001 8.47214V14.8593C15.0001 15.9072 15.0001 16.4312 15.217 16.8733C15.4339 17.3155 15.8336 17.6062 16.6328 18.1875L20.5001 21"/><path d="M10.2144 12H2.50006M7.63287 9C8.6049 9.76 10.5013 11.3289 10.5013 12.0008C10.5013 12.6728 8.6049 14.2417 7.63287 15.0017"/></svg>'};
 function menuH(){const b=(i,t,f,c)=>`<button class="gi0${c||""}" onclick="GM.close();${f}">${i}<span>${t}</span></button>`,w=(k,i,t)=>`<label class="gi0">${i}<span>${t}</span><span class="sw"><input type="checkbox" id="gf_${k}" onchange="setFT('${k}',this)"><i></i></span></label>`,l=t=>`<div class="gsp"></div><div class="pl">${t}</div>`;
-return b(MI.foto,(S.foto?"Cambiar":"Añadir")+" foto de perfil","dg('fto').click()")+(S.foto?b(MI.qf,"Quitar foto de perfil","quitarFoto()"):"")+b(MI.est,"Estadísticas","goTab(2)")+l("POR DEFECTO")+b(MI.def,"Ingresos y gastos fijos por defecto","openDef()")+l("GESTIÓN DE DATOS")+b(MI.exp,"Exportar","expo()")+b(MI.imp,"Importar","dg('imp').click()")+l("FUNCIONES")+w("v",MI.inv,"Inversión")+w("a",MI.ap,"Apuestas")+(fuser?'<div class="gsp"></div>'+b(MI.out,"Cerrar sesión","logout()"," rd"):fdb?'<div class="gsp"></div>'+b(MI.in,"Iniciar sesión","showLogin()"):"")}
+return b(MI.foto,(S.foto?"Cambiar":"Añadir")+" foto de perfil","dg('fto').click()")+(S.foto?b(MI.qf,"Quitar foto de perfil","quitarFoto()"):"")+b(MI.est,"Estadísticas","openSt()")+l("POR DEFECTO")+b(MI.def,"Ingresos y gastos fijos por defecto","openDef()")+l("GESTIÓN DE DATOS")+b(MI.exp,"Exportar","expo()")+b(MI.imp,"Importar","dg('imp').click()")+l("FUNCIONES")+w("v",MI.inv,"Inversión")+w("a",MI.ap,"Apuestas")+l("BOTÓN + PARA AÑADIR")+`<div class="seg" role="group" aria-label="Posición del botón +">${[["Cabecera",false],["Abajo derecha",true]].map(([t,v])=>`<button class="${mAb()==v?"on":""}" aria-pressed="${mAb()==v}" onclick="setMas(${v})">${t}</button>`).join("")}</div>`+(fuser?'<div class="gsp"></div>'+b(MI.out,"Cerrar sesión","logout()"," rd"):fdb?'<div class="gsp"></div>'+b(MI.in,"Iniciar sesión","showLogin()"):"")}
 /* Menú de cristal líquido: muelles para ancho (w), alto (h) y caída (y). Sale del botón de los puntos y vuelve a él */
 const GM=(function(){const el=document.getElementById("gm"),bk=document.getElementById("gk"),ct=document.getElementById("gc"),root=document.documentElement,calm=matchMedia("(prefers-reduced-motion:reduce)"),B=42;
 const sp=()=>({v:0,s:0,t:0,k:1,c:1}),w=sp(),h=sp(),y=sp();let on=false,raf=0,last=0,X=0,Y=0,W=0,H=0,key="";
@@ -320,7 +323,17 @@ document.addEventListener("keydown",e=>{if(!on)return;if(e.key=="Escape"){close(
 if(e.key!="Tab"&&e.key!="ArrowDown"&&e.key!="ArrowUp")return;const l=[...ct.querySelectorAll("button,input")],i=l.indexOf(document.activeElement),n=e.key=="ArrowUp"||e.shiftKey?(i<=0?l.length-1:i-1):(i+1)%l.length;e.preventDefault();l[n].focus()});
 addEventListener("resize",()=>{if(on){place();sync()}});
 return{open,close,sync}})();
-function goTab(id){if(navLP)return;mvX=false;tab=id;render()}
+/* Dónde va el «+»: cabecera o abajo a la derecha (por dispositivo) */
+const MSV='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const XSV='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const mk0=()=>"gastos_mas_"+U,mAb=()=>{try{return localStorage.getItem(mk0())=="1"}catch(e){return false}};
+function setMas(v){try{localStorage.setItem(mk0(),v?"1":"0")}catch(e){}render()}
+function closeX(){stX?closeSt():closeMov()}
+function drawMas(){const f=document.getElementById("fab"),on=mAb();if(!f.firstChild)f.innerHTML=MSV;f.hidden=!on;document.documentElement.classList.toggle("mab",on)}
+/* Estadísticas abierta desde el menú: la X vuelve a la pestaña y al punto en que estabas */
+function openSt(){if(tab==2)return;stX={t:tab,m:mvX,y:scrollY};mvX=false;tab=2;render();scrollTo(0,0)}
+function closeSt(){const b=stX;stX=null;tab=b.t;mvX=b.m;render();scrollTo(0,b.y)}
+function goTab(id){if(navLP)return;mvX=false;stX=null;tab=id;render()}
 /* Movimientos abierta desde Inicio: funciona aunque su pestaña esté oculta; la X vuelve al mismo punto de Inicio */
 function openMov(){mvY=scrollY;mvX=true;tab=1;render();scrollTo(0,0)}
 function closeMov(){mvX=false;tab=0;render();scrollTo(0,mvY)}
@@ -345,7 +358,7 @@ nv.addEventListener("pointermove",e=>{if(t&&(Math.abs(e.clientX-sx)>10||Math.abs
 document.addEventListener("click",e=>{if(navLP){e.stopPropagation();e.preventDefault()}},true);
 nv.addEventListener("contextmenu",e=>e.preventDefault());
 nv.addEventListener("click",e=>{if(e.target===nv||e.target.id==="tabs")openTabs()})})();
-let st2="g",upct=false,gl=false,TP,TW,navLP=false,mvX=false,mvY=0;var viewReady;
+let st2="g",upct=false,gl=false,TP,TW,navLP=false,mvX=false,mvY=0,stX=null;var viewReady;
 const vk=()=>"gastos_vista_"+U;
 function loadView(){let v={};try{v=JSON.parse(localStorage.getItem(vk()))||{}}catch(e){}sS=!!v.s;upct=!!v.p;gl=!!v.l;st2=v.e=="a"?"a":"g";apS=v.ap||null;let t=null;try{t=JSON.parse(localStorage.getItem(tpk()))}catch(e){}TP=normTP(t)}
 function saveView(){try{localStorage.setItem(vk(),JSON.stringify({s:sS,p:upct,l:gl,e:st2,ap:apS}))}catch(e){}}
@@ -430,8 +443,8 @@ function calc(k){const m=M(k),I=sum(m.i),F=sum(m.f),C=sum(m.c),V=sum(m.v),A=sum(
 function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Math.floor(m/12);m=(m%12+12)%12;cur=y+"-"+String(m+1).padStart(2,"0");render()}
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
-function render(){cur=fixK(cur);if(!fdb||dbc){crCharge();fidFix()}const hv=hasInv(),hc=CR().length>0;{if(tab!=1)mvX=false;const vt=visTabs();if(vt.indexOf(tab)<0&&tab!=2&&!mvX)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="a"&&!hasAp())sf="all";if(sf=="t"&&!hc)sf="all";
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb mb" id="mb" onclick="GM.open()" aria-haspopup="dialog" aria-label="Men\u00fa"><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="hd"><small>${tab==5?"Apuestas":tab==2?"Estad\u00edsticas":tab==3?"Tú":""}</small>${tab<2?pick("ys","y","cur=this.value+cur.slice(4);render()",yopts(),"Año")+pick("","m","cur=this.value;render()",mopts(),"Mes"):tab==4?`<span class="ms" style="background:none;padding:0">Inversi\u00f3n</span>`:tab==3?`<span class="ms rt">En tiempo real</span>`:tab==5?(AP().length?`<span class="pks">${pick("","m","apPick(this.value)",apSel(),"Temporada")}<button class="hpl" onclick="openSeason()" aria-label="Nueva temporada">+</button></span>`:`<span class="ms" style="background:none;padding:0">Temporadas</span>`):pick("","m","cur=this.value+cur.slice(4);sel=null;render()",yopts(),"Año")}</div><div class="hs"><button class="hb ad" onclick="addNew()" aria-label="Añadir"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>${mvX?`<button class="hb mx" onclick="closeMov()" aria-label="Cerrar y volver a Inicio"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:""}</div></div>${tab==2?`<div class="seg"><button class="${st2=="g"?"on":""}" onclick="st2='g';saveView();render()">Gastos</button><button class="${st2=="a"?"on":""}" onclick="st2='a';saveView();render()">Ahorro real</button></div>`:""}</header>`;
+function render(){cur=fixK(cur);if(!fdb||dbc){crCharge();fidFix()}const hv=hasInv(),hc=CR().length>0;{if(tab!=1)mvX=false;if(tab!=2)stX=null;const vt=visTabs();if(vt.indexOf(tab)<0&&tab!=2&&!mvX)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="a"&&!hasAp())sf="all";if(sf=="t"&&!hc)sf="all";
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb mb" id="mb" onclick="GM.open()" aria-haspopup="dialog" aria-label="Men\u00fa"><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="hd"><small>${tab==5?"Apuestas":tab==2?"Estad\u00edsticas":tab==3?"Tú":""}</small>${tab<2?pick("ys","y","cur=this.value+cur.slice(4);render()",yopts(),"Año")+pick("","m","cur=this.value;render()",mopts(),"Mes"):tab==4?`<span class="ms" style="background:none;padding:0">Inversi\u00f3n</span>`:tab==3?`<span class="ms rt">En tiempo real</span>`:tab==5?(AP().length?`<span class="pks">${pick("","m","apPick(this.value)",apSel(),"Temporada")}<button class="hpl" onclick="openSeason()" aria-label="Nueva temporada">+</button></span>`:`<span class="ms" style="background:none;padding:0">Temporadas</span>`):pick("","m","cur=this.value+cur.slice(4);sel=null;render()",yopts(),"Año")}</div><div class="hs">${mAb()?"":`<button class="hb ad" onclick="addNew()" aria-label="Añadir">${MSV}</button>`}${mvX||stX?`<button class="hb mx" onclick="closeX()" aria-label="Cerrar y volver">${XSV}</button>`:""}</div></div>${tab==2?`<div class="seg"><button class="${st2=="g"?"on":""}" onclick="st2='g';saveView();render()">Gastos</button><button class="${st2=="a"?"on":""}" onclick="st2='a';saveView();render()">Ahorro real</button></div>`:""}</header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["a",c.A],["t",c.Tc],["x",c.X]].filter(x=>x[1]>0);
@@ -467,7 +480,7 @@ h+=invView();
 }else if(tab==5){
 h+=apView();
 }
-app.innerHTML=h;app.querySelectorAll(".pk").forEach(p=>{const e=p.querySelector("select"),o=e.selectedOptions[0];p.firstChild.textContent=o?o.text:""});GM.sync();if(tab==2&&st2!="a")drawStats();
+app.innerHTML=h;app.querySelectorAll(".pk").forEach(p=>{const e=p.querySelector("select"),o=e.selectedOptions[0];p.firstChild.textContent=o?o.text:""});GM.sync();drawMas();if(tab==2&&st2!="a")drawStats();
 drawNav()}
 // ===== Inversiones: cartera como en la hoja DCA =====
 const rid=()=>Math.random().toString(36).slice(2,9);
