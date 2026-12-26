@@ -181,6 +181,15 @@ details.hgd summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14p
 html.gmo .hb.mb{visibility:hidden}
 /* «+» abajo a la derecha (ajuste del menú) */
 #fab{position:fixed;z-index:9;right:max(16px,calc(50% - 224px));bottom:calc(max(10px,calc(env(safe-area-inset-bottom,0px) - 10px)) + 84px);width:56px;height:56px;border-radius:50%}#fab[hidden]{display:none}#fab svg{width:25px;height:25px}
+.hb.bkb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* Deslizar desde el borde izquierdo para volver */
+#sw{position:fixed;inset:0;z-index:12;overflow:hidden;background:var(--bg);box-shadow:-10px 0 34px rgba(0,0,0,.35);will-change:transform}
+#sw::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 34% at 12% 0%,rgba(23,150,105,.30),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(232,184,74,.20),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(143,240,200,.18),transparent 72%)}
+#sw>div{position:absolute;inset:0;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+#sw>i{position:absolute;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+#swd{position:fixed;inset:0;z-index:11;background:#000;opacity:0;pointer-events:none}
+html.swp nav,html.swp #fab{z-index:13}html.swa #sw,html.swa #app{transition:transform .32s cubic-bezier(.2,.8,.2,1)}html.swa #swd{transition:opacity .32s linear}
 html.mab #app{padding-bottom:180px}.gc .seg{margin:4px 6px 6px}.gc .seg button{padding:9px 4px}
 /* Menú de cristal: el botón redondo se lanza hacia abajo y se hincha hasta ser el menú */
 :root{--gb:rgba(250,253,251,.66)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gb:rgba(13,36,28,.62)}}:root[data-theme="dark"]{--gb:rgba(13,36,28,.62)}
@@ -220,7 +229,7 @@ FIELD='<svg class="ic" viewBox="70 70 500 500" stroke-width="28" aria-hidden="tr
 USER='<svg class="ic" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.6"/><circle class="f" cx="12" cy="9.6" r="3.5"/><path class="f" d="M5.4 18.3a7.2 7.2 0 0 1 13.2 0 9.1 9.1 0 0 1-13.2 0Z"/></svg>',
 MOVES='<svg class="ic" viewBox="60 60 520 520" stroke-width="35" aria-hidden="true"><path d="M119 190H521M430 98L521 190L430 281M521 449H119M209 359L119 449L209 541"/></svg>',
 CLOCK='<svg class="ic" viewBox="50 50 540 540" stroke-width="32" aria-hidden="true"><path d="M158 163A225 225 0 1 1 104 260M136 112V188H212M320 168V320H199"/><circle class="f" cx="320" cy="320" r="28"/></svg>';
-const VER={a:"26",m:"12",n:82,f:"26 dic 2026",c:["Cabecera: el botón «+» vuelve a ser amarillo.","La X para cerrar tiene ahora el interior rojo.","Estadísticas: al abrirla desde el menú de los tres puntos aparece la X, que te devuelve a donde estabas.","Menú de los tres puntos: nuevo ajuste para poner el botón «+» en la cabecera o abajo a la derecha. La X para cerrar va siempre en la cabecera."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
+const VER={a:"26",m:"12",n:83,f:"26 dic 2026",c:["Movimientos individuales: una flecha hacia atrás sustituye a los tres puntos y te devuelve a Inicio. La X roja desaparece.","Nuevo gesto: desliza el dedo desde el borde izquierdo hacia el centro para volver atrás, en Movimientos individuales y en Estadísticas abierta desde el menú.","El botón «+» ya no aparece en la pestaña «Tú».","Versión de Catalina: esta ventana se cierra con una X roja arriba a la derecha."]},verS=()=>VER.a+"."+VER.m+"."+String(VER.n).padStart(5,"0");
 const LOCK_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',LOCK_OFF='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function toggleLock(){gl=!gl;saveView();render()}
 const CHK='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRS='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="var(--r)" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -246,7 +255,7 @@ function drawNav(){const v=visTabs(),solo=!!(TP&&TP.s),k=v.join()+solo+(S.foto||
 if(k!==navK){navK=k;const c=v.map(id=>`<span><b>${tIc(id)}</b><em>${TABS[id][1]}</em></span>`).join("");
 el.innerHTML=v.map(id=>`<button data-t="${id}" aria-label="${TABS[id][1]}" onclick="goTab(${id})"><span><b>${tIc(id)}</b><em>${TABS[id][1]}</em></span></button>`).join("");
 document.querySelectorAll("nav .nc").forEach(n=>n.innerHTML=c);NAV.fit()}
-const at=mvX&&v.indexOf(1)<0?0:tab;[...el.children].forEach(b=>{if(b.dataset.t==at)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});NAV.to(v.indexOf(at))}
+const at=(mvX||swT===1)&&v.indexOf(1)<0?0:swT===null?tab:swT;[...el.children].forEach(b=>{if(b.dataset.t==at)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});NAV.to(v.indexOf(at))}
 /* Lente de cristal: muelles para posición (x), elevación (p) y estirón de la barra (o) */
 const NAV=(function(){const nv=document.querySelector("nav"),box=nv.querySelector(".nw"),base=document.getElementById("nbase"),L=document.getElementById("nlens"),cm=L.querySelector(".nm .nc"),cr=L.querySelector(".nr .nc"),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const sp=(k,c)=>({v:0,s:0,t:0,k,c}),x=sp(420,30),p=sp(380,27),o=sp(300,15);let hid=false,W=0,H=0,n=1,i=0,raf=0,last=0,down=null,drag=false,swallow=0;
@@ -329,7 +338,26 @@ const XSV='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><p
 const mk0=()=>"gastos_mas_"+U,mAb=()=>{try{return localStorage.getItem(mk0())=="1"}catch(e){return false}};
 function setMas(v){try{localStorage.setItem(mk0(),v?"1":"0")}catch(e){}render()}
 function closeX(){stX?closeSt():closeMov()}
-function drawMas(){const f=document.getElementById("fab"),on=mAb();if(!f.firstChild)f.innerHTML=MSV;f.hidden=!on;document.documentElement.classList.toggle("mab",on)}
+function drawMas(){const f=document.getElementById("fab"),on=mAb()&&tab!=3;if(!f.firstChild)f.innerHTML=MSV;f.hidden=!on;document.documentElement.classList.toggle("mab",on)}
+/* Gesto de iOS: deslizar desde el borde izquierdo para volver. La pantalla actual se copia en #sw y sigue al dedo; debajo ya está pintada la de destino.
+   La app no crea historial, así que el retroceso propio de iOS no actúa en la app instalada; en una pestaña de Safari se frena en touchstart */
+(function(){const root=document.documentElement,app=document.getElementById("app"),solo=navigator.standalone||matchMedia("(display-mode:standalone)").matches;let g=null,sw=null,dm=null,W=0,busy=false;
+const mv=x=>{const k=x/W;sw.style.transform=`translate3d(${x}px,0,0)`;app.style.transform=`translate3d(${-W*.24*(1-k)}px,0,0)`;dm.style.opacity=.3*(1-k)};
+function begin(){g.on=true;g.st={m:mvX,s:stX,t:tab,y:scrollY};W=innerWidth;
+const c=app.cloneNode(true),b=document.createElement("div");c.removeAttribute("id");c.style.cssText="max-width:480px;margin:0 auto;padding:0 16px 180px";c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+sw=document.createElement("div");sw.id="sw";sw.inert=true;b.appendChild(c);sw.append(b,document.createElement("i"));dm=document.createElement("div");dm.id="swd";document.body.append(dm,sw);b.scrollTop=g.st.y;
+swT=tab;root.classList.add("swp");closeX();mv(0)}
+function end(ok){const q=g;g=null;if(!q||!q.on)return;busy=true;const fin=()=>{if(!busy)return;root.classList.remove("swa","swp");app.style.transform="";swT=null;
+if(ok)drawNav();else{mvX=q.st.m;stX=q.st.s;tab=q.st.t;render();scrollTo(0,q.st.y)}sw.remove();dm.remove();sw=dm=null;busy=false};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return fin();
+root.classList.add("swa");sw.getBoundingClientRect();mv(ok?W:0);setTimeout(fin,340)}
+document.addEventListener("touchstart",e=>{if(g){end(false);return}if(busy||!(mvX||stX)||e.touches.length>1||navLP)return;const t=e.touches[0];if(t.clientX>24||e.target.closest("nav,.ov,#gm,#gk"))return;
+if(!solo&&e.cancelable)e.preventDefault();g={x:t.clientX,y:t.clientY,lx:t.clientX,lt:e.timeStamp,v:0,on:false}},{passive:false});
+document.addEventListener("touchmove",e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+if(!g.on){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx<=Math.abs(dy)||!e.cancelable){g=null;return}begin()}
+e.preventDefault();const d=e.timeStamp-g.lt;if(d>0){g.v=(t.clientX-g.lx)/d;g.lx=t.clientX;g.lt=e.timeStamp}mv(Math.max(0,Math.min(W,dx)))},{passive:false});
+document.addEventListener("touchend",e=>{if(!g)return;const t=e.changedTouches[0],still=e.timeStamp-g.lt>90;end(t.clientX-g.x>W*.42||!still&&g.v>.35)});
+document.addEventListener("touchcancel",()=>end(false))})();
 /* Estadísticas abierta desde el menú: la X vuelve a la pestaña y al punto en que estabas */
 function openSt(){if(tab==2)return;stX={t:tab,m:mvX,y:scrollY};mvX=false;tab=2;render();scrollTo(0,0)}
 function closeSt(){const b=stX;stX=null;tab=b.t;mvX=b.m;render();scrollTo(0,b.y)}
@@ -358,7 +386,7 @@ nv.addEventListener("pointermove",e=>{if(t&&(Math.abs(e.clientX-sx)>10||Math.abs
 document.addEventListener("click",e=>{if(navLP){e.stopPropagation();e.preventDefault()}},true);
 nv.addEventListener("contextmenu",e=>e.preventDefault());
 nv.addEventListener("click",e=>{if(e.target===nv||e.target.id==="tabs")openTabs()})})();
-let st2="g",upct=false,gl=false,TP,TW,navLP=false,mvX=false,mvY=0,stX=null;var viewReady;
+let st2="g",upct=false,gl=false,TP,TW,navLP=false,mvX=false,mvY=0,stX=null,swT=null;var viewReady;
 const vk=()=>"gastos_vista_"+U;
 function loadView(){let v={};try{v=JSON.parse(localStorage.getItem(vk()))||{}}catch(e){}sS=!!v.s;upct=!!v.p;gl=!!v.l;st2=v.e=="a"?"a":"g";apS=v.ap||null;let t=null;try{t=JSON.parse(localStorage.getItem(tpk()))}catch(e){}TP=normTP(t)}
 function saveView(){try{localStorage.setItem(vk(),JSON.stringify({s:sS,p:upct,l:gl,e:st2,ap:apS}))}catch(e){}}
@@ -388,7 +416,7 @@ function defAdd(s){readDef();DD[s].push({n:"",a:"",k:""});drawDef();setTimeout((
 function defDel(s,j){readDef();DD[s].splice(j,1);drawDef()}
 function defCat(j){const c=dg("dc_f"+j);if(!c||c.value)return;const v=guess(dg("dn_f"+j).value);if(v)c.value=v}
 function defSave(){readDef();const cl=a=>a.map(x=>({n:String(x.n).trim(),a:num(x.a),k:x.k||""})).filter(x=>x.n&&x.a);S.def={i:cl(DD.i),f:cl(DD.f)};try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}syncDef();closeSheet();render()}
-function openVer(){document.getElementById("sheet").innerHTML=`<h2 style="margin:0">Versi\u00f3n de Catalina</h2><div class="card" style="margin:0"><div style="font-size:24px;font-weight:700">Catalina ${verS()}</div><div class="mu" style="margin:2px 0 12px">Fecha de actualizaci\u00f3n: ${VER.f}</div><ul style="margin:0;padding-left:20px;display:grid;gap:8px">${VER.c.map(t=>`<li>${t}</li>`).join("")}</ul></div><button class="btn" onclick="closeSheet()">Cerrar</button>`;document.getElementById("ov").classList.add("on")}
+function openVer(){document.getElementById("sheet").innerHTML=`<div class="shh"><h2 style="margin:0">Versi\u00f3n de Catalina</h2><button class="hb mx" onclick="closeSheet()" aria-label="Cerrar">${XSV}</button></div><div class="card" style="margin:0"><div style="font-size:24px;font-weight:700">Catalina ${verS()}</div><div class="mu" style="margin:2px 0 12px">Fecha de actualizaci\u00f3n: ${VER.f}</div><ul style="margin:0;padding-left:20px;display:grid;gap:8px">${VER.c.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;document.getElementById("ov").classList.add("on")}
 let CF=[],CA=[];
 function addDef(){if(!S.def)return;const m=M(cur);CA=[];CF=[];
 ["i","f"].forEach(t=>(S.def[t]||[]).forEach(x=>{const same=m[t].filter(y=>nk(String(y.n))==nk(String(x.n)));
@@ -444,7 +472,7 @@ function shift(n){if(tab>1)n*=12;let y=+cur.slice(0,4),m=+cur.slice(5)-1+n;y+=Ma
 function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-2;if(m<0){m=11;y--}return y+"-"+String(m+1).padStart(2,"0")}
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
 function render(){cur=fixK(cur);if(!fdb||dbc){crCharge();fidFix()}const hv=hasInv(),hc=CR().length>0;{if(tab!=1)mvX=false;if(tab!=2)stX=null;const vt=visTabs();if(vt.indexOf(tab)<0&&tab!=2&&!mvX)tab=vt[0]}if(sf=="v"&&!hv)sf="all";if(sf=="a"&&!hasAp())sf="all";if(sf=="t"&&!hc)sf="all";
-const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr"><button class="hb mb" id="mb" onclick="GM.open()" aria-haspopup="dialog" aria-label="Men\u00fa"><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="hd"><small>${tab==5?"Apuestas":tab==2?"Estad\u00edsticas":tab==3?"Tú":""}</small>${tab<2?pick("ys","y","cur=this.value+cur.slice(4);render()",yopts(),"Año")+pick("","m","cur=this.value;render()",mopts(),"Mes"):tab==4?`<span class="ms" style="background:none;padding:0">Inversi\u00f3n</span>`:tab==3?`<span class="ms rt">En tiempo real</span>`:tab==5?(AP().length?`<span class="pks">${pick("","m","apPick(this.value)",apSel(),"Temporada")}<button class="hpl" onclick="openSeason()" aria-label="Nueva temporada">+</button></span>`:`<span class="ms" style="background:none;padding:0">Temporadas</span>`):pick("","m","cur=this.value+cur.slice(4);sel=null;render()",yopts(),"Año")}</div><div class="hs">${mAb()?"":`<button class="hb ad" onclick="addNew()" aria-label="Añadir">${MSV}</button>`}${mvX||stX?`<button class="hb mx" onclick="closeX()" aria-label="Cerrar y volver">${XSV}</button>`:""}</div></div>${tab==2?`<div class="seg"><button class="${st2=="g"?"on":""}" onclick="st2='g';saveView();render()">Gastos</button><button class="${st2=="a"?"on":""}" onclick="st2='a';saveView();render()">Ahorro real</button></div>`:""}</header>`;
+const c=calc(cur),m=M(cur),app=document.getElementById("app");let h=`<header><div class="wr">${mvX?`<button class="hb mb bkb" onclick="closeMov()" aria-label="Volver a Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.002H19"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195"/></svg></button>`:`<button class="hb mb" id="mb" onclick="GM.open()" aria-haspopup="dialog" aria-label="Men\u00fa"><span class="dts" aria-hidden="true"><i></i><i></i><i></i></span></button>`}<div class="hd"><small>${tab==5?"Apuestas":tab==2?"Estad\u00edsticas":tab==3?"Tú":""}</small>${tab<2?pick("ys","y","cur=this.value+cur.slice(4);render()",yopts(),"Año")+pick("","m","cur=this.value;render()",mopts(),"Mes"):tab==4?`<span class="ms" style="background:none;padding:0">Inversi\u00f3n</span>`:tab==3?`<span class="ms rt">En tiempo real</span>`:tab==5?(AP().length?`<span class="pks">${pick("","m","apPick(this.value)",apSel(),"Temporada")}<button class="hpl" onclick="openSeason()" aria-label="Nueva temporada">+</button></span>`:`<span class="ms" style="background:none;padding:0">Temporadas</span>`):pick("","m","cur=this.value+cur.slice(4);sel=null;render()",yopts(),"Año")}</div><div class="hs">${mAb()||tab==3?"":`<button class="hb ad" onclick="addNew()" aria-label="Añadir">${MSV}</button>`}${stX?`<button class="hb mx" onclick="closeSt()" aria-label="Cerrar y volver">${XSV}</button>`:""}</div></div>${tab==2?`<div class="seg"><button class="${st2=="g"?"on":""}" onclick="st2='g';saveView();render()">Gastos</button><button class="${st2=="a"?"on":""}" onclick="st2='a';saveView();render()">Ahorro real</button></div>`:""}</header>`;
 if(tab==0){
 const ok=c.D>=0,mx=Math.max(c.I,c.T+c.X+c.g,1),w=n=>Math.max(0,n)/mx*100;
 const segs=[["f",c.F],["c",c.C],["v",c.V],["a",c.A],["t",c.Tc],["x",c.X]].filter(x=>x[1]>0);
