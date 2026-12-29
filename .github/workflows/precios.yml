@@ -1,5 +1,6 @@
 # Guarda este archivo en tu repositorio como .github/workflows/precios.yml
-# Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance y en Finect (o finanzen si Finect falla),
+# Cada día consulta el valor liquidativo de tus fondos en Yahoo Finance (precio principal e histórico)
+# y en Finect (o finanzen si Finect falla),
 # se queda con el más reciente y lo escribe en precios.json.
 # Catalina lee ese archivo para actualizar el precio de tus fondos (y el cierre anterior, para la flecha verde/roja).
 # También guarda en historico.json los precios diarios de los últimos 12 meses, para la gráfica histórica.
@@ -72,46 +73,60 @@ jobs:
 
           out = {}
           errores = []
+          hoy = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          hp = pathlib.Path("historico.json")
+          hist = json.loads(hp.read_text()) if hp.exists() else {}
           for t in os.environ["TICKERS"].split():
+              # val = {día: (precio, fuente)}. Si dos fuentes dan el mismo día, vale la última que se apunta aquí.
+              val = {d: (v, "Yahoo Finance") for d, v in zip(hist.get(t, {}).get("d", []), hist.get(t, {}).get("p", []))}
+              if t in old:
+                  val[old[t]["t"][:10]] = (old[t]["p"], old[t].get("f", ""))
               try:
                   req = urllib.request.Request(
                       f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d",
                       headers={"User-Agent": "Mozilla/5.0"})
                   res = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]
                   m = res["meta"]
-                  # cierre anterior: el penúltimo valor liquidativo (o el último si aún no incluye el de hoy)
-                  cl = [c for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
-                  pc = (cl[-2] if len(cl) > 1 and abs(cl[-1] - m["regularMarketPrice"]) < 1e-6 else cl[-1]) if cl else None
-                  out[t] = {"p": m["regularMarketPrice"], "pc": pc,
-                            "t": datetime.datetime.fromtimestamp(m["regularMarketTime"], datetime.timezone.utc).isoformat(),
-                            "f": "Yahoo Finance"}
-                  print(t, out[t])
+                  dia = lambda ts: datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()
+                  # 1) precio principal de Yahoo
+                  if m.get("regularMarketPrice") and m.get("regularMarketTime"):
+                      val[dia(m["regularMarketTime"])] = (m["regularMarketPrice"], "Yahoo Finance")
+                      print(t, "Yahoo, principal:", m["regularMarketPrice"], dia(m["regularMarketTime"]))
+                  # 2) histórico de Yahoo: a veces trae el último valor liquidativo antes que el precio principal
+                  serie = [(dia(ts), round(c, 4)) for ts, c in
+                           zip(res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or []) if c]
+                  for d, c in serie:
+                      val[d] = (c, "Yahoo Finance (histórico)")
+                  if serie:
+                      print(t, "Yahoo, histórico:", serie[-1][1], serie[-1][0])
               except Exception as e:
                   print("Error con", t, "en Yahoo:", e)
-                  if t in old:
-                      out[t] = old[t]
+              otra = None   # (día, cierre anterior) según Finect o finanzen
               fuentes = ([lambda: finect(fn[t])] if t in fn else []) + ([lambda: finanzen(fz[t])] if t in fz else [])
-              if fuentes:
+              for i, f in enumerate(fuentes):
                   try:
-                      for i, f in enumerate(fuentes):
-                          try:
-                              v, pc, d, src = f()
-                              break
-                          except Exception as e:
-                              print("   fuente", i + 1, "falla:", e)
-                              if i == len(fuentes) - 1:
-                                  raise
-                      print(t, src, v, pc, d)
-                      cur = out.get(t)
-                      if not cur or d[:10] > cur["t"][:10]:
-                          # la otra fuente va por delante de Yahoo: nos quedamos con su valor
-                          if pc is None and cur:
-                              pc = cur["p"]
-                          out[t] = {"p": v, "pc": pc, "t": d, "f": src}
-                          print("  -> uso", src)
+                      v, pc, d, src = f()
+                      print(t, src + ":", v, d[:10], "anterior", pc)
+                      val[d[:10]] = (v, src)
+                      otra = (d[:10], pc)
+                      break
                   except Exception as e:
-                      errores.append(t)
-                      print("Error con", t, "en Finect y finanzen:", e)
+                      print("   fuente", i + 1, "falla:", e)
+                      if i == len(fuentes) - 1:
+                          errores.append(t)
+              dias = sorted(d for d in val if d <= hoy)
+              if not dias:
+                  continue
+              # nos quedamos con el día más reciente; el cierre anterior es el del día conocido justo antes
+              u = dias[-1]
+              if otra and otra[0] == u and otra[1]:
+                  pc = otra[1]
+              elif len(dias) > 1:
+                  pc = val[dias[-2]][0]
+              else:
+                  pc = old.get(t, {}).get("pc")
+              out[t] = {"p": val[u][0], "pc": pc, "t": u + "T21:00:00+00:00", "f": val[u][1]}
+              print("  ->", t, out[t])
           p.write_text(json.dumps(out, indent=1) + "\n")
           if errores:
               raise SystemExit("No se pudo leer Finect ni finanzen para: " + " ".join(errores))
