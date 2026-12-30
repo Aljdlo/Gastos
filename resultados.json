@@ -1,6 +1,6 @@
 {
  "2026-27": {
-  "actualizado": "2026-12-29T04:27:08.589137+00:00",
+  "actualizado": "2026-12-30T03:03:48.283802+00:00",
   "matches": [
    {
     "r": 1,
@@ -2032,7 +2032,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-16T20:00Z",
     "h": "Málaga CF",
     "a": "Real Madrid CF",
     "ft": null
@@ -2040,7 +2040,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-17T15:15Z",
     "h": "FC Barcelona",
     "a": "Elche CF",
     "ft": null
@@ -2048,7 +2048,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-16T13:00Z",
     "h": "Villarreal CF",
     "a": "Deportivo Alavés",
     "ft": null
@@ -2056,7 +2056,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-18T20:00Z",
     "h": "Real Racing Club de Santander",
     "a": "CA Osasuna",
     "ft": null
@@ -2064,7 +2064,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-15T20:00Z",
     "h": "Levante UD",
     "a": "RCD Espanyol de Barcelona",
     "ft": null
@@ -2072,7 +2072,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-17T20:00Z",
     "h": "RC Celta de Vigo",
     "a": "Valencia CF",
     "ft": null
@@ -2080,7 +2080,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-17T13:00Z",
     "h": "Getafe CF",
     "a": "Athletic Club",
     "ft": null
@@ -2088,7 +2088,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-17T17:30Z",
     "h": "Rayo Vallecano de Madrid",
     "a": "Sevilla FC",
     "ft": null
@@ -2096,7 +2096,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-16T17:30Z",
     "h": "Real Betis Balompié",
     "a": "RC Deportivo La Coruña",
     "ft": null
@@ -2104,7 +2104,7 @@
    {
     "r": 20,
     "d": "2027-01-17",
-    "k": "",
+    "k": "2027-01-16T15:15Z",
     "h": "Club Atlético de Madrid",
     "a": "Real Sociedad de Fútbol",
     "ft": null
